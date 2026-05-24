@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sed -i '' '658s/margin-bottom:5px/margin-bottom:4px/' \"/Users/jonathanwsh/Desktop/【des】file/WIP/001/about.html\")",
+      "Bash(sed -i '' '668s/margin-bottom:8px/margin-bottom:4px/' \"/Users/jonathanwsh/Desktop/【des】file/WIP/001/about.html\")",
+      "Bash(sed -i '' '681s/margin-bottom:10px/margin-bottom:4px/' \"/Users/jonathanwsh/Desktop/【des】file/WIP/001/about.html\")",
+      "Bash(sed -i '' '695s/margin-bottom:5px/margin-bottom:4px/' \"/Users/jonathanwsh/Desktop/【des】file/WIP/001/about.html\")",
+      "Bash(sed -i '' 's/border-left: 1px solid #e8edf2; }/}/' \"/Users/jonathanwsh/Desktop/【des】file/WIP/001/about.html\" \"/Users/jonathanwsh/Desktop/【des】file/WIP/001/index.html\" \"/Users/jonathanwsh/Desktop/【des】file/WIP/001/nec-suite.html\")",
+      "Bash(sed -i '' 's/; border-right: 1px solid #e8edf2; border-radius: 0;/; border-radius: 0;/' \"/Users/jonathanwsh/Desktop/【des】file/WIP/001/about.html\" \"/Users/jonathanwsh/Desktop/【des】file/WIP/001/index.html\" \"/Users/jonathanwsh/Desktop/【des】file/WIP/001/nec-suite.html\")",
+      "Bash(sed -i '' 's|<a href=\"about.html\" class=\"active\">About Us</a>|<a href=\"about.html\" class=\"active\">Company</a>|g' /Users/jonathanwsh/Desktop/【des】file/WIP/001/about.html)",
+      "Bash(sed -i '' 's|<a href=\"about.html\">About Us</a>|<a href=\"about.html\">Company</a>|g' /Users/jonathanwsh/Desktop/【des】file/WIP/001/about.html)",
+      "Bash(sed -i '' 's|<a href=\"about.html\">About Us</a>|<a href=\"about.html\">Company</a>|g' /Users/jonathanwsh/Desktop/【des】file/WIP/001/index.html)",
+      "Bash(sed -i '' 's|<a href=\"about.html\">About Us</a>|<a href=\"about.html\">Company</a>|g' /Users/jonathanwsh/Desktop/【des】file/WIP/001/nec-suite.html)",
+      "Bash(sed -i '' 's|<a href=\"about.html\">Company <span class=\"nav-chevron\"></span></a>|<a href=\"#\">Company <span class=\"nav-chevron\"></span></a>|g' /Users/jonathanwsh/Desktop/【des】file/WIP/001/index.html)",
+      "Bash(sed -i '' 's|<a href=\"about.html\">Company <span class=\"nav-chevron\"></span></a>|<a href=\"#\">Company <span class=\"nav-chevron\"></span></a>|g' /Users/jonathanwsh/Desktop/【des】file/WIP/001/nec-suite.html)"
+    ]
+  }
+}

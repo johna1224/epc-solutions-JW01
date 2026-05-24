@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EPC Solutions — Engineering, Procurement, Construction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&family=Montserrat:wght@300;400;500;700;800&family=Outfit:wght@400;500;600;700&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --mist: #f5f7fa;
+      --stone: #bababa;
+      --sky: #bddaec;
+      --steel: #5bb8ff;
+      --deep: #21374a;
+      --frost: #e3ecf4;
+      --haze: #8fb1cc;
+      --slate: #345a78;
+      --abyss: #5bb8ff;
+      --ash: #7a8c9a;
+      --text-dark: #0d1b26;
+      --text-mid: #345a78;
+      --text-muted: #5a7a8f;
+      --shadow-w: rgba(20,36,51,0.06) 0px 1px 2px, rgba(20,36,51,0.06) 0px 2px 4px;
+      --shadow-card: rgba(20,36,51,0.1) 0px 4px 16px, rgba(20,36,51,0.04) 0px 1px 3px;
+      --max: 1150px;
+      --font: 'Outfit', system-ui, -apple-system, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text-dark); background: #fff; line-height: 1.6; }
+
+    /* Layout */
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    section { padding: 96px 0; }
+
+    /* Nav entrance animation (staggered fade-up, HeroSection style) */
+    @keyframes nav-fade-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .logo        { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .10s both; }
+    .nav-links li:nth-child(1) { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .20s both; }
+    .nav-links li:nth-child(2) { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .33s both; }
+    .nav-links li:nth-child(3) { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .46s both; }
+    .nav-links li:nth-child(4) { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .59s both; }
+    .nav-links li:nth-child(5) { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .72s both; }
+    .nav-cta     { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .85s both; }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid #e8edf2;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      display: flex; align-items: stretch;
+    }
+    .nav-in {
+      flex: 1; padding: 0 20px 0 0;
+      height: 60px; display: flex; align-items: stretch; gap: 32px;
+    }
+    .logo { height: 60px; padding-left: 100px; display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .logo img { height: 38px; filter: none; }
+    .logo-txt { font-size: 27px; font-weight: 700; color: var(--deep); letter-spacing: -0.3px; font-family: 'Montserrat', system-ui, sans-serif; font-variant: small-caps; }
+    .logo-epc { display: inline-block; transform: scaleY(1.1); transform-origin: center; }
+    .nav-links { display: flex; align-items: stretch; align-self: stretch; gap: 0; list-style: none; flex: 1; justify-content: flex-start; padding-left: 80px; }
+    .nav-links > li { display: flex; }
+    .nav-links > li > a {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 14px; font-weight: 500; color: #21374a; font-family: 'Montserrat', system-ui, sans-serif; font-variant: normal;
+      text-decoration: none; padding: 0 16px; white-space: nowrap;
+      border-radius: 0;
+      transition: color .2s, background .2s;
+      position: relative;
+    }
+    .nav-links > li > a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--steel);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .25s cubic-bezier(.5,.85,.25,1.1);
+    }
+    .nav-links > li > a:hover { background: #fff; color: var(--steel); }
+    .nav-links > li > a:hover::after { transform: scaleX(1); }
+    .nav-links > li > a.active { background: var(--deep); color: #fff; font-weight: 600; }
+    .nav-links > li > a.active::after { display: none; }
+
+    /* Chevron trigger (NavigationMenuTrigger style) */
+    .has-mega > a { gap: 10px; }
+    .has-mega > a .nav-chevron {
+      display: inline-block; width: 6px; height: 6px; flex-shrink: 0;
+      border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform .25s cubic-bezier(.5,.85,.25,1.1);
+    }
+    .has-mega:hover > a .nav-chevron {
+      transform: rotate(-135deg) translateY(-2px);
+    }
+    .has-mega:hover > a { color: var(--steel); }
+    .has-mega > a:hover::after { transform: scaleX(0) !important; }
+
+    /* Mega menu */
+    .has-mega { position: relative; }
+    .mega-menu {
+      position: absolute; top: 100%; left: 0; z-index: 200;
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 0;
+      box-shadow: 0 16px 48px rgba(20,36,51,0.12), 0 2px 8px rgba(20,36,51,0.05);
+      padding: 32px 24px 24px; display: flex; flex-direction: column; gap: 16px; min-width: 460px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translateY(-6px) scale(0.98);
+      transform-origin: top left;
+      transition: opacity .2s cubic-bezier(.16,1,.3,1), transform .2s cubic-bezier(.16,1,.3,1), visibility .2s .1s;
+    }
+    .mega-menu::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--steel);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .25s cubic-bezier(.5,.85,.25,1.1);
+    }
+    .has-mega:hover .mega-menu {
+      opacity: 1; visibility: visible; pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    .has-mega:hover .mega-menu::before { transform: scaleX(1); }
+    .mega-explore {
+      font-size: 15px; font-weight: 700; color: var(--deep);
+      text-decoration: none; display: inline-block;
+      transition: color .15s;
+    }
+    .mega-explore:hover { color: var(--steel); }
+    .mega-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 28px; }
+    .mega-col { display: flex; flex-direction: column; }
+    .mega-col-title {
+      font-size: 11px; font-weight: 600; color: var(--haze);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+    }
+    .mega-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1px; }
+    .mega-link {
+      display: block; padding: 5px 0;
+      font-size: 13px; font-weight: 400; color: var(--text-dark);
+      text-decoration: none; transition: color .15s;
+    }
+    .mega-link:hover { color: var(--steel); }
+
+    /* Solutions mega menu — ref-menu-02 style */
+    .mega-menu--sol { min-width: 300px; padding: 0; gap: 0; flex-direction: row; }
+    .mega-menu--sol:has(.mega-sol-right.sol-active) { min-width: 600px; }
+    .mega-menu--tech { min-width: 300px; padding: 0; gap: 0; flex-direction: column; }
+    .mega-menu--tech .mega-sol-left { width: 300px; background: #fff; border-right: none; border-radius: 0; }
+    .mega-sol-left { width: 300px; flex-shrink: 0; padding: 10px 0; border-right: 1px solid #e8edf2; display: flex; flex-direction: column; background: #fff; }
+    .mega-sol-right { width: 300px; flex-shrink: 0; padding: 10px 16px; display: none; flex-direction: column; background: #f5f7fa; }
+    .mega-sol-right.sol-active { display: flex; }
+    .mega-sol-label {
+      font-size: 11px; font-weight: 600; color: #21374a;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      padding: 8px 16px 8px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .mega-sol-item, .mega-tech-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 9px 12px; margin: 1px 8px; border-radius: 0; min-height: 48px;
+      text-decoration: none; position: relative;
+      transition: background .15s, box-shadow .15s, transform .15s;
+    }
+    .mega-sol-item:hover, .mega-sol-item.sol-item-active,
+    .mega-tech-item:hover {
+      background: #fff; box-shadow: 0 1px 6px rgba(20,36,51,0.08); transform: translateX(2px);
+    }
+    .mega-sol-item:hover .mega-sol-name, .mega-tech-item:hover .mega-sol-name { color: var(--steel); }
+    .mega-sol-name { transition: color .15s; }
+    .mega-sol-item[data-sub]::after {
+      content: '›'; position: absolute; right: 12px; top: 50%;
+      transform: translateY(-50%); color: var(--haze); font-size: 21px; line-height: 1;
+      transition: color .15s, transform .15s;
+    }
+    .mega-sol-item[data-sub]:hover::after { color: var(--steel); transform: translateY(-50%) translateX(2px); }
+    .mega-sol-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: #e3ecf4; display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .mega-sol-icon svg { width: 16px; height: 16px; stroke: var(--slate); fill: none; stroke-width: 1.5; }
+    .mega-sol-item[data-sub="elrcheck"]::after,
+    .mega-sol-item[data-sub="elrcheck"]:hover::after { content: none; }
+    .mega-sol-item[data-sub="nec"] .mega-sol-icon,
+    .mega-sol-item[data-sub="elrcheck"] .mega-sol-icon { filter: saturate(0.5); transition: filter 0.2s ease; }
+    .mega-sol-item[data-sub="nec"]:hover .mega-sol-icon,
+    .mega-sol-item[data-sub="elrcheck"]:hover .mega-sol-icon { filter: saturate(1); }
+    .mega-sol-name { display: block; font-size: 14.5px; font-weight: 600; color: var(--text-dark); line-height: 1.2; }
+    .mega-sol-desc { display: block; font-size: 9.5px; color: #47769f; line-height: 1.4; margin-top: 2px; }
+    .mega-sol-footer {
+      border-top: 1px solid #e8edf2; margin-top: auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 16px; background: var(--mist);
+    }
+    .mega-sol-footer-txt { font-size: 11px; color: var(--text-muted); }
+    .mega-sol-cta {
+      font-size: 10px; font-weight: 600; color: var(--abyss);
+      background: #fff; border: 1px solid #e0e8f0;
+      padding: 3px 9px; border-radius: 0; text-decoration: none;
+      white-space: nowrap; transition: border-color .15s, box-shadow .15s; text-transform: lowercase;
+    }
+    .mega-sol-cta:hover { border-color: var(--steel); box-shadow: 0 2px 8px rgba(91,184,255,0.2); }
+    .mega-sub-label {
+      font-size: 11px; font-weight: 600; color: #21374a;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      padding: 8px 0; display: flex; align-items: center;
+    }
+    .mega-sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    #mega-sub-nec .mega-sub-grid { grid-template-columns: 1fr; margin-top: 8px; }
+    #mega-sub-vsp .mega-sub-grid { grid-template-columns: 1fr; }
+    #mega-sub-vsp .mega-sub-item { min-height: 48px; }
+    .mega-sub-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 12px 10px 20px; border-radius: 0; text-decoration: none;
+      transition: background .15s, box-shadow .15s, transform .15s;
+    }
+    .mega-sub-item:hover { background: #fff; box-shadow: 0 1px 6px rgba(20,36,51,0.08); transform: translateX(2px); }
+    .mega-sub-item:hover .mega-sub-name { color: var(--steel); }
+    .mega-sub-name { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); line-height: 1.2; transition: color .15s; }
+    .mega-sub-desc { display: block; font-size: 9.5px; color: #47769f; line-height: 1.4; margin-top: 2px; }
+
+    .nav-cta { display: flex; align-items: stretch; flex-shrink: 0; margin-right: 28px; }
+    .btn-nav-cta {
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background: #21374a; color: #fff;
+      font-family: 'Outfit', system-ui, sans-serif; font-size: 13px; font-weight: 700;
+      text-decoration: none; text-transform: uppercase; letter-spacing: 1.4px;
+      padding: 0 56px; border-radius: 0; white-space: nowrap;
+    }
+    .btn-nav-cta-label {
+      display: inline-block;
+      transform: translateY(0); opacity: 1;
+      transition: transform 300ms ease, opacity 300ms ease;
+    }
+    .btn-nav-cta:hover .btn-nav-cta-label { transform: translateY(-120%); opacity: 0; }
+    .btn-nav-cta-fill {
+      position: absolute; inset: 0; z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+      background: #5b9ec4;
+      transform: translateY(100%); opacity: 0;
+      transition: transform 300ms ease, opacity 300ms ease;
+    }
+    .btn-nav-cta:hover .btn-nav-cta-fill { transform: translateY(0); opacity: 1; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--font); font-size: 14px; font-weight: 500;
+      text-decoration: none; border-radius: 5px; padding: 9px 18px;
+      cursor: pointer; border: none; transition: all .15s; white-space: nowrap;
+    }
+    .btn-primary { background: var(--steel); color: #fff; box-shadow: var(--shadow-w); }
+    .btn-primary:hover { background: #5b90c0; transform: translateY(-1px); box-shadow: rgba(20,36,51,0.18) 0 4px 14px; }
+    .btn-outline { background: transparent; color: var(--haze); border: 1px solid rgba(139,177,204,0.35); }
+    .btn-outline:hover { color: #fff; border-color: rgba(139,177,204,0.7); background: rgba(71,118,159,0.1); }
+    .btn-ghost { background: rgba(255,255,255,0.09); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.48); }
+    .btn-lg { font-size: 15px; padding: 12px 24px; }
+
+    /* Hero */
+    .hero {
+      background: var(--abyss);
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 88px 0 140px; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0; z-index: 0;
+      background: url('brand-assets/stock/2427999-bulgaria-1351947.jpg') center 60% / cover no-repeat;
+      filter: saturate(0.05);
+      opacity: 0.4;
+    }
+    .hero::after {
+      content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        linear-gradient(to right, rgba(14,28,40,0.82) 0%, rgba(14,28,40,0.7) 55%, rgba(14,28,40,0.45) 100%),
+        linear-gradient(to top, rgba(14,28,40,0.65) 0%, transparent 50%);
+    }
+    .hero-grid { display: none; }
+    .hero-glow { display: none; }
+    .hero-glow2 { display: none; }
+    .hero-in { position: relative; z-index: 3; width: 100%; text-align: left; margin-top: -70px; padding-left: 0; }
+    .eyebrow {
+      display: flex; align-items: center; gap: 2px;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 13px; font-weight: 400; color: var(--haze);
+      text-transform: uppercase; letter-spacing: 1.4px; margin-bottom: 8px;
+    }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--steel); flex-shrink: 0; }
+    .eyebrow.on-dark { color: #8fb1cc; -webkit-text-fill-color: #8fb1cc; }
+    .eyebrow.on-light { color: #47769f; font-weight: 600; font-family: 'Oxanium', sans-serif; }
+    .hero h1 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 85px; font-weight: 700; line-height: 1.04;
+      color: #fff; max-width: 680px; margin-bottom: 22px;
+      letter-spacing: 2px; text-transform: uppercase;
+      transform: scaleY(1.3); transform-origin: left top; display: block;
+    }
+    .hero h1 em { font-style: normal; color: #5bb8ff; }
+    .rotating-wrap { position: relative; display: inline-flex; overflow: hidden; vertical-align: bottom; }
+    .rotating-placeholder { visibility: hidden; }
+    .rotating-word { position: absolute; inset: 0; display: flex; align-items: center; justify-content: flex-start; background: linear-gradient(90deg,#5bb8ff 0%,#00e5ff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    @keyframes rot-slide-in { from { transform: translateY(100%); opacity: 0; } to { transform: translateY(0%); opacity: 1; } }
+    @keyframes rot-slide-out { from { transform: translateY(0%); opacity: 1; } to { transform: translateY(-100%); opacity: 0; } }
+    .rotating-word.slide-in { animation: rot-slide-in .5s cubic-bezier(.32,.72,0,1) forwards; }
+    .rotating-word.slide-out { animation: rot-slide-out .5s cubic-bezier(.32,.72,0,1) forwards; }
+    .hero-sub {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 17px; font-weight: 400; line-height: 1.7;
+      color: rgba(255,255,255,0.95); max-width: 500px; margin-bottom: 36px;
+    }
+    /* FlowButton hero CTA */
+    .btn-contact {
+      position: relative; display: inline-flex; align-items: center; gap: 4px;
+      overflow: hidden; border-radius: 0;
+      border: 1.5px solid rgba(122,140,154,0.8);
+      background: rgba(122,140,154,0.28); padding: 14px 56px;
+      font-family: var(--font); font-size: 14px; font-weight: 600;
+      color: var(--mist); text-decoration: none; cursor: pointer;
+      transition: border-color 600ms cubic-bezier(.23,1,.32,1), color 600ms cubic-bezier(.23,1,.32,1);
+    }
+    .btn-contact:hover { border-color: transparent; color: #fff; }
+    .btn-contact:active { transform: scale(0.95); }
+    .btn-contact-circle {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #65d1fa; opacity: 0; pointer-events: none;
+      transition: width 800ms cubic-bezier(.19,1,.22,1), height 800ms cubic-bezier(.19,1,.22,1), opacity 800ms cubic-bezier(.19,1,.22,1);
+    }
+    .btn-contact:hover .btn-contact-circle { width: 400px; height: 400px; opacity: 1; }
+    .hero .btn-contact-circle { background: #5b9ec4; }
+    .cta-card .btn-contact-circle { background: #5b9ec4; }
+    .btn-contact-label {
+      position: relative; z-index: 1; white-space: nowrap;
+      transform: translateX(-12px);
+      transition: transform 800ms ease-out;
+    }
+    .btn-contact:hover .btn-contact-label { transform: translateX(12px); }
+    .btn-contact-arr-l {
+      position: absolute; left: -25%; z-index: 9;
+      display: flex; align-items: center; color: var(--mist);
+      transition: left 800ms cubic-bezier(.34,1.56,.64,1), color 800ms;
+    }
+    .btn-contact:hover .btn-contact-arr-l { left: 16px; color: #fff; }
+    .btn-contact-arr-r {
+      position: absolute; right: 16px; z-index: 9;
+      display: flex; align-items: center; color: var(--mist);
+      transition: right 800ms cubic-bezier(.34,1.56,.64,1), color 800ms;
+    }
+    .btn-contact:hover .btn-contact-arr-r { right: -25%; color: #fff; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Hero stats — inside hero, bottom-right */
+    .hero-stats-overlay {
+      position: absolute; bottom: 40px; left: 0; right: 0; z-index: 4;
+      pointer-events: none;
+    }
+    .hero-stats {
+      display: flex; justify-content: flex-end; align-items: stretch; gap: 14px; margin-right: -32px;
+      padding-bottom: 16px;
+      pointer-events: auto;
+      position: relative;
+    }
+    .hero-stat {
+      position: relative;
+      background: rgba(33, 55, 74, 0.7);
+      border: 1px solid rgba(33, 55, 74, 0.8);
+      border-radius: 0;
+      padding: 20px 24px 40px;
+      width: 210px; height: 210px; flex-shrink: 0;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-start;
+      transition: background .2s, border-color .2s, box-shadow .2s;
+    }
+    .hero-stat:hover {
+      background: linear-gradient(rgba(101,209,250,0.1), rgba(101,209,250,0.1)), rgba(140,190,230,0.22);
+      border-color: rgba(101, 209, 250, 0.45);
+      box-shadow: 0 0 28px rgba(101, 209, 250, 0.15);
+    }
+    .hero-stat:hover .stat-val { color: #fff; text-shadow: 0 0 16px rgba(101,209,250,0.5), 0 0 40px rgba(101,209,250,0.3); }
+    .hero-stat:hover .stat-lbl { color: #fff; text-shadow: 0 0 12px rgba(101,209,250,0.4), 0 0 30px rgba(101,209,250,0.2); }
+    .hero-stat:hover .stat-desc { color: #65d1fa; }
+    .stat-val {
+      display: block;
+      font-size: 64px; font-weight: 800;
+      color: #e3ecf4;
+      line-height: 1; margin-bottom: 2px; letter-spacing: 0em; transition: color .2s;
+    }
+    .stat-lbl {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9px; font-weight: 600; color: #e3ecf4;
+      letter-spacing: 1.3px; text-transform: uppercase; margin-bottom: 2px;
+      line-height: 1.5; min-height: 30px; transition: color .2s;
+    }
+    .stat-desc {
+      display: block; font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 11px; line-height: 1.5; color: #8fb1cc;
+      font-weight: 400; margin-top: 8px;
+    }
+
+    /* Hero content entrance — AnimatedHero stagger (delayChildren:0.2, staggerChildren:0.15, y:20, 0.6s easeOut) */
+    @keyframes hero-fade-up {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero .eyebrow        { animation: hero-fade-up .6s ease-out .20s both; }
+    .hero h1              { animation: hero-fade-up .6s ease-out .35s both; }
+    .hero-sub             { animation: hero-fade-up .6s ease-out .50s both; }
+    .hero-actions         { animation: hero-fade-up .6s ease-out .65s both; }
+    .hero-stats-overlay   { animation: hero-fade-up .6s ease-out .80s both; }
+
+    /* Clients */
+    .clients { background: #fff; border-bottom: 1px solid var(--frost); padding: 40px 0 20px; overflow: hidden; }
+    .clients-lbl {
+      font-size: 11px; font-weight: 600; color: var(--stone);
+      text-transform: uppercase; letter-spacing: 1.6px; text-align: center; margin-bottom: 16px;
+    }
+    .clients-track-wrap {
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .clients-track {
+      display: flex; align-items: center; gap: 72px;
+      width: max-content;
+      animation: marquee 72s linear infinite;
+    }
+    .clients-track img {
+      height: 48px; width: auto; max-width: 220px;
+      display: block; flex-shrink: 0;
+      object-fit: contain;
+      filter: grayscale(100%) opacity(0.55) sepia(1) hue-rotate(170deg) saturate(1.5);
+      transition: filter .25s;
+    }
+    .clients-track img:hover { filter: grayscale(0%) opacity(1); }
+    .clients-track img[src*="client-02"]:hover { filter: grayscale(100%) sepia(1) hue-rotate(183deg) saturate(280%) brightness(55%); mix-blend-mode: multiply; }
+
+    /* Section heading */
+    .sh { margin-bottom: 56px; }
+    .sh.center { text-align: center; }
+    .sh h2 {
+      font-size: clamp(30px, 3.5vw, 46px); font-weight: 700; line-height: 1.1;
+      letter-spacing: -1px; color: var(--text-dark); max-width: 620px;
+    }
+    .sh h2.on-dark { color: #fff; }
+    .sh h2.full { max-width: none; }
+    .sh p { font-size: 17px; line-height: 1.68; color: var(--text-muted); max-width: 540px; margin-top: 14px; }
+    .sh p.on-dark { color: var(--ash); }
+    .sh p.full { max-width: 600px; margin-left: auto; margin-right: auto; }
+
+    /* Services */
+    .bg-mist { background: var(--mist); }
+    .bg-dark { background: var(--abyss); }
+    .bg-deep { background: var(--deep); }
+    .svc-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .svc-card {
+      background: #fff; border: 1px solid var(--frost); border-radius: 8px;
+      padding: 36px 28px; box-shadow: var(--shadow-w);
+      transition: box-shadow .2s, transform .2s, border-color .2s;
+      position: relative; overflow: hidden;
+    }
+    .svc-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--steel), var(--haze)); opacity: 0; transition: opacity .2s;
+    }
+    .svc-card:hover { box-shadow: var(--shadow-card); transform: translateY(-2px); border-color: var(--sky); }
+    .svc-card:hover::before { opacity: 1; }
+    .svc-icon {
+      width: 44px; height: 44px; background: var(--frost); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--steel); margin-bottom: 20px;
+    }
+    .svc-icon svg { width: 22px; height: 22px; }
+    .svc-card h3 { font-size: 20px; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; line-height: 1.2; }
+    .svc-card p { font-size: 14px; line-height: 1.7; color: var(--text-muted); margin-bottom: 20px; }
+    .svc-link {
+      font-size: 13px; font-weight: 600; color: var(--steel); text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px; transition: gap .15s, color .15s;
+    }
+    .svc-link:hover { color: var(--slate); gap: 9px; }
+    .svc-link svg { width: 14px; height: 14px; }
+
+    /* Split feature */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+    .split.flip { direction: rtl; }
+    .split.flip > * { direction: ltr; }
+    .split-vis {
+      background: var(--deep); border-radius: 8px; overflow: hidden;
+      position: relative; min-height: 420px; display: flex; align-items: center;
+    }
+    .vis-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(71,118,159,0.12) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(71,118,159,0.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .vis-inner { position: relative; z-index: 1; padding: 28px; width: 100%; display: flex; flex-direction: column; gap: 14px; }
+    .vis-block {
+      background: rgba(71,118,159,0.1); border: 1px solid rgba(71,118,159,0.22);
+      border-radius: 6px; padding: 18px 20px;
+    }
+    .vis-block-lbl {
+      font-size: 11px; font-weight: 600; color: var(--haze);
+      text-transform: uppercase; letter-spacing: 1.1px; margin-bottom: 10px;
+    }
+    .vis-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .vis-tag {
+      background: var(--slate); color: var(--sky); font-size: 12px;
+      font-weight: 500; padding: 3px 10px; border-radius: 4px;
+    }
+    .vis-badge {
+      display: flex; gap: 12px; align-items: center;
+      background: rgba(71,118,159,0.08); border: 1px solid rgba(71,118,159,0.18);
+      border-radius: 6px; padding: 14px 18px;
+    }
+    .vis-badge-icon {
+      width: 34px; height: 34px; background: var(--steel); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .vis-badge-icon svg { width: 16px; height: 16px; }
+    .vis-badge-title { font-size: 13px; font-weight: 700; color: #fff; }
+    .vis-badge-sub { font-size: 12px; color: var(--ash); }
+
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 28px; }
+    .checklist li { display: flex; gap: 11px; align-items: flex-start; }
+    .checklist li svg { flex-shrink: 0; margin-top: 2px; color: var(--steel); width: 18px; height: 18px; }
+    .checklist li strong { font-size: 15px; font-weight: 600; color: var(--text-dark); display: block; margin-bottom: 2px; }
+    .checklist li span { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: rgba(71,118,159,0.15); border-radius: 8px; overflow: hidden; }
+    .stat-box { background: var(--abyss); padding: 44px 28px; text-align: center; }
+    .stat-big { font-size: 52px; font-weight: 700; color: #fff; line-height: 1; margin-bottom: 8px; letter-spacing: -2px; }
+    .stat-big span { color: var(--sky); font-size: 36px; }
+    .stat-sub { font-size: 12px; font-weight: 600; color: var(--ash); text-transform: uppercase; letter-spacing: 0.8px; }
+
+    /* Core Solutions — Expanding Cards */
+    .cs-header { margin-bottom: 48px; }
+    .cs-heading {
+      font-family: var(--font);
+      font-size: clamp(36px, 4.2vw, 56px); font-weight: 700;
+      color: var(--deep); font-variant: small-caps; text-transform: none;
+      letter-spacing: 0.04em; line-height: 1.1; margin-bottom: 16px;
+    }
+    .cs-heading em { font-style: normal; color: var(--steel); }
+    .cs-sub { font-size: 17px; line-height: 1.68; color: #345a78; max-width: 540px; }
+    .ec-list {
+      display: grid;
+      grid-template-columns: 5fr 1fr 1fr 1fr 1fr;
+      grid-template-rows: 1fr;
+      height: 500px; gap: 6px; list-style: none;
+      transition: grid-template-columns 500ms ease-out;
+    }
+    .ec-item {
+      position: relative; overflow: hidden;
+      cursor: pointer; min-width: 56px; background: #5476bd;
+    }
+    .ec-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      transform: scale(1.08); filter: grayscale(1) sepia(0.7) hue-rotate(162deg) saturate(1.5) brightness(0.6);
+      transition: transform 300ms ease-out, filter 300ms ease-out;
+    }
+    .ec-item[data-active="true"] .ec-img { transform: scale(1); filter: grayscale(0) brightness(0.45) saturate(0.7); }
+    .ec-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(14,28,40,0.88) 0%, rgba(14,28,40,0.45) 45%, rgba(14,28,40,0.18) 100%);
+    }
+    .ec-article {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      gap: 10px; padding: 28px;
+    }
+    .ec-collapsed {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      writing-mode: horizontal-tb;
+      font-family: 'Oxanium', system-ui, sans-serif;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
+      font-variant: small-caps; text-transform: none; color: rgba(255,255,255,0.65);
+      white-space: nowrap;
+      transition: opacity 250ms ease-out;
+    }
+    .ec-item[data-active="true"] .ec-collapsed { opacity: 0; pointer-events: none; }
+    .ec-icon {
+      width: 28px; height: 28px; color: rgba(255,255,255,0.9); flex-shrink: 0;
+      opacity: 0; transition: opacity 300ms 75ms ease-out;
+    }
+    .ec-item[data-active="true"] .ec-icon { opacity: 1; }
+    .ec-title {
+      font-size: 30px; font-weight: 700; color: #fff; line-height: 1.2;
+      font-family: 'Montserrat', sans-serif;
+      opacity: 0; transition: opacity 300ms 150ms ease-out;
+    }
+    .ec-item[data-active="true"] .ec-title { opacity: 1; }
+    .ec-desc {
+      font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.78);
+      max-width: 300px;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      height: calc(1.6em * 3);
+      opacity: 0; transition: opacity 300ms 225ms ease-out;
+    }
+    .ec-item[data-active="true"] .ec-desc { opacity: 1; }
+    .ec-btn {
+      position: relative; display: block; overflow: hidden;
+      margin-top: 20px; padding: 4px; width: 148px; height: 44px;
+      background: rgba(52,90,120,0.2); border: none; border-radius: 0;
+      text-decoration: none; cursor: pointer;
+      opacity: 0; transition: opacity 300ms 280ms ease-out;
+    }
+    .ec-item[data-active="true"] .ec-btn { opacity: 1; }
+    .ec-btn-circle {
+      display: block; height: 36px; width: 36px; border-radius: 0;
+      background: #e3ecf4;
+      transition: width 500ms cubic-bezier(.16,1,.3,1);
+    }
+    .ec-btn:hover .ec-btn-circle { width: 100%; }
+    .ec-btn-arrow {
+      position: absolute; top: 50%; left: 10px;
+      transform: translateY(-50%);
+      display: flex; align-items: center;
+      transition: transform 500ms cubic-bezier(.16,1,.3,1);
+    }
+    .ec-btn:hover .ec-btn-arrow { transform: translateY(-50%) translateX(4px); }
+    .ec-btn-arrow svg { width: 16px; height: 16px; stroke: #fff; stroke-width: 2; fill: none; }
+    .ec-btn-label {
+      position: absolute; top: 50%; left: calc(50% + 8px);
+      transform: translate(-50%, -50%);
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+      color: #e3ecf4; white-space: nowrap;
+      transition: color 500ms;
+    }
+    .ec-btn:hover .ec-btn-label { color: #ffffff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+    .ec-btn--explore .ec-btn-label { color: #345a78; }
+    .ec-btn--explore:hover .ec-btn-label { color: var(--steel); }
+    .ec-btn--mission { background: rgba(71,118,159,0.08); }
+    .ec-btn--mission .ec-btn-circle { background: #345a78; }
+    #process .ec-btn .ec-btn-circle { background: #345a78; }
+    #projects .ec-btn .ec-btn-circle { background: #345a78; }
+    .ec-btn--mission .ec-btn-label { color: #47769f; font-weight: 700; letter-spacing: 1.4px; }
+    .ec-btn--mission:hover .ec-btn-label { color: #fff; }
+    .ec-btn--mission .ec-btn-arrow svg { stroke: #fff; }
+    .ec-btn--mission:hover .ec-btn-arrow svg { stroke: #fff; }
+
+    /* HoverSlider — Core Solutions */
+    .hs-container { display:flex; gap:80px; align-items:stretch; min-height:520px; }
+    .hs-list { flex:0 0 360px; display:flex; flex-direction:column; justify-content:center; }
+    .hs-item { padding:22px 0; border-bottom:1px solid rgba(33,55,74,0.12); cursor:pointer; user-select:none; }
+    .hs-item:first-child { border-top:1px solid rgba(33,55,74,0.12); }
+    .hs-title { display:block; font-size:24px; font-weight:700; font-family:'Outfit',sans-serif; color:#21374a; line-height:1; }
+    .hs-item-desc { font-size:14px; color:#6b8394; line-height:1.55; max-height:0; overflow:hidden; opacity:0; margin-top:0; transition:max-height 0.4s ease, opacity 0.35s ease, margin-top 0.4s ease; }
+    .hs-item.active .hs-item-desc { max-height:80px; opacity:1; margin-top:10px; }
+    .hs-item-btn { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; letter-spacing:0.12em; color:#1a6abf; text-decoration:none; max-height:0; overflow:hidden; opacity:0; margin-top:0; transition:max-height 0.4s ease, opacity 0.35s ease, margin-top 0.4s ease; }
+    .hs-item.active .hs-item-btn { max-height:30px; opacity:1; margin-top:14px; }
+    .hs-images { flex:0 0 460px; position:relative; overflow:hidden; height:550px; align-self:center; }
+    .hs-slide { position:absolute; inset:0; clip-path:polygon(0% 0%,100% 0%,100% 0%,0% 0%); transition:clip-path 0.8s cubic-bezier(0.33,1,0.68,1); }
+    .hs-slide.active { clip-path:polygon(0% 0%,100% 0%,100% 100%,0% 100%); }
+    .hs-img { width:100%; height:100%; object-fit:cover; display:block; filter:brightness(0.45); }
+    .hs-slide::before { content:''; position:absolute; inset:0; background:#3ab0e8; mix-blend-mode:color; opacity:0.25; z-index:1; }
+    .hs-slide-overlay { position:absolute; bottom:0; left:0; right:0; padding:28px 32px; background:linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 60%, transparent 100%); z-index:2; }
+    .hs-slide-title { color:#fff; font-size:22px; font-weight:700; font-family:'Outfit',sans-serif; line-height:1.2; margin-bottom:8px; }
+    .hs-slide-desc { color:rgba(255,255,255,0.85); font-size:14px; line-height:1.6; }
+    .hs-slide-overlay .ec-btn-circle { background:#5bb8ff; }
+    .hs-char { position:relative; display:inline-block; overflow:hidden; }
+    .hs-char-dim { display:inline-block; opacity:0.25; transition:transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94), opacity 0.3s ease; }
+    .hs-char-bright { position:absolute; left:0; top:0; display:inline-block; transform:translateY(110%); transition:transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .hs-item.active .hs-char-dim { transform:translateY(-110%); opacity:0; }
+    .hs-item.active .hs-char-bright { transform:translateY(0%); }
+    @media (max-width:768px) { .hs-container { flex-direction:column; } .hs-images { min-height:260px; } }
+
+    /* Skew Cards */
+    .skew-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin: 0 -10px; }
+    .skew-card {
+      position: relative; width: 320px; height: 360px; margin: 40px 24px;
+      transition: transform 500ms ease, filter 350ms ease, opacity 350ms ease;
+    }
+    .skew-cards:has(.skew-card:hover) .skew-card:not(:hover) {
+      filter: saturate(0.8) blur(0.6px);
+      opacity: 0.55;
+    }
+    .skew-card--wide { width: 504px; height: 300px; }
+    .skew-panels-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .skew-card:hover { transform: scale(1.05); }
+    .skew-panel {
+      position: absolute; top: 0; left: 50px; width: 50%; height: 100%;
+      border-radius: 4px; opacity: 0.8;
+      transform: skewX(15deg);
+      transition: all 500ms ease;
+    }
+    .skew-blur { filter: blur(30px); }
+    .skew-card:hover .skew-panel { transform: skewX(0deg); left: 20px; width: calc(100% - 90px); }
+    .skew-blobs { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+    .skew-blob {
+      position: absolute; width: 0; height: 0; border-radius: 4px; opacity: 0;
+      background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: all 500ms ease;
+    }
+    .skew-blob-tl { top: 0; left: 0; transition-duration: 100ms; animation: blob 2s ease-in-out infinite; }
+    .skew-blob-br { bottom: 0; right: 0; animation: blob 2s ease-in-out infinite; animation-delay: -1s; }
+    .skew-card:hover .skew-blob-tl { top: -50px; left: 50px; width: 100px; height: 100px; opacity: 1; }
+    .skew-card:hover .skew-blob-br { bottom: -50px; right: 50px; width: 100px; height: 100px; opacity: 1; transition-duration: 500ms; }
+    @keyframes blob {
+      0%, 100% { transform: translateY(10px); }
+      50% { transform: translateX(-10px); }
+    }
+    .skew-content {
+      position: relative; z-index: 20; left: 0;
+      padding: 20px 40px;
+      height: 100%; box-sizing: border-box;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(20,36,51,0.18);
+      border-radius: 4px; color: #fff;
+      display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start;
+      transition: left 450ms cubic-bezier(0.4,0,0.2,1), padding-top 450ms cubic-bezier(0.4,0,0.2,1);
+    }
+    .skew-card:hover .skew-content { left: -25px; padding-top: 60px; }
+    .skew-content h3 {
+      font-family: 'Montserrat', system-ui, sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 6px; color: #fff;
+    }
+    .skew-subtitle { font-size: 9.5px; color: rgba(255,255,255,0.7); margin-bottom: 14px; font-family: 'Montserrat', system-ui, sans-serif; font-weight: 600; border: 0.25px solid rgba(255,255,255,0.45); padding: 3px 8px; display: inline-block; }
+    .skew-content p { font-size: 13px; line-height: 1.65; margin: 0 0 20px; color: rgba(255,255,255,0.82); max-height: 0; overflow: hidden; opacity: 0; transition: opacity 300ms ease 200ms, max-height 300ms ease 200ms; }
+    .skew-card:hover .skew-content p { max-height: 120px; opacity: 1; }
+    .skew-btn {
+      display: inline-block; font-size: 11px; font-weight: 700; font-family: 'Montserrat', system-ui, sans-serif;
+      color: #000; background: #fff; padding: 8px 16px; border-radius: 0; text-decoration: none;
+      margin-top: auto; align-self: flex-start; transition: background 200ms, box-shadow 200ms, opacity 300ms ease 200ms;
+      opacity: 0;
+    }
+    .skew-card:hover .skew-btn { opacity: 1; }
+    .skew-btn:hover { background: #ffcf4d; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .skew-card:hover .skew-watermark { opacity: 0 !important; }
+    .skew-card--eagent .skew-content { padding-top: 40px; }
+    /* eLLM card — default state mirrors Foundation */
+    .skew-card--ellm:not(:hover) .skew-content p { max-height: 200px; opacity: 1; overflow: visible; color: #fff; text-shadow: 3px 1px 6px #47769f; font-size: 14px; margin-top: 0px; padding-right: 10px; }
+    .skew-card--ellm:hover .skew-content p { display: none; }
+    .skew-card--ellm:hover .skew-subtitle { margin-bottom: 6px; }
+    .ellm-subtitle-default { opacity: 1; max-height: 30px; overflow: hidden; transition: opacity 300ms ease, max-height 300ms ease, margin-bottom 300ms ease; }
+    .skew-card--ellm:not(:hover) .ellm-subtitle-default { margin-bottom: 4px; background: rgba(227,236,244,0.5); }
+    .ellm-subtitle-hover { display: inline-block; opacity: 0; max-height: 0; overflow: hidden; margin: 0; transition: opacity 350ms ease 0ms, max-height 350ms ease 0ms; }
+    .skew-card--ellm:hover .ellm-subtitle-default { opacity: 0; max-height: 0; margin-bottom: 0; }
+    .skew-card--ellm:hover .ellm-subtitle-hover { opacity: 1; max-height: 30px; color: #fff; border-color: rgba(255,255,255,0.45); transition: opacity 350ms ease 380ms, max-height 350ms ease 380ms; }
+    .skew-card--ellm:hover .skew-content { padding-left: 60px; }
+    .skew-card--ellm:hover .skew-panel { left: 10px; width: calc(100% - 70px); }
+    .skew-card--ellm .skew-panel { opacity: 1; }
+    .skew-card--ellm .skew-content { padding-top: 40px; }
+    .skew-card--ellm:hover .skew-content { padding-top: 30px; }
+    .skew-card--ellm:not(:hover) .skew-content h3 { color: #fff; text-shadow: 3px 1px 8px #47769f; line-height: 1.1; font-size: 45px; }
+    .skew-card--ellm:hover .skew-content h3 { line-height: 1.1; font-size: 35px; color: #fff; text-shadow: 0 0 16px rgba(101,209,250,0.5), 0 0 40px rgba(101,209,250,0.3); }
+    .skew-card--ellm .skew-content h3 { transition: font-size 0.5s cubic-bezier(0.16,1,0.3,1), text-shadow 400ms ease; }
+    .skew-card--ellm:not(:hover) .skew-subtitle { color: #fff; text-shadow: 3px 1px 6px #47769f; }
+    .skew-card--ellm .skew-btn { clip-path: inset(0 100% 0 0); color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.15); transition: color 200ms, opacity 350ms ease 0ms, max-height 350ms ease 0ms, clip-path 0ms ease 0ms; }
+    .skew-card--ellm:hover .skew-btn { font-size: 10px; padding: 5px 10px; margin-top: 16px; clip-path: inset(0 0% 0 0); color: #8fb1cc; background: #fff; position: relative; overflow: hidden; isolation: isolate; transition: color 200ms, opacity 0ms ease 1430ms, max-height 0ms ease 1430ms, clip-path 350ms ease 1430ms; }
+    .skew-card--ellm:hover .skew-btn::before { content: ''; position: absolute; inset: 0; background: #5bb8ff; border-radius: 100%; transform: translate(150%, 150%) scale(2.5); transition: transform 1000ms ease; pointer-events: none; }
+    .skew-card--ellm:hover .skew-btn:hover::before { transform: translate(0%, 0%) scale(2.5); }
+    .skew-card--ellm:hover .skew-btn .skew-btn-label { position: relative; z-index: 1; transition: color 500ms ease, text-shadow 500ms ease; }
+    .skew-card--ellm:hover .skew-btn:hover .skew-btn-label { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+    .ellm-bullets { display: grid; grid-template-columns: 1fr; gap: 4px; max-height: 0; overflow: hidden; opacity: 1; transition: max-height 350ms ease 730ms; width: 100%; }
+    .ellm-bullets span { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.9); font-family: 'Montserrat', system-ui, sans-serif; padding: 4px 0 4px 15px; position: relative; opacity: 0; transition: opacity 250ms ease; }
+    .ellm-bullets span::before { content: ''; position: absolute; left: 3px; top: 50%; width: 5px; height: 5px; background: #fff; transform: translateY(-50%) rotate(45deg); }
+    .skew-card--ellm:hover .ellm-bullets { max-height: 150px; transition: max-height 350ms ease 730ms; }
+    .skew-card--ellm:not(:hover) .ellm-bullets { max-height: 0; opacity: 0; transition: opacity 200ms ease 0ms, max-height 200ms ease 0ms; }
+    .skew-card--ellm:hover .ellm-bullets span:nth-child(1) { opacity: 1; transition-delay: 730ms; }
+    .skew-card--ellm:hover .ellm-bullets span:nth-child(2) { opacity: 1; transition-delay: 880ms; }
+    .skew-card--ellm:hover .ellm-bullets span:nth-child(3) { opacity: 1; transition-delay: 1030ms; }
+    .skew-card--ellm:hover .ellm-bullets span:nth-child(4) { opacity: 1; transition-delay: 1180ms; }
+    .skew-card--eagent:not(:hover) .skew-subtitle { color: #fff; text-shadow: 3px 1px 6px #47769f; }
+    /* XSP card — mirrors Foundation card styles */
+    .skew-card--xsp:not(:hover) .skew-content p { max-height: 200px; opacity: 1; overflow: visible; color: #fff; text-shadow: 3px 1px 6px #47769f; font-size: 14px; margin-top: 0px; padding-right: 10px; }
+    .skew-card--xsp:hover .skew-content p { display: none; }
+    .skew-card--xsp:hover .skew-subtitle { margin-bottom: 6px; }
+    .xsp-subtitle-default { opacity: 1; max-height: 30px; overflow: hidden; transition: opacity 300ms ease, max-height 300ms ease, margin-bottom 300ms ease; }
+    .skew-card--xsp:not(:hover) .xsp-subtitle-default { margin-bottom: 8px; background: rgba(227,236,244,0.5); }
+    .xsp-subtitle-hover { display: inline-block; opacity: 0; max-height: 0; overflow: hidden; margin: 0; transition: opacity 350ms ease 0ms, max-height 350ms ease 0ms; }
+    .skew-card--xsp:hover .xsp-subtitle-default { opacity: 0; max-height: 0; margin-bottom: 0; }
+    .skew-card--xsp:hover .xsp-subtitle-hover { opacity: 1; max-height: 30px; color: #fff; border-color: rgba(255,255,255,0.45); transition: opacity 350ms ease 380ms, max-height 350ms ease 380ms; }
+    .skew-card--xsp:hover .skew-content { padding-left: 60px; }
+    .skew-card--xsp:hover .skew-panel { left: 10px; width: calc(100% - 70px); }
+    .skew-card--xsp .skew-panel { opacity: 1; }
+    .xsp-bullets { display: grid; grid-template-columns: 1fr; gap: 4px; max-height: 0; overflow: hidden; opacity: 1; transition: max-height 350ms ease 730ms; width: 100%; }
+    .xsp-bullets span { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.9); font-family: 'Montserrat', system-ui, sans-serif; padding: 4px 0 4px 15px; position: relative; opacity: 0; transition: opacity 250ms ease; }
+    .xsp-bullets span::before { content: ''; position: absolute; left: 3px; top: 50%; width: 5px; height: 5px; background: #fff; transform: translateY(-50%) rotate(45deg); }
+    .skew-card--xsp:hover .xsp-bullets { max-height: 150px; transition: max-height 350ms ease 730ms; }
+    .skew-card--xsp:not(:hover) .xsp-bullets { max-height: 0; opacity: 0; transition: opacity 200ms ease 0ms, max-height 200ms ease 0ms; }
+    .skew-card--xsp:hover .xsp-bullets span:nth-child(1) { opacity: 1; transition-delay: 730ms; }
+    .skew-card--xsp:hover .xsp-bullets span:nth-child(2) { opacity: 1; transition-delay: 880ms; }
+    .skew-card--xsp:hover .xsp-bullets span:nth-child(3) { opacity: 1; transition-delay: 1030ms; }
+    .skew-card--xsp:hover .xsp-bullets span:nth-child(4) { opacity: 1; transition-delay: 1180ms; }
+    .skew-card--xsp .skew-content { padding-top: 40px; }
+    .skew-card--xsp:hover .skew-content { padding-top: 50px; }
+    .skew-card--xsp:not(:hover) .xsp-title-platform { display: none; }
+    .skew-card--xsp:not(:hover) .skew-content h3 { color: #fff; text-shadow: 3px 1px 8px #47769f; line-height: 1.1; font-size: 38px; }
+    .skew-card--xsp:hover .skew-content h3 { line-height: 1.1; font-size: 30px; color: #fff; text-shadow: 0 0 16px rgba(101,209,250,0.5), 0 0 40px rgba(101,209,250,0.3); }
+    .skew-card--xsp .skew-content h3 { transition: font-size 0.5s cubic-bezier(0.16,1,0.3,1), text-shadow 400ms ease; }
+    .skew-card--xsp:not(:hover) .skew-subtitle { color: #fff; text-shadow: 3px 1px 6px #47769f; }
+    .skew-card--xsp .skew-btn { clip-path: inset(0 100% 0 0); color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.15); transition: color 200ms, opacity 350ms ease 0ms, max-height 350ms ease 0ms, clip-path 0ms ease 0ms; }
+    .skew-card--xsp:hover .skew-btn { font-size: 10px; padding: 5px 10px; margin-top: 16px; clip-path: inset(0 0% 0 0); color: #8fb1cc; background: #fff; position: relative; overflow: hidden; isolation: isolate; transition: color 200ms, opacity 0ms ease 1430ms, max-height 0ms ease 1430ms, clip-path 350ms ease 1430ms; }
+    .skew-card--xsp:hover .skew-btn::before { content: ''; position: absolute; inset: 0; background: #5bb8ff; border-radius: 100%; transform: translate(150%, 150%) scale(2.5); transition: transform 1000ms ease; pointer-events: none; }
+    .skew-card--xsp:hover .skew-btn:hover::before { transform: translate(0%, 0%) scale(2.5); }
+    .skew-card--xsp:hover .skew-btn .skew-btn-label { position: relative; z-index: 1; transition: color 500ms ease, text-shadow 500ms ease; }
+    .skew-card--xsp:hover .skew-btn:hover .skew-btn-label { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+    .skew-card--foundation:not(:hover) .skew-content p { max-height: 200px; opacity: 1; overflow: visible; color: #fff; text-shadow: 3px 1px 6px #47769f; font-size: 14px; margin-top: 0px; padding-right: 10px; }
+    .skew-card--foundation:hover .skew-content p { display: none; }
+    .skew-card--foundation:hover .skew-subtitle { margin-bottom: 6px; }
+    .skew-card--foundation:not(:hover) .foundation-subtitle-default { margin-bottom: 8px; background: rgba(227,236,244,0.5); }
+    .foundation-subtitle-hover { display: inline-block; opacity: 0; max-height: 0; overflow: hidden; margin: 0; transition: opacity 350ms ease 0ms, max-height 350ms ease 0ms; }
+    .skew-card--foundation:hover .foundation-subtitle-default { display: none; }
+    .skew-card--foundation:hover .foundation-subtitle-hover { opacity: 1; max-height: 30px; color: #fff; border-color: rgba(255,255,255,0.45); transition: opacity 350ms ease 380ms, max-height 350ms ease 380ms; }
+    .skew-card--foundation:hover .skew-content { padding-left: 60px; }
+    .skew-card--foundation:hover .skew-panel { left: 10px; width: calc(100% - 70px); }
+    .skew-card--foundation .skew-panel { opacity: 1; }
+
+    .foundation-bullets {
+      display: grid; grid-template-columns: 1fr; gap: 4px;
+      max-height: 0; overflow: hidden; opacity: 1;
+      transition: max-height 350ms ease 730ms;
+      width: 100%;
+    }
+    .foundation-bullets span {
+      font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.9); font-family: 'Montserrat', system-ui, sans-serif;
+      padding: 4px 0 4px 15px; position: relative;
+      opacity: 0; transition: opacity 250ms ease;
+    }
+    .skew-card--foundation:hover .foundation-bullets span:nth-child(1) { opacity: 1; transition-delay: 730ms; }
+    .skew-card--foundation:hover .foundation-bullets span:nth-child(2) { opacity: 1; transition-delay: 880ms; }
+    .skew-card--foundation:hover .foundation-bullets span:nth-child(3) { opacity: 1; transition-delay: 1030ms; }
+    .skew-card--foundation:hover .foundation-bullets span:nth-child(4) { opacity: 1; transition-delay: 1180ms; }
+    .foundation-bullets span::before {
+      content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+      width: 5px; height: 5px; background: #fff; transform: translateY(-50%) rotate(45deg); left: 3px;
+    }
+    .skew-card--foundation:hover .foundation-bullets { max-height: 150px; transition: max-height 350ms ease 730ms; }
+    .skew-card--foundation:not(:hover) .foundation-bullets { max-height: 0; opacity: 0; transition: opacity 200ms ease 0ms, max-height 200ms ease 0ms; }
+    .skew-card--foundation .skew-content { padding-top: 40px; }
+    .skew-card--foundation:hover .skew-content { padding-top: 50px; }
+    .skew-card--foundation:not(:hover) .skew-content h3 { color: #fff; text-shadow: 3px 1px 8px #47769f; line-height: 1.1; font-size: 38px; }
+    .skew-card--foundation:not(:hover) .foundation-title-platform { display: none; }
+    .skew-card--foundation:hover .skew-content h3 { line-height: 1.1; font-size: 30px; color: #fff; text-shadow: 0 0 16px rgba(101,209,250,0.5), 0 0 40px rgba(101,209,250,0.3); }
+    .skew-card--foundation .skew-content h3 { transition: font-size 0.5s cubic-bezier(0.16,1,0.3,1); }
+    .skew-card--foundation:not(:hover) .skew-subtitle { color: #fff; text-shadow: 3px 1px 6px #47769f; }
+    .skew-card--foundation .skew-btn { clip-path: inset(0 100% 0 0); color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.15); transition: color 200ms, opacity 350ms ease 0ms, max-height 350ms ease 0ms, clip-path 0ms ease 0ms; }
+    .skew-card--foundation:hover .skew-btn { font-size: 10px; padding: 5px 10px; margin-top: 16px; clip-path: inset(0 0% 0 0); color: #8fb1cc; background: #fff; position: relative; overflow: hidden; isolation: isolate; transition: color 200ms, opacity 0ms ease 1430ms, max-height 0ms ease 1430ms, clip-path 350ms ease 1430ms; }
+    .skew-card--foundation:hover .skew-btn::before { content: ''; position: absolute; inset: 0; background: #5bb8ff; border-radius: 100%; transform: translate(150%, 150%) scale(2.5); transition: transform 1000ms ease; pointer-events: none; }
+    .skew-card--foundation:hover .skew-btn:hover::before { transform: translate(0%, 0%) scale(2.5); }
+    .skew-card--foundation:hover .skew-btn .skew-btn-label { position: relative; z-index: 1; transition: color 500ms ease, text-shadow 500ms ease; }
+    .skew-card--foundation:hover .skew-btn:hover .skew-btn-label { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+    /* IoT card — mirrors Foundation card styles */
+    .skew-card--iot:not(:hover) .skew-content p { max-height: 200px; opacity: 1; overflow: visible; color: #fff; text-shadow: 3px 1px 6px #47769f; font-size: 14px; margin-top: 0px; padding-right: 10px; }
+    .skew-card--iot:hover .skew-content p { display: none; }
+    .skew-card--iot:hover .skew-subtitle { margin-bottom: 6px; }
+    .iot-subtitle-default { opacity: 1; max-height: 30px; overflow: hidden; transition: opacity 300ms ease, max-height 300ms ease, margin-bottom 300ms ease; }
+    .skew-card--iot:not(:hover) .iot-subtitle-default { margin-bottom: 8px; background: rgba(227,236,244,0.5); }
+    .iot-subtitle-hover { display: inline-block; opacity: 0; max-height: 0; overflow: hidden; margin: 0; transition: opacity 350ms ease 0ms, max-height 350ms ease 0ms; }
+    .skew-card--iot:hover .iot-subtitle-default { opacity: 0; max-height: 0; margin-bottom: 0; }
+    .skew-card--iot:hover .iot-subtitle-hover { opacity: 1; max-height: 30px; color: #fff; border-color: rgba(255,255,255,0.45); transition: opacity 350ms ease 380ms, max-height 350ms ease 380ms; }
+    .skew-card--iot:hover .skew-content { padding-left: 60px; }
+    .skew-card--iot:hover .skew-panel { left: 10px; width: calc(100% - 70px); }
+    .skew-card--iot .skew-panel { opacity: 1; }
+    .iot-bullets { display: grid; grid-template-columns: 1fr; gap: 4px; max-height: 0; overflow: hidden; opacity: 1; transition: max-height 350ms ease 730ms; width: 100%; }
+    .iot-bullets span { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.9); font-family: 'Montserrat', system-ui, sans-serif; padding: 4px 0 4px 15px; position: relative; opacity: 0; transition: opacity 250ms ease; }
+    .iot-bullets span::before { content: ''; position: absolute; left: 3px; top: 50%; width: 5px; height: 5px; background: #fff; transform: translateY(-50%) rotate(45deg); }
+    .skew-card--iot:hover .iot-bullets { max-height: 150px; transition: max-height 350ms ease 730ms; }
+    .skew-card--iot:not(:hover) .iot-bullets { max-height: 0; opacity: 0; transition: opacity 200ms ease 0ms, max-height 200ms ease 0ms; }
+    .skew-card--iot:hover .iot-bullets span:nth-child(1) { opacity: 1; transition-delay: 730ms; }
+    .skew-card--iot:hover .iot-bullets span:nth-child(2) { opacity: 1; transition-delay: 880ms; }
+    .skew-card--iot:hover .iot-bullets span:nth-child(3) { opacity: 1; transition-delay: 1030ms; }
+    .skew-card--iot:hover .iot-bullets span:nth-child(4) { opacity: 1; transition-delay: 1180ms; }
+    .skew-card--iot .skew-content { padding-top: 40px; }
+    .skew-card--iot:hover .skew-content { padding-top: 50px; }
+    .skew-card--iot:not(:hover) .iot-title-platform { display: none; }
+    .skew-card--iot:not(:hover) .skew-content h3 { color: #fff; text-shadow: 3px 1px 8px #47769f; line-height: 1.1; font-size: 38px; }
+    .skew-card--iot:hover .skew-content h3 { line-height: 1.1; font-size: 30px; color: #fff; text-shadow: 0 0 16px rgba(101,209,250,0.5), 0 0 40px rgba(101,209,250,0.3); }
+    .skew-card--iot .skew-content h3 { transition: font-size 0.5s cubic-bezier(0.16,1,0.3,1), text-shadow 400ms ease; }
+    .skew-card--iot:not(:hover) .skew-subtitle { color: #fff; text-shadow: 3px 1px 6px #47769f; }
+    .skew-card--iot .skew-btn { clip-path: inset(0 100% 0 0); color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.15); transition: color 200ms, opacity 350ms ease 0ms, max-height 350ms ease 0ms, clip-path 0ms ease 0ms; }
+    .skew-card--iot:hover .skew-btn { font-size: 10px; padding: 5px 10px; margin-top: 16px; clip-path: inset(0 0% 0 0); color: #8fb1cc; background: #fff; position: relative; overflow: hidden; isolation: isolate; transition: color 200ms, opacity 0ms ease 1430ms, max-height 0ms ease 1430ms, clip-path 350ms ease 1430ms; }
+    .skew-card--iot:hover .skew-btn::before { content: ''; position: absolute; inset: 0; background: #5bb8ff; border-radius: 100%; transform: translate(150%, 150%) scale(2.5); transition: transform 1000ms ease; pointer-events: none; }
+    .skew-card--iot:hover .skew-btn:hover::before { transform: translate(0%, 0%) scale(2.5); }
+    .skew-card--iot:hover .skew-btn .skew-btn-label { position: relative; z-index: 1; transition: color 500ms ease, text-shadow 500ms ease; }
+    .skew-card--iot:hover .skew-btn:hover .skew-btn-label { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+    .skew-card--eagent:not(:hover) .skew-content p { max-height: 200px; opacity: 1; overflow: visible; color: #fff; text-shadow: 3px 1px 6px #47769f; font-size: 14px; margin-top: 0px; padding-right: 10px; }
+    .skew-card--eagent:hover .skew-content p { display: none; }
+    .skew-card--eagent:hover .skew-subtitle { margin-bottom: 6px; }
+    .eagent-subtitle-default { opacity: 1; max-height: 30px; overflow: hidden; transition: opacity 300ms ease, max-height 300ms ease, margin-bottom 300ms ease; }
+    .skew-card--eagent:not(:hover) .eagent-subtitle-default { margin-bottom: 4px; background: rgba(227,236,244,0.5); }
+    .eagent-subtitle-hover { display: inline-block; opacity: 0; max-height: 0; overflow: hidden; margin: 0; transition: opacity 350ms ease 0ms, max-height 350ms ease 0ms; }
+    .skew-card--eagent:hover .eagent-subtitle-default { opacity: 0; max-height: 0; margin-bottom: 0; }
+    .skew-card--eagent:hover .eagent-subtitle-hover { opacity: 1; max-height: 30px; color: #fff; border-color: rgba(255,255,255,0.45); transition: opacity 350ms ease 380ms, max-height 350ms ease 380ms; }
+    .skew-card--eagent:hover .skew-content { padding-left: 60px; padding-top: 30px; }
+    .skew-card--eagent:hover .skew-panel { left: 10px; width: calc(100% - 70px); }
+    .skew-card--eagent .skew-panel { opacity: 1; }
+    .skew-card--eagent:not(:hover) .skew-content h3 { color: #fff; text-shadow: 3px 1px 8px #47769f; line-height: 1.1; font-size: 45px; }
+    .skew-card--eagent:hover .skew-content h3 { line-height: 1.1; font-size: 35px; color: #fff; text-shadow: 0 0 16px rgba(101,209,250,0.5), 0 0 40px rgba(101,209,250,0.3); }
+    .skew-card--eagent .skew-content h3 { transition: font-size 0.5s cubic-bezier(0.16,1,0.3,1), text-shadow 400ms ease; }
+    .skew-card--eagent .skew-btn { clip-path: inset(0 100% 0 0); color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.15); transition: color 200ms, opacity 350ms ease 0ms, max-height 350ms ease 0ms, clip-path 0ms ease 0ms; }
+    .skew-card--eagent:hover .skew-btn { font-size: 10px; padding: 5px 10px; margin-top: 16px; clip-path: inset(0 0% 0 0); color: #8fb1cc; background: #fff; position: relative; overflow: hidden; isolation: isolate; transition: color 200ms, opacity 0ms ease 1430ms, max-height 0ms ease 1430ms, clip-path 350ms ease 1430ms; }
+    .skew-card--eagent:hover .skew-btn::before { content: ''; position: absolute; inset: 0; background: #5bb8ff; border-radius: 100%; transform: translate(150%, 150%) scale(2.5); transition: transform 1000ms ease; pointer-events: none; }
+    .skew-card--eagent:hover .skew-btn:hover::before { transform: translate(0%, 0%) scale(2.5); }
+    .skew-card--eagent:hover .skew-btn .skew-btn-label { position: relative; z-index: 1; transition: color 500ms ease, text-shadow 500ms ease; }
+    .skew-card--eagent:hover .skew-btn:hover .skew-btn-label { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+    .eagent-bullets { display: grid; grid-template-columns: 1fr; gap: 4px; max-height: 0; overflow: hidden; opacity: 1; transition: max-height 350ms ease 730ms; width: 100%; }
+    .eagent-bullets span { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.9); font-family: 'Montserrat', system-ui, sans-serif; padding: 4px 0 4px 15px; position: relative; opacity: 0; transition: opacity 250ms ease; }
+    .eagent-bullets span::before { content: ''; position: absolute; left: 3px; top: 50%; width: 5px; height: 5px; background: #fff; transform: translateY(-50%) rotate(45deg); }
+    .skew-card--eagent:hover .eagent-bullets { max-height: 150px; transition: max-height 350ms ease 730ms; }
+    .skew-card--eagent:not(:hover) .eagent-bullets { max-height: 0; opacity: 0; transition: opacity 200ms ease 0ms, max-height 200ms ease 0ms; }
+    .skew-card--eagent:hover .eagent-bullets span:nth-child(1) { opacity: 1; transition-delay: 730ms; }
+    .skew-card--eagent:hover .eagent-bullets span:nth-child(2) { opacity: 1; transition-delay: 880ms; }
+    .skew-card--eagent:hover .eagent-bullets span:nth-child(3) { opacity: 1; transition-delay: 1030ms; }
+    .skew-card--eagent:hover .eagent-bullets span:nth-child(4) { opacity: 1; transition-delay: 1180ms; }
+    .eagent-subtitle-wm {
+      position: absolute; inset: 0; padding: 20px 30px; overflow: hidden;
+      font-size: 60px; font-weight: 700; font-family: 'Oxanium', system-ui, sans-serif;
+      color: transparent; -webkit-text-stroke: 1px rgba(99,203,251,0.22);
+      letter-spacing: 0.05em; text-transform: uppercase; line-height: 1.05;
+      pointer-events: none; user-select: none; z-index: 21;
+      opacity: 0; transition: opacity 400ms ease;
+    }
+    .skew-card--eagent:not(:hover) .eagent-subtitle-wm { opacity: 1; }
+
+    /* Projects */
+    .proj-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .proj-card {
+      border-radius: 8px; overflow: hidden; background: #fff;
+      border: 1px solid var(--frost); box-shadow: var(--shadow-w);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .proj-card:hover { box-shadow: var(--shadow-card); transform: translateY(-2px); }
+    .proj-img {
+      width: 100%; aspect-ratio: 16/9; background: var(--deep);
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .proj-img-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(71,118,159,0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(71,118,159,0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .proj-tag {
+      position: absolute; top: 14px; left: 14px;
+      background: var(--slate); color: var(--frost);
+      font-size: 10px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1px; padding: 3px 9px; border-radius: 3px; z-index: 1;
+    }
+    .proj-body { padding: 22px; }
+    .proj-body h3 { font-size: 17px; font-weight: 700; color: var(--text-dark); margin-bottom: 7px; line-height: 1.3; }
+    .proj-body p { font-size: 13px; line-height: 1.68; color: var(--text-muted); margin-bottom: 14px; }
+    .proj-meta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .proj-meta span { font-size: 11px; font-weight: 600; color: var(--ash); text-transform: uppercase; letter-spacing: 0.6px; }
+
+    /* Testimonials */
+    .testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .testi {
+      background: var(--deep); border: 1px solid rgba(71,118,159,0.18);
+      border-radius: 8px; padding: 30px;
+    }
+    .testi-q {
+      font-size: 15px; line-height: 1.72; color: var(--frost);
+      font-style: italic; margin-bottom: 22px;
+    }
+    .testi-q::before {
+      content: '\201C'; font-size: 44px; color: var(--steel); line-height: 1;
+      display: block; margin-bottom: 6px; font-style: normal;
+    }
+    .testi-author { display: flex; align-items: center; gap: 11px; }
+    .testi-av {
+      width: 38px; height: 38px; border-radius: 50%; background: var(--slate);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: var(--sky); flex-shrink: 0;
+    }
+    .testi-name { font-size: 14px; font-weight: 700; color: #fff; }
+    .testi-role { font-size: 12px; color: var(--ash); }
+
+    /* CTA */
+    .cta-band {
+      background: #fff;
+      padding: 64px 0; text-align: center;
+    }
+    .cta-card {
+      border: 1px solid rgba(91,184,255,0.2);
+      box-shadow: 0 8px 40px rgba(20,36,51,0.08), 0 1px 4px rgba(20,36,51,0.05);
+      padding: 72px 80px;
+      position: relative; overflow: hidden;
+    }
+    #particles-js {
+      position: absolute; inset: 0; z-index: 0;
+      background: #e3ecf4;
+    }
+    .cta-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: rgba(227, 236, 244, 0.72);
+      pointer-events: none;
+    }
+    .cta-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .cta-band h2 {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 39px; font-weight: 700; color: var(--deep);
+      text-transform: uppercase; letter-spacing: 0; line-height: 1.04;
+      white-space: nowrap; margin: 0 0 25px; text-align: center;
+      transform: scaleY(1.4); transform-origin: center top; display: block;
+    }
+    .cta-band h2 em { font-style: normal; color: var(--steel); }
+    .cta-band-sub { font-size: 17px; color: var(--slate); line-height: 1.7; max-width: 680px; margin: 0 auto 36px; text-align: center; width: 100%; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    /* CTA entrance animation — scroll-triggered stagger */
+    .cta-el { opacity: 0; transform: translateY(20px); }
+    .cta-band.in-view .cta-el { animation: hero-fade-up .6s ease-out both; }
+    .cta-inner .cta-el:nth-child(1) { animation-delay: .15s; }
+    .cta-inner .cta-el:nth-child(2) { animation-delay: .30s; }
+    .cta-inner .cta-el:nth-child(3) { animation-delay: .45s; }
+
+    /* Footer */
+    footer { background: #142433; border-top: 1px solid rgba(71,118,159,0.14); padding: 60px 0 32px; }
+    .ft-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; margin-bottom: 52px; }
+    .ft-left { flex: 1; }
+    .ft-brand-name { font-family: 'Montserrat', system-ui, sans-serif; font-size: 38px; font-weight: 700; color: #fff; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1; }
+    .ft-brand-desc { font-size: 15px; line-height: 1.7; color: #e3ecf4; max-width: 420px; margin-bottom: 28px; }
+    .ft-nav { display: flex; flex-wrap: wrap; row-gap: 10px; margin-bottom: 32px; }
+    .ft-nav a { font-size: 13px; color: var(--ash); text-decoration: none; padding-right: 24px; transition: color .15s; }
+    .ft-nav a:hover { color: var(--sky); }
+    .ft-social { display: flex; gap: 18px; }
+    .ft-social a { color: var(--ash); transition: color .15s; display: flex; }
+    .ft-social a:hover { color: #fff; }
+    .ft-social svg { width: 19px; height: 19px; display: block; }
+    .ft-cols { display: flex; gap: 80px; flex-shrink: 0; align-items: flex-start; padding-top: 60px; }
+    .ft-col-label { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; color: #fff; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 28px; }
+    .ft-col-links { display: flex; flex-direction: column; gap: 18px; }
+    .ft-col-links a { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 400; color: var(--haze); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: color .15s; }
+    .ft-col-links a:hover { color: #fff; }
+    .ft-addr { flex-shrink: 0; width: 260px; display: flex; flex-direction: column; gap: 28px; }
+    .ft-addr-region { display:inline-flex; align-items:center; font-family:'Oxanium',system-ui,sans-serif; font-size:9px; font-weight:500; letter-spacing:0.18em; color:#5b9ec4; text-transform:uppercase; background:rgba(91,184,255,0.08); border:1px solid rgba(91,184,255,0.2); padding:4px 10px; margin-bottom:12px; }
+    .ft-addr-name { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+    .ft-addr-body { font-size: 12px; line-height: 1.7; color: #e3ecf4; opacity: 0.7; }
+    .ft-addr-body svg { stroke: #e3ecf4 !important; opacity: 0.7; }
+    .ft-addr-body a { color: #e3ecf4; text-decoration: none; transition: color .15s; }
+    .ft-addr-body a:hover { color: var(--sky); }
+    .ft-right { width: 300px; flex-shrink: 0; padding-top: 8px; }
+    .ft-nl-title { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+    .ft-nl-sub { font-size: 13px; color: var(--ash); margin-bottom: 16px; line-height: 1.55; }
+    .ft-nl-form { display: flex; margin-bottom: 12px; }
+    .ft-nl-input {
+      flex: 1; background: rgba(255,255,255,0.07); border: 1px solid rgba(143,177,204,0.2);
+      border-right: none; color: #fff; font-size: 13px; padding: 11px 14px;
+      outline: none; border-radius: 0; font-family: var(--font);
+      transition: border-color .2s, background .2s;
+    }
+    .ft-nl-input::placeholder { color: var(--ash); }
+    .ft-nl-input:focus { border-color: rgba(143,177,204,0.5); background: rgba(255,255,255,0.1); }
+    .ft-nl-btn {
+      background: var(--steel); color: #fff; border: none;
+      font-family: var(--font); font-size: 13px; font-weight: 600;
+      padding: 11px 22px; cursor: pointer; border-radius: 0; white-space: nowrap;
+      transition: background .2s;
+    }
+    .ft-nl-btn:hover { background: var(--slate); }
+    .ft-nl-consent { font-size: 11px; color: var(--ash); line-height: 1.55; }
+    .ft-nl-consent a { color: var(--haze); text-decoration: underline; }
+    .ft-btm {
+      border-top: 1px solid rgba(71,118,159,0.14); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .ft-copy { font-size: 12px; color: var(--ash); }
+    .ft-legal { display: flex; flex-wrap: wrap; gap: 20px; }
+    .ft-legal a { font-size: 12px; color: var(--ash); text-decoration: none; transition: color .15s; }
+    .ft-legal a:hover { color: var(--haze); }
+
+    /* Utilities */
+    .mt-8  { margin-top: 8px;  } .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; } .mt-32 { margin-top: 32px; }
+    .mt-40 { margin-top: 40px; } .mt-48 { margin-top: 48px; }
+    .flex-between { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .svc-grid, .proj-grid { grid-template-columns: repeat(2,1fr); }
+      .stats-grid { grid-template-columns: repeat(2,1fr); }
+      .ft-main { flex-direction: column; }
+      .ft-right { width: 100%; }
+      .proc { grid-template-columns: repeat(2,1fr); gap: 36px; }
+      .ec-list { grid-template-columns: 1fr; grid-template-rows: 5fr 1fr 1fr 1fr 1fr; height: 700px; transition: grid-template-rows 500ms ease-out; }
+      .ec-collapsed { writing-mode: horizontal-tb; transform: none; }
+      .proc::before { display: none; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .wrap { padding: 0 20px; }
+      section { padding: 64px 0; }
+      .hero { padding: 100px 0 64px; }
+      .hero h1 { letter-spacing: -1px; }
+      .hero-stats { flex-direction: column; gap: 10px; padding-bottom: 24px; }
+      .hero-stat { min-width: 0; }
+      .svc-grid, .proj-grid, .testi-grid { grid-template-columns: 1fr; }
+      .split, .split.flip { grid-template-columns: 1fr; gap: 36px; direction: ltr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .ft-brand-name { font-size: 28px; }
+      .proc { grid-template-columns: 1fr; gap: 28px; }
+      .ec-list { height: 600px; }
+      .nav-cta .btn-outline { display: none; }
+      .eyebrow-dot { display: none; }
+    }
+  .feat-icon-dark {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    background: #1a6abf;
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(16,24,40,0.1), 0 1px 3px rgba(16,24,40,0.06), inset 0 -1px 0 rgba(0,0,0,0.12);
+  }
+  .feat-icon-dark::before {
+    content: '';
+    position: absolute;
+    inset: 1px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 11px;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+  }
+  .feat-icon-dark svg {
+    width: 28px;
+    height: 28px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Dynamic Island TOC */
+  #toc-backdrop {
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(0,0,0,0.28);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  #toc-backdrop.toc-open { opacity: 1; pointer-events: auto; }
+
+  #toc-island {
+    position: fixed; bottom: 32px; right: 32px;
+    z-index: 1000;
+    background: rgba(33, 55, 74, 1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 0;
+    width: 44px; height: 44px;
+    overflow: hidden;
+    opacity: 0; pointer-events: none;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 0 0 0.5px rgba(255,255,255,0.05), inset 0 1px 0 rgba(255,255,255,0.06);
+    transition: width 0.5s cubic-bezier(0.22,1,0.36,1),
+                height 0.5s cubic-bezier(0.22,1,0.36,1),
+                border-radius 0.5s cubic-bezier(0.22,1,0.36,1),
+                opacity 0.4s ease;
+    user-select: none;
+  }
+  #toc-island.toc-visible { opacity: 1; pointer-events: auto; }
+  #toc-island.toc-open { width: 260px; height: 400px; border-radius: 0; }
+
+  /* Collapsed pill */
+  #toc-pill {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    opacity: 1; transition: opacity 0.18s ease;
+  }
+  #toc-island.toc-open #toc-pill { opacity: 0; pointer-events: none; }
+
+  #toc-section-label { display: none; }
+  #toc-progress-ring {
+    flex-shrink: 0; width: 28px; height: 28px;
+  }
+  #toc-progress-ring svg {
+    width: 100%; height: 100%; display: block;
+  }
+  .toc-ring-dot { transition: stroke 0.3s ease; fill: none; }
+
+  /* Expanded panel */
+  #toc-panel {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s ease 0.1s;
+  }
+  #toc-island.toc-open #toc-panel { opacity: 1; pointer-events: auto; }
+
+  #toc-panel-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 18px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    flex-shrink: 0;
+  }
+  #toc-panel-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: #e3ecf4;
+  }
+  #toc-close-btn {
+    width: 22px; height: 22px;
+    background: none; border: none;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.45); font-size: 16px; line-height: 1; font-weight: 700; -webkit-text-stroke: 0.5px currentColor;
+    transition: color 0.15s, transform 0.15s; padding: 0;
+  }
+  #toc-close-btn:hover { color: #65d1fa; transform: scale(1.2); }
+
+  #toc-list {
+    flex: 1; overflow-y: auto; padding: 10px 10px 10px;
+  }
+  #toc-list::-webkit-scrollbar { width: 3px; }
+  #toc-list::-webkit-scrollbar-track { background: transparent; }
+  #toc-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 2px; }
+
+  .toc-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 10px; border-radius: 0;
+    cursor: pointer; margin-bottom: 2px;
+    transition: background 0.15s;
+  }
+  .toc-item:hover { background: rgba(255,255,255,0.06); }
+  .toc-item:hover .toc-dot { background: #65d1fa; }
+  .toc-item:hover .toc-label { color: #65d1fa; }
+  .toc-item.toc-active { background: rgba(91,184,255,0.1); }
+
+  .toc-dot {
+    width: 6px; height: 6px; flex-shrink: 0;
+    background: rgba(255,255,255,0.2);
+    transform: rotate(45deg);
+    transition: background 0.2s, transform 0.2s;
+  }
+  .toc-item.toc-active .toc-dot { background: #fff; transform: rotate(45deg) scale(1.4); box-shadow: 0 0 3px 1px rgba(255,255,255,0.2); }
+
+  .toc-label {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    font-size: 13px; font-weight: 480;
+    color: rgba(255,255,255,0.45);
+    transition: color 0.2s, font-weight 0.2s;
+  }
+  .toc-item.toc-active .toc-label { color: #fff; font-weight: 600; }
+
+  #toc-panel-footer {
+    padding: 12px 18px 18px; flex-shrink: 0;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+  .toc-progress-bar {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 6px 0;
+  }
+  .toc-prog-dot {
+    flex: 1; height: 3px; border-radius: 0;
+    background: rgba(255,255,255,0.10);
+    transition: background 0.3s ease;
+    margin: 0 2px;
+  }
+
+    /* Core Solutions — CS3 carousel cards */
+    .cs3-carousel { position: relative; }
+    .cs3-track-wrap { overflow: hidden; }
+    .cs3-grid { display: flex; gap: 8px; transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1); }
+    .cs3-card { display: grid; grid-template-rows: auto auto 1fr auto; background: #fff; border: 1px solid rgba(33,55,74,0.12); border-radius: 0; overflow: hidden; flex-shrink: 0; }
+    .cs3-img-wrap { aspect-ratio: 3/4; overflow: hidden; display: block; position: relative; }
+    .cs3-img-wrap::after { content: ''; position: absolute; inset: 30% 0 0 0; background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.82) 100%); pointer-events: none; }
+    .cs3-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 0.4s ease; }
+    .cs3-img-wrap:hover img { transform: scale(1.08); }
+    .cs3-img-title { position: absolute; bottom: 14px; left: 14px; right: 14px; font-size: 25px; font-weight: 600; color: #fff; font-family: 'Montserrat', sans-serif; line-height: 1.3; pointer-events: none; z-index: 1; text-shadow: 0 1px 12px rgba(0,0,0,0.5); }
+    .cs3-card-header { padding: 14px 14px 6px; }
+    .cs3-card-content { padding: 0 14px 6px; }
+    .cs3-card-desc { font-size: 16px; line-height: 1.6; color: #21374a; font-family: 'Outfit', sans-serif; font-weight: 300; margin: 0; }
+    .cs3-card-footer { padding: 30px 14px 14px; }
+    .cs3-nav { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
+    .cs3-nav-btn { width: 40px; height: 40px; border-radius: 0; border: 1.5px solid rgba(33,55,74,0.2); background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s, border-color 0.2s; }
+    .cs3-nav-btn:hover { background: #21374a; border-color: #21374a; }
+    .cs3-nav-btn:hover svg { stroke: #fff; }
+    .cs3-nav-btn:disabled { opacity: 0.3; cursor: default; pointer-events: none; }
+    .cs3-nav-btn svg { width: 16px; height: 16px; stroke: #21374a; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .cs3-ec-btn { position: relative; display: block; overflow: hidden; padding: 2px; width: 118px; height: 34px; background: transparent; border: none; border-radius: 0; text-decoration: none; cursor: pointer; }
+    .cs3-ec-circle { display: block; height: 29px; width: 29px; border-radius: 0; background: #47769f; transition: width 500ms cubic-bezier(.16,1,.3,1); }
+    .cs3-ec-btn:hover .cs3-ec-circle { width: 100%; }
+    .cs3-ec-arrow { position: absolute; top: 50%; left: 7px; transform: translateY(-50%); display: flex; align-items: center; transition: transform 500ms cubic-bezier(.16,1,.3,1); }
+    .cs3-ec-btn:hover .cs3-ec-arrow { transform: translateY(-50%) translateX(4px); }
+    .cs3-ec-arrow svg { width: 14px; height: 14px; stroke: #fff; stroke-width: 2; fill: none; }
+    .cs3-ec-label { position: absolute; top: 50%; left: calc(50% + 9px); transform: translate(-50%, -50%); font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0; color: #21374a; white-space: nowrap; transition: color 500ms; }
+    .cs3-ec-btn:hover .cs3-ec-label { color: #fff; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <img src="brand-assets/EPC-logo-01.png" alt="EPC"><span class="logo-txt"><span class="logo-epc">EPC</span> solutions</span>
+  </a>
+  <div class="nav-in">
+    <ul class="nav-links">
+      <li class="has-mega">
+        <a href="#process">Solutions <span class="nav-chevron"></span></a>
+        <div class="mega-menu mega-menu--sol">
+          <!-- Left column -->
+          <div class="mega-sol-left">
+            <div class="mega-sol-label">Core Solutions</div>
+            <a href="nec-suite.html" class="mega-sol-item" data-sub="nec">
+              <span class="mega-sol-icon" style="background:none;border-radius:0;align-self:center;"><svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:30px;height:30px;" overflow="visible"><g transform="translate(0,0)"><path d="M -2,9 L 3,9 L 3,23 L 14,23 L 14,29 L -2,29 Z" fill="#65d1fa" stroke="none" opacity="0.8"/><path d="M14 2H4V22H20V8Z" fill="#baeafd" stroke="none"/><path d="M14.2 2.2 L14.2 7.8 L19.8 7.8 Z" fill="#65d1fa" stroke="none"/><line x1="8" y1="9" x2="11" y2="9" stroke="white" stroke-width="2" stroke-linecap="square"/><line x1="16" y1="13" x2="8" y2="13" stroke="white" stroke-width="2" stroke-linecap="square"/><line x1="16" y1="17" x2="8" y2="17" stroke="white" stroke-width="2" stroke-linecap="square"/></g></svg></span>
+              <span><strong class="mega-sol-name">NEC Suite</strong><span class="mega-sol-desc">AI-driven NEC contract<br>management</span></span>
+            </a>
+            <a href="#process" class="mega-sol-item" data-sub="elrcheck">
+              <span class="mega-sol-icon" style="background:none;border-radius:0;align-self:center;"><svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:40px;height:40px;"><g transform="translate(1,-1.25)"><circle cx="9.5" cy="12" r="7.5" fill="none" stroke="#65d1fa" stroke-width="1.8"/><path d="M 13.58,10.10 A 4.5,4.5 0 1,1 11.40,7.92" fill="none" stroke="#65d1fa" stroke-width="1" stroke-linecap="round"/><circle cx="9.5" cy="12" r="2.5" fill="#baeafd" stroke="none"/><line x1="17" y1="19.3" x2="20" y2="22" stroke="#65d1fa" stroke-width="3" stroke-linecap="square"/></g></svg></span>
+              <span><strong class="mega-sol-name">elrCheck</strong><span class="mega-sol-desc">Intelligent engineering<br>inspection &amp; review</span></span>
+            </a>
+            <a href="#process" class="mega-sol-item" data-sub="vsp">
+              <span class="mega-sol-icon" style="background:none;border-radius:0;align-self:center;"><svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:40px;height:40px;"><g transform="translate(-3.1,-5.1) scale(1.26)"><rect x="2.5" y="10" width="19" height="13" fill="none" stroke="#65d1fa" stroke-width="1.2"/><rect x="7.5" y="18.3" width="9" height="1.2" fill="#baeafd" stroke="none"/><rect x="4.5" y="20" width="15" height="2" fill="#84dafb" stroke="none"/><g transform="translate(12,11) scale(0.7) translate(-12,-12.8)"><path d="M 12,3 L 20.5,8 L 12,12.5 L 3.5,8 Z" fill="#65d1fa" stroke="none"/><path d="M 3.5,8 L 12,12.5 L 12,22.6 L 3,18 Z" fill="#baeafd" stroke="none"/><path d="M 12,12.5 L 20.5,8 L 21,18 L 12,22.6 Z" fill="#84dafb" stroke="none"/></g></g></svg></span>
+              <span><strong class="mega-sol-name">VSP</strong><span class="mega-sol-desc">Visual Smart Platform</span></span>
+            </a>
+            <a href="#process" class="mega-sol-item">
+              <span class="mega-sol-icon" style="background:none;border-radius:0;align-self:center;"><svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:50px;height:50px;"><g transform="translate(0,2.25)"><rect x="6" y="2" width="12" height="1" fill="#65d1fa" stroke="none"/><rect x="3" y="4" width="18" height="5" fill="none" stroke="#65d1fa" stroke-width="1.2"/><rect x="5" y="8" width="14" height="3.5" fill="#65d1fa" stroke="none"/><path d="M 5.5,12.5 A 6.5,6.5 0 0,0 18.5,12.5 Z" fill="#65d1fa" stroke="none"/><circle cx="12" cy="15.5" r="2" fill="white" stroke="none"/><circle cx="12" cy="15.5" r="1" fill="#baeafd" stroke="none"/></g></svg></span>
+              <span><strong class="mega-sol-name">VisionAlert</strong><span class="mega-sol-desc">Safety Monitoring System</span></span>
+            </a>
+            <a href="#process" class="mega-sol-item">
+              <span class="mega-sol-icon" style="background:none;border-radius:0;align-self:center;"><svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:60px;height:60px;"><g transform="translate(1.8,0.6) scale(0.82)"><polygon points="12.6,18 15,20.77 27,20.77 24.6,18" fill="#baeafd" stroke="none"/><polygon points="6.3,13.8 9.5,17.5 25.5,17.5 22.3,13.8" fill="#84dafb" stroke="none"/><polygon points="2.2,13.3 24.2,13.3 19.8,7.2 -2.2,7.2" fill="#65d1fa" stroke="none"/></g><polygon points="5.5,0.5 10.8,3.5 10.8,10" fill="#baeafd" stroke="none"/><polygon points="10.8,3.5 16,0.5 10.8,10" fill="#84dafb" stroke="none"/></svg></span>
+              <span><strong class="mega-sol-name">Spatial DeepMap</strong><span class="mega-sol-desc">Facility Operations & Maintenance</span></span>
+            </a>
+          </div>
+          <!-- Right panel: VSP -->
+          <div class="mega-sol-right" id="mega-sub-vsp">
+            <div class="mega-sub-label">VSP by modules</div>
+            <div class="mega-sub-grid">
+              <a href="#process" class="mega-sub-item">
+                <span><strong class="mega-sub-name">Collaboration &amp; Document</strong></span>
+              </a>
+              <a href="#process" class="mega-sub-item">
+                <span><strong class="mega-sub-name">Cost &amp; Contract</strong></span>
+              </a>
+              <a href="#process" class="mega-sub-item">
+                <span><strong class="mega-sub-name">Planning &amp; Schedule</strong></span>
+              </a>
+              <a href="#process" class="mega-sub-item">
+                <span><strong class="mega-sub-name">Supply Chain</strong></span>
+              </a>
+              <a href="#process" class="mega-sub-item">
+                <span><strong class="mega-sub-name">Smart Site Safety</strong></span>
+              </a>
+              <a href="#process" class="mega-sub-item">
+                <span><strong class="mega-sub-name">On-Site Management</strong></span>
+              </a>
+            </div>
+          </div>
+          <!-- Right panel: NEC Suite -->
+          <div class="mega-sol-right" id="mega-sub-nec">
+            <div class="mega-sub-label">NEC Software Suite</div>
+            <div class="mega-sub-grid">
+              <a href="payalx.html" class="mega-sub-item">
+                <span><strong class="mega-sub-name">PayAlx</strong><span class="mega-sub-desc">Smart Cost Control</span></span>
+              </a>
+              <a href="cms.html" class="mega-sub-item">
+                <span><strong class="mega-sub-name">CMS</strong><span class="mega-sub-desc">Contract Management System</span></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="has-mega">
+        <a href="#capabilities">Technology <span class="nav-chevron"></span></a>
+        <div class="mega-menu mega-menu--tech">
+          <div class="mega-sol-left">
+            <div class="mega-sol-label">Core Technologies<a href="#capabilities" class="mega-sol-cta">View All</a></div>
+            <a href="#capabilities" class="mega-tech-item">
+              <span class="mega-sol-icon" style="background:none;border-radius:0;align-self:center;"><svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:48px;height:48px;"><g transform="translate(0,3.8)"><polygon points="2,15.3 12,12.3 22,15.3 12,18.3" fill="#65d1fa" stroke="none"/><polygon points="4,12.3 12,9.9 20,12.3 12,14.7" fill="#baeafd" stroke="none"/><polygon points="3,8.2 12,5.5 21,8.2 12,10.9" fill="#84dafb" stroke="none"/><polygon points="2,4.2 12,1.2 22,4.2 12,7.2" fill="#65d1fa" stroke="none"/></g></svg></span>
+              <span><strong class="mega-sol-name">eLLM</strong><span class="mega-sol-desc">Engineering Smart Language Model</span></span>
+            </a>
+            <a href="#capabilities" class="mega-tech-item">
+              <span class="mega-sol-icon" style="background:none;border-radius:0;align-self:center;"><svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:40px;height:40px;"><path d="M 19,8.5 L 21.8,8.5 L 21.8,17 L 19.25,17 L 20.1,21.25 L 14.15,17 L 8.2,17 L 8.2,15 L 19,15 Z" fill="#baeafd" stroke="none"/><path d="M 2,4 L 18,4 L 18,14 L 11,14 L 4,19 L 5,14 L 2,14 Z" fill="#65d1fa" stroke="none"/><rect x="4.9" y="7.75" width="1.5" height="2.5" fill="#fff" stroke="none"/><rect x="7.9" y="6.6" width="1.5" height="4.8" fill="#fff" stroke="none"/><rect x="10.9" y="5.5" width="1.5" height="7" fill="#fff" stroke="none"/><rect x="13.9" y="7.75" width="1.5" height="2.5" fill="#fff" stroke="none"/></svg></span>
+              <span><strong class="mega-sol-name">eAgent</strong><span class="mega-sol-desc">Engineering Agent Platform</span></span>
+            </a>
+            <a href="#capabilities" class="mega-tech-item">
+              <span class="mega-sol-icon" style="background:none;border-radius:0;align-self:center;"><svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:40px;height:40px;"><g transform="translate(12,18) scale(0.6) translate(-12,-12.8)"><path d="M 12,3 L 20.5,8 L 12,12.5 L 3.5,8 Z" fill="#65d1fa" stroke="none"/><path d="M 3.5,8 L 12,12.5 L 12,22.6 L 3,18 Z" fill="#baeafd" stroke="none"/><path d="M 12,12.5 L 20.5,8 L 21,18 L 12,22.6 Z" fill="#84dafb" stroke="none"/></g><g transform="translate(12,8) scale(0.8) translate(-12,-12.8)"><path d="M 12,3 L 20.5,8 L 12,12.5 L 3.5,8 Z" fill="#65d1fa" stroke="none"/><path d="M 3.5,8 L 12,12.5 L 12,22.6 L 3,18 Z" fill="#baeafd" stroke="none"/><path d="M 12,12.5 L 20.5,8 L 21,18 L 12,22.6 Z" fill="#84dafb" stroke="none"/></g></svg></span>
+              <span><strong class="mega-sol-name">XSP Platform</strong><span class="mega-sol-desc">BIM Data Management</span></span>
+            </a>
+            <a href="#capabilities" class="mega-tech-item">
+              <span class="mega-sol-icon" style="background:none;border-radius:0;align-self:center;"><svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:40px;height:40px;"><ellipse cx="12" cy="5" rx="9" ry="3" fill="#65d1fa" stroke="none"/><path d="M 3,6 c0 1.66 4.03 3 9 3 s9-1.34 9-3 L 21,9.5 c0 1.66 -4.03 3 -9 3 s-9-1.34-9-3 Z" fill="#84dafb" stroke="none"/><path d="M 3,10.5 c0 1.66 4.03 3 9 3 s9-1.34 9-3 L 21,14 c0 1.66 -4.03 3 -9 3 s-9-1.34-9-3 Z" fill="#baeafd" stroke="none"/><path d="M 3,15 c0 1.66 4.03 3 9 3 s9-1.34 9-3 L 21,18.5 c0 1.66 -4.03 3 -9 3 s-9-1.34-9-3 Z" fill="#65d1fa" stroke="none"/></svg></span>
+              <span><strong class="mega-sol-name">Foundation Platform</strong><span class="mega-sol-desc">Process & Data Configuration</span></span>
+            </a>
+            <a href="#capabilities" class="mega-tech-item">
+              <span class="mega-sol-icon" style="background:none;border-radius:0;align-self:center;"><svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:40px;height:40px;"><g transform="translate(12,13) scale(1.1) translate(-12,-13)"><path d="M 4,17 A 4,4 0 0,1 7,10 A 5.1,5.1 0 0,1 16.5,10 L 16.5,17 Z" fill="#65d1fa" stroke="none"/><path d="M 17.5,17 L 17.5,10 A 4,4 0 0,1 21,17 Z" fill="#84dafb" stroke="none"/><circle cx="17" cy="17" r="2.8" fill="none" stroke="#baeafd" stroke-width="1.2"/><circle cx="17" cy="17" r="1.2" fill="none" stroke="#baeafd" stroke-width="1.2"/></g></svg></span>
+              <span><strong class="mega-sol-name">IoT Platform</strong><span class="mega-sol-desc">High-Performance Connectivity</span></span>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li>
+        <a href="#">Smart Lock</a>
+      </li>
+      <li class="has-mega">
+        <a href="#projects">Case studies <span class="nav-chevron"></span></a>
+        <div class="mega-menu mega-menu--tech">
+          <div class="mega-sol-left">
+            <div class="mega-sol-label">By Series<a href="#projects" class="mega-sol-cta">View All</a></div>
+            <a href="#projects" class="mega-tech-item">
+              <span><strong class="mega-sol-name">NEC Series</strong></span>
+            </a>
+            <a href="#projects" class="mega-tech-item">
+              <span><strong class="mega-sol-name">4S Series</strong></span>
+            </a>
+            <a href="#projects" class="mega-tech-item">
+              <span><strong class="mega-sol-name">elrCheck Series</strong></span>
+            </a>
+            <a href="#projects" class="mega-tech-item">
+              <span><strong class="mega-sol-name">VSP Series</strong></span>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li class="has-mega">
+        <a href="#">Company <span class="nav-chevron"></span></a>
+        <div class="mega-menu mega-menu--tech">
+          <div class="mega-sol-left">
+            <a href="about.html" class="mega-tech-item">
+
+              <span><strong class="mega-sol-name">About EPC</strong></span>
+            </a>
+            <a href="journey.html" class="mega-tech-item">
+
+              <span><strong class="mega-sol-name">Our Journey</strong></span>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li><a href="#news">News</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn-nav-cta"><span class="btn-nav-cta-label">Get Started</span><span class="btn-nav-cta-fill">Get Started</span></a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="wrap hero-in">
+    <div class="eyebrow on-dark" style="color:#5bb8ff;-webkit-text-fill-color:#5bb8ff;font-weight:500;font-family:'Oxanium',sans-serif;font-size:12px;">
+      <img src="brand-assets/graphic/bulb-02.svg" alt="" style="width:27px;height:27px;object-fit:contain;display:block;align-self:flex-end;margin-bottom:4px;">
+      AI-Empowered Construction Intelligence
+    </div>
+    <h1>BUILD<br><span class="rotating-wrap"><span class="rotating-placeholder">SMARTER.</span><span class="rotating-word" id="rotating-word">SMARTER.</span></span></h1>
+    <p class="hero-sub">
+      Pioneering AI platforms for empowering the full lifecycle of engineering and construction.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-contact">
+        <span class="btn-contact-arr-l" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+        <span class="btn-contact-label">Get Started</span>
+        <span class="btn-contact-circle" aria-hidden="true"></span>
+        <span class="btn-contact-arr-r" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-stats-overlay">
+    <div class="wrap">
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="stat-val">25<span style="font-size:0.8em;vertical-align:bottom;line-height:1;">+</span></span>
+          <span class="stat-lbl">Years of Industry Experience</span>
+          <p class="stat-desc">Years of engineering excellence since 2000</p>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-val">50<span style="font-size:0.8em;vertical-align:bottom;line-height:1;">+</span></span>
+          <span class="stat-lbl">Global Clients</span>
+          <p class="stat-desc">Successfully delivered projects across Hong Kong, Mainland China, Middle East and Africa</p>
+        </div>
+        <div class="hero-stat">
+          <span class="stat-val">200<span style="font-size:0.8em;vertical-align:bottom;line-height:1;">+</span></span>
+          <span class="stat-lbl">AI Modules</span>
+          <p class="stat-desc">Specialized proprietary software components</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<div class="clients">
+  <div class="clients-lbl" style="color:#21374a;">Trusted by industry leaders across Hong Kong and Beyond</div>
+  <div class="clients-track-wrap">
+    <div class="clients-track" aria-label="Client logos">
+      <img src="brand-assets/clients/client-01.png" alt="Toyota">
+      <img src="brand-assets/clients/client-02.png" alt="Anadarko">
+      <img src="brand-assets/clients/client-03.png" alt="ConocoPhillips">
+      <img src="brand-assets/clients/client-04.png" alt="CEDD" style="mix-blend-mode:multiply;">
+      <img src="brand-assets/clients/client-05.png" alt="Client 5" style="height:130px;width:130px;mix-blend-mode:multiply;">
+      <img src="brand-assets/clients/client-06.png" alt="Client 6">
+      <img src="brand-assets/clients/client-07.png" alt="Client 7">
+      <img src="brand-assets/clients/client-08.png" alt="Client 8">
+      <img src="brand-assets/clients/client-09.png" alt="Client 9">
+      <img src="brand-assets/clients/client-10.png" alt="Client 10">
+      <img src="brand-assets/clients/client-11.png" alt="Client 11">
+      <img src="brand-assets/clients/client-12.png" alt="Client 12">
+      <img src="brand-assets/clients/client-13.png" alt="Client 13">
+      <img src="brand-assets/clients/client-14.png" alt="Client 14">
+      <!-- duplicate set for seamless loop -->
+      <img src="brand-assets/clients/client-01.png" alt="" aria-hidden="true">
+      <img src="brand-assets/clients/client-02.png" alt="" aria-hidden="true">
+      <img src="brand-assets/clients/client-03.png" alt="" aria-hidden="true">
+      <img src="brand-assets/clients/client-04.png" alt="" aria-hidden="true" style="mix-blend-mode:multiply;">
+      <img src="brand-assets/clients/client-05.png" alt="" aria-hidden="true" style="height:130px;width:130px;mix-blend-mode:multiply;">
+      <img src="brand-assets/clients/client-06.png" alt="" aria-hidden="true">
+      <img src="brand-assets/clients/client-07.png" alt="" aria-hidden="true">
+      <img src="brand-assets/clients/client-08.png" alt="" aria-hidden="true">
+      <img src="brand-assets/clients/client-09.png" alt="" aria-hidden="true">
+      <img src="brand-assets/clients/client-10.png" alt="" aria-hidden="true">
+      <img src="brand-assets/clients/client-11.png" alt="" aria-hidden="true">
+      <img src="brand-assets/clients/client-12.png" alt="" aria-hidden="true">
+      <img src="brand-assets/clients/client-13.png" alt="" aria-hidden="true">
+      <img src="brand-assets/clients/client-14.png" alt="" aria-hidden="true">
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" data-toc-title="Mission" style="background:#fff;">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:stretch; margin-bottom:56px;">
+      <div class="sh" style="margin-bottom:0;">
+        <div class="eyebrow on-light">Our Mission</div>
+        <h2 style="line-height:1.25;color:#000;font-family:'Outfit',sans-serif;">Help our customers<br>work <span style="background:linear-gradient(90deg,#1a6abf 0%,#3ab0e8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">SMARTER</span></h2>
+        <p style="color:#21374a;font-size:17px;">Our solutions are built to empower construction professionals with intelligent tools that improves accuracy, accelerates workflows, and reduces operational costs.</p>
+        <p style="margin-top:16px;color:#21374a;font-size:17px;">With the four ABCS platforms, EPC is among the few companies that possess full-stack data capabilities across engineering and construction projects — covering design, project management, and on-site safety.</p>
+        <div style="margin-top:28px;display:flex;flex-direction:column;gap:10px;">
+          <div style="border-radius:0;padding:14px 18px;background:#f5f7fa;">
+            <span style="font-size:15px;color:#21374a;font-weight:550;line-height:1.4;font-family:'Montserrat',sans-serif;">AI + Robotic</span>
+            <span style="display:block;font-size:11px;color:#5bb8ff;font-weight:400;font-family:'Montserrat',sans-serif;margin-top:-1px;">supported by eLLM</span>
+          </div>
+          <div style="border-radius:0;padding:14px 18px;background:#f5f7fa;">
+            <span style="font-size:15px;color:#21374a;font-weight:550;line-height:1.4;font-family:'Montserrat',sans-serif;">BIM &amp; Data Harmonization</span>
+            <span style="display:block;font-size:11px;color:#5bb8ff;font-weight:400;font-family:'Montserrat',sans-serif;margin-top:-1px;">supported by XSP platform</span>
+          </div>
+          <div style="border-radius:0;padding:14px 18px;background:#f5f7fa;">
+            <span style="font-size:15px;color:#21374a;font-weight:550;line-height:1.4;font-family:'Montserrat',sans-serif;">Capital Project Management</span>
+            <span style="display:block;font-size:11px;color:#5bb8ff;font-weight:400;font-family:'Montserrat',sans-serif;margin-top:-1px;">supported by Foundation</span>
+          </div>
+          <div style="border-radius:0;padding:14px 18px;background:#f5f7fa;">
+            <span style="font-size:15px;color:#21374a;font-weight:550;line-height:1.4;font-family:'Montserrat',sans-serif;">Smart Site Safety &amp; Environmental System (4S)</span>
+            <span style="display:block;font-size:11px;color:#5bb8ff;font-weight:400;font-family:'Montserrat',sans-serif;margin-top:-1px;">supported by IoT platform</span>
+          </div>
+        </div>
+        <div style="margin-top:20px;display:flex;justify-content:flex-end;">
+          <a href="#capabilities" class="ec-btn ec-btn--mission" style="opacity:1;margin-top:0;"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">EXPLORE</span></a>
+        </div>
+      </div>
+      <div style="border-radius:0; overflow:hidden; min-height:480px;">
+        <img src="brand-assets/stock/rhythmuswege-construction-site-285645.jpg" alt="EPC Solutions" style="width:100%; height:100%; object-fit:cover; object-position:30% center; display:block;">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- MARKET DIFFERENTIATION -->
+<section id="market" data-toc-title="Overview" style="background:#fff;font-family:'Outfit',sans-serif;">
+  <div class="wrap">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:stretch;">
+      <div style="border-radius:0; overflow:hidden; min-height:480px;">
+        <img src="brand-assets/stock/karinanita-crane-7043363.jpg" alt="Market" style="width:100%; height:100%; object-fit:cover; object-position:center center; display:block;">
+      </div>
+      <div style="text-align:left;">
+        <div class="eyebrow on-light">Overview</div>
+        <h2 class="cs-heading" style="font-variant:normal;font-size:clamp(30px,3.5vw,46px);font-weight:700;letter-spacing:-1px;font-family:'Outfit',sans-serif;"><span style="color:#000;-webkit-text-fill-color:#000;">Market Differentiation and Adaptability</span></h2>
+        <p style="font-size:17px;color:#21374a;line-height:1.7;margin-top:8px;">Our system natively supports both Chinese and English languages, simultaneously coverage across EPC and AEC project types, implementing numerous high-profile projects successfully across Hong Kong, Mainland China, the Middle East, and African nations.</p>
+        <div style="margin-top:24px;display:flex;flex-direction:column;gap:24px;">
+          <div style="border-left:3px solid #5bb8ff;padding-left:20px;">
+            <div style="font-size:18px;font-weight:700;color:#142433;margin-bottom:2px;font-family:'Montserrat',sans-serif;">Complex Project Types</div>
+            <div style="font-size:16px;color:#21374a;line-height:1.7;font-weight:300;">Serving a wide range of project categories, including industrial plants, municipal works, infrastructure developments, and airport projects.</div>
+          </div>
+          <div style="border-left:3px solid #5bb8ff;padding-left:20px;">
+            <div style="font-size:18px;font-weight:700;color:#142433;margin-bottom:2px;font-family:'Montserrat',sans-serif;">International Clients</div>
+            <div style="font-size:16px;color:#21374a;line-height:1.7;font-weight:300;">Government authorities, major project owners, main contractors, and EPC contractors across global markets.</div>
+          </div>
+          <div style="border-left:3px solid #5bb8ff;padding-left:20px;">
+            <div style="font-size:18px;font-weight:700;color:#142433;margin-bottom:2px;font-family:'Montserrat',sans-serif;">High Customization and On-Site Support Requirements</div>
+            <div style="font-size:16px;color:#21374a;line-height:1.7;font-weight:300;">Projects demand strong solution customization capabilities and robust on-site service support.</div>
+          </div>
+          <div style="border-left:3px solid #5bb8ff;padding-left:20px;">
+            <div style="font-size:18px;font-weight:700;color:#142433;margin-bottom:2px;font-family:'Montserrat',sans-serif;">Industry-Leading Standards</div>
+            <div style="font-size:16px;color:#21374a;line-height:1.7;font-weight:300;">International benchmarking against industry leaders such as Oracle, Intergraph, Aveva, and Autodesk.</div>
+          </div>
+        </div>
+        <div style="margin-top:20px;display:flex;justify-content:flex-end;">
+          <a href="#process" class="ec-btn ec-btn--mission" style="opacity:1;margin-top:0;width:196px;"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">DISCOVER MORE</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE SOLUTIONS -->
+<section id="process" data-toc-title="Solutions" style="background:#f5f7fa;">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:56px;">
+      <div style="display:inline-flex;align-items:center;gap:8px;font-family:'Oxanium',system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:0.18em;color:var(--steel);text-transform:uppercase;background:rgba(91,184,255,0.08);border:1px solid rgba(91,184,255,0.2);padding:5px 12px;border-radius:0;margin-bottom:22px;">CORE SOLUTIONS</div>
+      <h2 class="cs-heading" style="font-variant:normal;font-size:clamp(30px,3.5vw,46px);font-weight:700;letter-spacing:-1px;font-family:'Outfit',sans-serif;"><span style="background:linear-gradient(90deg,#1a6abf 0%,#3ab0e8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Powering</span> <span style="color:#000;-webkit-text-fill-color:#000;">every phase of construction</span></h2>
+      <p style="font-size:17px;line-height:1.68;color:#21374a;max-width:900px;font-weight:400;margin:14px auto 0;">Five AI solutions that comprehensively cover the entire lifecycle of engineering, construction, and facility operations — enabling the industry to achieve more efficient, safer, and smarter management.</p>
+    </div>
+    <div class="cs3-carousel">
+      <div class="cs3-track-wrap">
+        <div class="cs3-grid" id="cs3-grid-process">
+          <div class="cs3-card">
+            <a href="nec-suite.html" class="cs3-img-wrap"><img src="brand-assets/stock/financial-market-data-analysis.jpg" alt="NEC Suite"><span class="cs3-img-title">NEC Suite</span></a>
+            <div class="cs3-card-header"></div>
+            <div class="cs3-card-content"><p class="cs3-card-desc">An AI-driven NEC contract management system for large-scale engineering projects.</p></div>
+            <div class="cs3-card-footer"><a href="nec-suite.html" class="cs3-ec-btn"><span class="cs3-ec-circle"></span><span class="cs3-ec-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="cs3-ec-label">Learn More</span></a></div>
+          </div>
+          <div class="cs3-card">
+            <a href="#" class="cs3-img-wrap"><img src="brand-assets/stock/marina-zvada-fNxmdlYHRm8-unsplash.jpg" alt="elrCheck"><span class="cs3-img-title">elrCheck</span></a>
+            <div class="cs3-card-header"></div>
+            <div class="cs3-card-content"><p class="cs3-card-desc">Intelligent engineering inspection and review system ensuring compliance and quality standards.</p></div>
+            <div class="cs3-card-footer"><a href="#" class="cs3-ec-btn"><span class="cs3-ec-circle"></span><span class="cs3-ec-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="cs3-ec-label">Learn More</span></a></div>
+          </div>
+          <div class="cs3-card">
+            <a href="#" class="cs3-img-wrap"><img src="brand-assets/stock/tylijura-architecture-8972191.jpg" alt="VSP"><span class="cs3-img-title">VSP</span></a>
+            <div class="cs3-card-header"></div>
+            <div class="cs3-card-content"><p class="cs3-card-desc">Visual Simulation Platform for 4D/5D project modeling and construction sequence optimization.</p></div>
+            <div class="cs3-card-footer"><a href="#" class="cs3-ec-btn"><span class="cs3-ec-circle"></span><span class="cs3-ec-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="cs3-ec-label">Learn More</span></a></div>
+          </div>
+          <div class="cs3-card">
+            <a href="#" class="cs3-img-wrap"><img src="brand-assets/stock/【EPC】〖ref〗　image-03〈2〉.jpg" alt="VisionAlert"><span class="cs3-img-title">VisionAlert</span></a>
+            <div class="cs3-card-header"></div>
+            <div class="cs3-card-content"><p class="cs3-card-desc">Real-time AI computer vision monitoring for site safety and progress tracking.</p></div>
+            <div class="cs3-card-footer"><a href="#" class="cs3-ec-btn"><span class="cs3-ec-circle"></span><span class="cs3-ec-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="cs3-ec-label">Learn More</span></a></div>
+          </div>
+          <div class="cs3-card">
+            <a href="#" class="cs3-img-wrap"><img src="brand-assets/stock/conquip-construction-423514.jpg" alt="Spatial DeepMap"><span class="cs3-img-title">Spatial DeepMap</span></a>
+            <div class="cs3-card-header"></div>
+            <div class="cs3-card-content"><p class="cs3-card-desc">AI-driven spatial intelligence for facility O&amp;M and underground utility re-modelling.</p></div>
+            <div class="cs3-card-footer"><a href="#" class="cs3-ec-btn"><span class="cs3-ec-circle"></span><span class="cs3-ec-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="cs3-ec-label">Learn More</span></a></div>
+          </div>
+        </div>
+      </div>
+      <div class="cs3-nav">
+        <button class="cs3-nav-btn cs3-prev-process" aria-label="Previous"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+        <button class="cs3-nav-btn cs3-next-process" aria-label="Next"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities" data-toc-title="Platforms" style="background:#e3ecf4;">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:56px;">
+      <div style="display:inline-flex;align-items:center;gap:8px;font-family:'Oxanium',system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:0.18em;color:var(--steel);text-transform:uppercase;background:rgba(91,184,255,0.08);border:1px solid rgba(91,184,255,0.2);padding:5px 12px;border-radius:0;margin-bottom:22px;">CORE TECHNOLOGIES</div>
+      <h2 class="cs-heading" style="font-variant:normal;font-size:clamp(30px,3.5vw,46px);"><span style="color:#000;-webkit-text-fill-color:#000;">Comprehensive<br>Platform Architecture</span></h2>
+      <p style="font-size:17px;line-height:1.68;color:#21374a;max-width:900px;font-weight:400;margin:14px auto 0;">
+        Our industry-leading technology stack, building on proprietary models and specialized agents, is designed specifically for the complexities of the engineering and construction industry.
+      </p>
+      <p style="font-size:17px;line-height:1.68;color:#21374a;max-width:900px;font-weight:400;margin:10px auto 0;">
+        Five domain specialized AI platforms powering the entire engineering lifecycle, from design and construction, to safety, procurement, cost and documentation.
+      </p>
+    </div>
+    <div class="skew-cards">
+      <div class="skew-card skew-card--wide skew-card--ellm">
+        <div class="skew-panels-wrap"><span class="skew-panel" style="background:linear-gradient(315deg,#0a2845,#65d1fa);"></span>
+        <span class="skew-panel skew-blur" style="background:linear-gradient(315deg,#0a2845,#65d1fa);"></span></div>
+        <span class="skew-blobs"><span class="skew-blob skew-blob-tl"></span><span class="skew-blob skew-blob-br"></span></span>
+        <div class="skew-content">
+          <div class="skew-subtitle ellm-subtitle-default">Engineering Smart Language Model</div>
+          <h3>eLLM</h3>
+          <div class="skew-subtitle ellm-subtitle-hover">Features</div>
+          <p>A multimodal foundation model that integrates Vision-Language and Computer Vision to process and reason with complex engineering data.</p>
+          <div class="ellm-bullets">
+            <span>Specialized agents</span><span>Cognitive &amp; Knowledge</span>
+            <span>Adaptive Architecture</span><span>Workflow Automation</span>
+          </div>
+          <a href="#" class="skew-btn"><span class="skew-btn-label">Learn More</span></a>
+        </div>
+      </div>
+      <div class="skew-card skew-card--wide skew-card--eagent">
+        <div class="skew-panels-wrap"><span class="skew-panel" style="background:linear-gradient(315deg,#082040,#63cbfb);"></span>
+        <span class="skew-panel skew-blur" style="background:linear-gradient(315deg,#082040,#63cbfb);"></span></div>
+        <span class="skew-blobs"><span class="skew-blob skew-blob-tl"></span><span class="skew-blob skew-blob-br"></span></span>
+        <div class="skew-content">
+          <div class="skew-subtitle eagent-subtitle-default">Engineering Agent Platform</div>
+          <h3>eAgent</h3>
+          <div class="skew-subtitle eagent-subtitle-hover">Features</div>
+          <p>An enterprise-grade platform built on eLLM that deploys specialized intelligent agents for various business functions.</p>
+          <div class="eagent-bullets">
+            <span>Specialized agents</span><span>Cognition interpretation</span>
+            <span>Adaptive architecture</span><span>Workflow automation</span>
+          </div>
+          <a href="#" class="skew-btn"><span class="skew-btn-label">Learn More</span></a>
+        </div>
+      </div>
+      <div style="flex:0 0 100%;height:0;margin:0;"></div>
+      <div class="skew-card skew-card--xsp">
+        <div class="skew-panels-wrap"><span class="skew-panel" style="background:linear-gradient(315deg,#051030,#63cbfb);"></span>
+        <span class="skew-panel skew-blur" style="background:linear-gradient(315deg,#051030,#63cbfb);"></span></div>
+        <span class="skew-blobs"><span class="skew-blob skew-blob-tl"></span><span class="skew-blob skew-blob-br"></span></span>
+        <div class="skew-content">
+          <div class="skew-subtitle xsp-subtitle-default">Foundational BIM Data Management</div>
+          <h3>XSP<span class="xsp-title-platform"><br>Platform</span></h3>
+          <div class="skew-subtitle xsp-subtitle-hover">Features</div>
+          <p>A foundational BIM data management platform designed to support the storage and management of multi-format static engineering data.</p>
+          <div class="xsp-bullets">
+            <span>BIM &amp; IoT integration</span><span>Big data analytics</span>
+            <span>Model browser</span><span>Data hub</span>
+          </div>
+          <a href="#" class="skew-btn"><span class="skew-btn-label">Learn More</span></a>
+        </div>
+      </div>
+      <div class="skew-card skew-card--foundation">
+        <div class="skew-panels-wrap"><span class="skew-panel" style="background:linear-gradient(315deg,#051030,#63cbfb);"></span>
+        <span class="skew-panel skew-blur" style="background:linear-gradient(315deg,#051030,#63cbfb);"></span></div>
+        <span class="skew-blobs"><span class="skew-blob skew-blob-tl"></span><span class="skew-blob skew-blob-br"></span></span>
+        <div class="skew-content">
+          <div class="skew-subtitle foundation-subtitle-default">Process &amp; Data Configuration</div>
+          <h3>Foundation<span class="foundation-title-platform"><br>Platform</span></h3>
+          <div class="skew-subtitle foundation-subtitle-hover">Features</div>
+          <p>A general-purpose development and configuration platform for engineering project management business processes and data management.</p>
+          <div class="foundation-bullets">
+            <span>Business modules</span><span>Visualized design</span>
+            <span>Customization</span><span>Scalability</span>
+          </div>
+          <a href="#" class="skew-btn"><span class="skew-btn-label">Learn More</span></a>
+        </div>
+      </div>
+      <div class="skew-card skew-card--iot">
+        <div class="skew-panels-wrap"><span class="skew-panel" style="background:linear-gradient(315deg,#051030,#63cbfb);"></span>
+        <span class="skew-panel skew-blur" style="background:linear-gradient(315deg,#051030,#63cbfb);"></span></div>
+        <span class="skew-blobs"><span class="skew-blob skew-blob-tl"></span><span class="skew-blob skew-blob-br"></span></span>
+        <div class="skew-content">
+          <div class="skew-subtitle iot-subtitle-default">High-Performance Connectivity</div>
+          <h3>ioT<span class="iot-title-platform"><br>Platform</span></h3>
+          <div class="skew-subtitle iot-subtitle-hover">Features</div>
+          <p>A scalable infrastructure for monitoring and control, providing seamless device connectivity and cloud-based data storage.</p>
+          <div class="iot-bullets">
+            <span>Device connectivity</span><span>IT box terminal</span>
+            <span>Cloud Storage</span><span>Rapid integration</span>
+          </div>
+          <a href="#" class="skew-btn"><span class="skew-btn-label">Learn More</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" data-toc-title="Projects" style="position:relative; overflow:hidden;">
+  <div style="position:absolute;inset:0;z-index:0;background:url('brand-assets/stock/image-02.jpg') center/cover no-repeat;filter:saturate(0.5) brightness(0.75);"></div>
+  <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(to right,rgba(71,118,159,0.65) 0%,rgba(71,118,159,0.4) 100%);"></div>
+  <div style="position:absolute;inset:16px;z-index:2;border:1px solid rgba(255,255,255,0.25);pointer-events:none;"></div>
+  <div style="position:absolute;inset:28px;z-index:2;border:1px solid rgba(255,255,255,0.1);pointer-events:none;"></div>
+  <div class="wrap" style="position:relative;z-index:3;">
+    <div style="background:rgba(14,28,40,0.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.12);padding:48px 52px;max-width:720px;margin-left:-40px;">
+      <div style="margin-bottom:24px;">
+        <div style="display:inline-flex;align-items:center;gap:8px;font-family:'Oxanium',system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:0.18em;color:var(--steel);text-transform:uppercase;background:rgba(91,184,255,0.08);border:1px solid rgba(91,184,255,0.2);padding:5px 12px;border-radius:0;margin-bottom:12px;">Featured Case Study</div>
+        <h2 style="color:#f5f7fa;font-family:'Outfit',sans-serif;font-size:clamp(30px,3.5vw,46px);font-weight:700;line-height:1.1;letter-spacing:-1px;"><span style="color:#e3ecf4;">VSP Series:</span><br>Offshore Excellence</h2>
+      </div>
+      <p style="font-size:16px;line-height:1.75;color:#f5f7fa;max-width:620px;margin-bottom:32px;">The construction of a massive-scale offshore project for a major oil &amp; gas company in China managed with our 4D/5D solutions.</p>
+      <div style="display:inline-flex;margin-bottom:16px;">
+        <div style="border:1px solid rgba(143,177,204,0.2);padding:12px 24px;background:rgba(255,255,255,0.06);border-radius:0;">
+          <div style="font-size:10px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:#5bb8ff;margin-bottom:2px;line-height:1;">Scale</div>
+          <div style="display:flex;align-items:center;gap:16px;line-height:1;">
+            <span style="font-family:'Montserrat',system-ui,sans-serif;font-size:20px;font-weight:700;color:#fff;line-height:1;">12,800 tons</span>
+            <span style="width:1px;height:28px;background:rgba(143,177,204,0.4);flex-shrink:0;"></span>
+            <span style="font-family:'Montserrat',system-ui,sans-serif;font-size:20px;font-weight:700;color:#f5f7fa;line-height:1;">53m height</span>
+            <span style="width:1px;height:28px;background:rgba(143,177,204,0.4);flex-shrink:0;"></span>
+            <span style="font-family:'Montserrat',system-ui,sans-serif;font-size:20px;font-weight:700;color:#f5f7fa;line-height:1;">83m x 40m</span>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:32px;">
+        <div style="display:flex;align-items:center;gap:10px;font-size:15.5px;color:#f5f7fa;"><span style="width:5px;height:5px;background:#8fb1cc;flex-shrink:0;transform:rotate(45deg);"></span>New central platform</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:15.5px;color:#f5f7fa;"><span style="width:5px;height:5px;background:#8fb1cc;flex-shrink:0;transform:rotate(45deg);"></span>Subsea production systems</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:15.5px;color:#f5f7fa;"><span style="width:5px;height:5px;background:#8fb1cc;flex-shrink:0;transform:rotate(45deg);"></span>Three subsea pipelines</div>
+        <div style="display:flex;align-items:center;gap:10px;font-size:15.5px;color:#f5f7fa;"><span style="width:5px;height:5px;background:#8fb1cc;flex-shrink:0;transform:rotate(45deg);"></span>Renovation of the 8-3 WHPB platform</div>
+      </div>
+      <a href="#" class="ec-btn" style="opacity:1;margin-top:0;background:rgba(20,36,51,0.55);"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">EXPLORE</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" id="contact" data-toc-title="Contact">
+  <div class="wrap">
+    <div class="cta-card">
+      <div id="particles-js"></div>
+      <div class="cta-overlay"></div>
+      <div class="cta-inner">
+        <h2 class="cta-el"><span style="background:linear-gradient(90deg,#1a6abf 0%,#3ab0e8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Transform</span> <span style="color:#5bb8ff;">your construction projects</span></h2>
+        <p class="cta-band-sub cta-el"><span style="display:block;white-space:nowrap;">You are one easy step away from the future of construction intelligence.</span> Contact us and learn how our solutions can help you take your project's operations to the next level.</p>
+        <div class="cta-row cta-el">
+          <a href="mailto:projects@epcsolutions.com" class="btn-contact">
+            <span class="btn-contact-arr-l" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+            <span class="btn-contact-label">Get Started</span>
+            <span class="btn-contact-circle" aria-hidden="true"></span>
+            <span class="btn-contact-arr-r" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="ft-main">
+      <div class="ft-left">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:24px;">
+          <img src="brand-assets/EPC-logo-01.png" alt="EPC" style="height:36px;filter:brightness(0) invert(1);">
+          <div class="ft-brand-name" style="margin-bottom:0;font-family:'Montserrat',sans-serif;font-variant:small-caps;font-size:27px;font-weight:700;letter-spacing:-0.3px;"><span style="display:inline-block;transform:scaleY(1.1);transform-origin:center;">EPC</span> solutions</div>
+        </div>
+        <p class="ft-brand-desc">Leading artificial intelligence technology firm building upon a robust foundation in the engineering and construction sector, and supported by over a decade of specialized technical expertise.</p>
+        <div class="ft-addr" style="flex-direction:row;gap:48px;margin-top:28px;margin-left:0;width:auto;">
+          <div>
+            <div class="ft-addr-region">Hong Kong</div>
+            <div class="ft-addr-name" style="font-family:'Montserrat',sans-serif;font-weight:480;">EPC Solutions (Hong Kong) Ltd</div>
+            <div class="ft-addr-body" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;gap:10px;align-items:flex-start;"><svg style="width:14px;height:14px;stroke:var(--haze);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Room 1003, 10th Floor, Softbank Centre,<br>54-58 Des Voeux Road Central,<br>Central, Hong Kong</span></div>
+              <div style="display:flex;gap:10px;align-items:flex-start;"><svg style="width:14px;height:14px;stroke:var(--haze);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.4 2 2 0 0 1 3.62 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.72-.72a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg><span>Mobile: +852 - 9836 8247<br>Fax: +852 - 2915 8756</span></div>
+              <div style="display:flex;gap:10px;align-items:flex-start;"><svg style="width:14px;height:14px;stroke:var(--haze);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:michael.lo@epc-china.com">michael.lo@epc-china.com</a></div>
+            </div>
+          </div>
+          <div>
+            <div class="ft-addr-region">Beijing</div>
+            <div class="ft-addr-name" style="font-family:'Montserrat',sans-serif;font-weight:480;">EPC Solutions (Beijing) Ltd</div>
+            <div class="ft-addr-body" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;gap:10px;align-items:flex-start;"><svg style="width:14px;height:14px;stroke:var(--haze);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>RuiChen International Centre,<br>No.13 Nongzhanguan South Road,<br>Chaoyang District, Beijing</span></div>
+              <div style="display:flex;gap:10px;align-items:flex-start;"><svg style="width:14px;height:14px;stroke:var(--haze);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.4 2 2 0 0 1 3.62 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.72-.72a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg><span>8610-65031522 / 1539 / 1559<br>Fax: 8610-65071127</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ft-cols">
+        <div>
+          <div class="ft-col-label">Platform</div>
+          <div class="ft-col-links">
+            <a href="nec-suite.html">NEC Suite</a>
+            <a href="#">elrCheck</a>
+            <a href="#">VSP</a>
+            <a href="#">VisionAlert</a>
+            <a href="#">Spatial DeepMap</a>
+            <a href="#">Smart Lock</a>
+          </div>
+        </div>
+        <div>
+          <div class="ft-col-label">Company</div>
+          <div class="ft-col-links">
+            <a href="about.html">About Us</a>
+            <a href="journey.html">Journey</a>
+            <a href="payalx.html">Technology</a>
+            <a href="index.html#projects">Case Studies</a>
+            <a href="index.html#contact">Contact</a>
+          </div>
+        </div>
+        <div>
+          <div class="ft-col-label">Download</div>
+        </div>
+      </div>
+    </div>
+    <div class="ft-btm">
+      <div class="ft-copy">© 2026 EPC Solutions. All rights reserved.</div>
+      <div class="ft-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* CS3 Carousel — Core Solutions */
+(function () {
+  var wrap = document.querySelector('#process .cs3-track-wrap');
+  var track = document.getElementById('cs3-grid-process');
+  if (!wrap || !track) return;
+  var cards = Array.from(track.querySelectorAll('.cs3-card'));
+  var prevBtn = document.querySelector('.cs3-prev-process');
+  var nextBtn = document.querySelector('.cs3-next-process');
+  var current = 0;
+  var visible = 4;
+  var gap = 8;
+  function getCardWidth() { return (wrap.offsetWidth - gap * (visible - 1)) / visible; }
+  function setCardWidths() { var w = getCardWidth(); cards.forEach(function(c) { c.style.width = w + 'px'; }); }
+  function update() {
+    var w = getCardWidth();
+    track.style.transform = 'translateX(-' + current * (w + gap) + 'px)';
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current >= cards.length - visible;
+  }
+  prevBtn.addEventListener('click', function() { if (current > 0) { current--; update(); } });
+  nextBtn.addEventListener('click', function() { if (current < cards.length - visible) { current++; update(); } });
+  setCardWidths(); update();
+  window.addEventListener('resize', function() { setCardWidths(); update(); });
+})();
+
+/* Hero rotating text */
+(function () {
+  var words = ['SMARTER.', 'FASTER.'];
+  var index = 0;
+  var el = document.getElementById('rotating-word');
+  if (!el) return;
+  el.classList.add('slide-in');
+  setInterval(function () {
+    el.classList.remove('slide-in');
+    el.classList.add('slide-out');
+    setTimeout(function () {
+      index = (index + 1) % words.length;
+      el.textContent = words[index];
+      el.classList.remove('slide-out');
+      el.classList.add('slide-in');
+    }, 500);
+  }, 3500);
+})();
+
+/* CTA section scroll-triggered entrance */
+(function () {
+  var band = document.querySelector('.cta-band');
+  if (!band) return;
+  var obs = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) {
+      band.classList.add('in-view');
+      obs.disconnect();
+    }
+  }, { threshold: 0.2 });
+  obs.observe(band);
+})();
+
+/* Particles.js — CTA background */
+(function () {
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js';
+  s.async = true;
+  document.body.appendChild(s);
+  s.onload = function () {
+    window.particlesJS('particles-js', {
+      particles: {
+        number: { value: 140, density: { enable: true, value_area: 800 } },
+        color: { value: '#0277bd' },
+        shape: { type: 'circle', stroke: { width: 0.5, color: '#039be5' } },
+        opacity: { value: 0.52, random: true, anim: { enable: true, speed: 1, opacity_min: 0.1 } },
+        size: { value: 3, random: true, anim: { enable: true, speed: 2, size_min: 1 } },
+        line_linked: { enable: true, distance: 160, color: '#0288d1', opacity: 0.18, width: 1.2 },
+        move: { enable: true, speed: 2, random: true, out_mode: 'bounce' }
+      },
+      interactivity: {
+        detect_on: 'canvas',
+        events: {
+          onhover: { enable: true, mode: 'grab' },
+          onclick: { enable: true, mode: 'push' },
+          resize: true
+        },
+        modes: {
+          grab: { distance: 220, line_linked: { opacity: 0.8 } },
+          push: { particles_nb: 4 },
+          repulse: { distance: 180, duration: 0.4 }
+        }
+      },
+      retina_detect: true
+    });
+  };
+})();
+</script>
+
+<script>
+(function() {
+  var items = document.querySelectorAll('.mega-sol-item');
+  var panels = document.querySelectorAll('.mega-sol-right');
+  items.forEach(function(item) {
+    item.addEventListener('mouseenter', function() {
+      items.forEach(function(i) { i.classList.remove('sol-item-active'); });
+      panels.forEach(function(p) { p.classList.remove('sol-active'); });
+      item.classList.add('sol-item-active');
+      var sub = item.dataset.sub;
+      if (sub) {
+        var panel = document.getElementById('mega-sub-' + sub);
+        if (panel) panel.classList.add('sol-active');
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+(function() {
+  document.querySelectorAll('.skew-card').forEach(function(card) {
+    var frameOuter = document.createElement('div');
+    frameOuter.className = 'skew-frame-outer';
+    var frameInner = document.createElement('div');
+    frameInner.className = 'skew-frame-inner';
+    card.appendChild(frameOuter);
+    card.appendChild(frameInner);
+
+    var content = card.querySelector('.skew-content');
+    var container = card.closest('.skew-cards');
+    card.addEventListener('mouseenter', function() {
+      if (container) container.classList.add('card-active');
+    });
+    card.addEventListener('mousemove', function(e) {
+      var rect = card.getBoundingClientRect();
+      var x = e.clientX - rect.left - rect.width / 2;
+      var y = e.clientY - rect.top - rect.height / 2;
+      card.style.transform = 'translateY(-5px) scale(1.05) rotateX(' + (-(y / rect.height) * 8) + 'deg) rotateY(' + ((x / rect.width) * 8) + 'deg)';
+      if (content) content.style.setProperty('--rotation', Math.atan2(y, x) + 'rad');
+    });
+    card.addEventListener('mouseleave', function() {
+      if (container) container.classList.remove('card-active');
+      card.style.transform = '';
+      if (content) content.style.removeProperty('--rotation');
+    });
+  });
+})();
+</script>
+
+<!-- Dynamic Island TOC -->
+<div id="toc-backdrop"></div>
+<div id="toc-island">
+  <div id="toc-pill">
+    <span id="toc-section-label">Home</span>
+    <div id="toc-progress-ring">
+      <svg id="toc-dot-ring" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+  </div>
+  <div id="toc-panel">
+    <div id="toc-panel-header">
+      <span id="toc-panel-title">On This Page</span>
+      <button id="toc-close-btn" aria-label="Close">&#x2715;</button>
+    </div>
+    <div id="toc-list"></div>
+    <div id="toc-panel-footer">
+      <div class="toc-progress-bar" id="toc-prog-bar"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var sections = Array.from(document.querySelectorAll('[data-toc-title]'));
+  if (!sections.length) return;
+
+  var island = document.getElementById('toc-island');
+  var backdrop = document.getElementById('toc-backdrop');
+  var pill = document.getElementById('toc-pill');
+  var sectionLabel = document.getElementById('toc-section-label');
+  var ringSvg = document.getElementById('toc-dot-ring');
+  var tocList = document.getElementById('toc-list');
+  var closeBtn = document.getElementById('toc-close-btn');
+  var progBar = document.getElementById('toc-prog-bar');
+  var ringDots = [];
+  var progDots = [];
+
+  var heroEl = document.getElementById('hero');
+  var isOpen = false;
+  var activeIdx = 0;
+  var items = [];
+
+  /* Build TOC list (all sections — hero is already excluded via data-toc-title removal) */
+  sections.forEach(function(sec, i) {
+    var title = sec.getAttribute('data-toc-title');
+    var item = document.createElement('div');
+    item.className = 'toc-item' + (i === 0 ? ' toc-active' : '');
+    item.innerHTML = '<div class="toc-dot"></div><span class="toc-label">' + title + '</span>';
+    item.addEventListener('click', function() {
+      sec.scrollIntoView({ behavior: 'smooth' });
+      closeIsland();
+    });
+    tocList.appendChild(item);
+    items.push(item);
+  });
+
+  /* Build arc-segment ring — one arc per section */
+  (function() {
+    var n = sections.length, cx = 12, cy = 12, r = 9;
+    var gap = 0.30; /* gap between segments as fraction of full segment angle */
+    var segSpan = (2 * Math.PI / n) * (1 - gap);
+    var gapSpan = (2 * Math.PI / n) * gap;
+    for (var i = 0; i < n; i++) {
+      var startAngle = (i / n) * 2 * Math.PI - Math.PI / 2 + gapSpan / 2;
+      var endAngle = startAngle + segSpan;
+      var x1 = (cx + r * Math.cos(startAngle)).toFixed(3);
+      var y1 = (cy + r * Math.sin(startAngle)).toFixed(3);
+      var x2 = (cx + r * Math.cos(endAngle)).toFixed(3);
+      var y2 = (cy + r * Math.sin(endAngle)).toFixed(3);
+      var largeArc = segSpan > Math.PI ? 1 : 0;
+      var seg = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      seg.setAttribute('d', 'M ' + x1 + ' ' + y1 + ' A ' + r + ' ' + r + ' 0 ' + largeArc + ' 1 ' + x2 + ' ' + y2);
+      seg.setAttribute('stroke', 'rgba(255,255,255,0.10)');
+      seg.setAttribute('stroke-width', '2.2');
+      seg.setAttribute('stroke-linecap', 'round');
+      seg.setAttribute('class', 'toc-ring-dot');
+      ringSvg.appendChild(seg);
+      ringDots.push(seg);
+    }
+  })();
+
+  function updateRingDots(idx) {
+    ringDots.forEach(function(dot, i) {
+      if (i <= idx) dot.setAttribute('stroke', '#5bb8ff');
+      else dot.setAttribute('stroke', 'rgba(255,255,255,0.10)');
+    });
+  }
+  updateRingDots(0);
+
+  /* Build progress dot row — one dot per section */
+  sections.forEach(function() {
+    var dot = document.createElement('div');
+    dot.className = 'toc-prog-dot';
+    progBar.appendChild(dot);
+    progDots.push(dot);
+  });
+
+  function updateProgDots(idx) {
+    progDots.forEach(function(dot, i) {
+      if (i <= idx) dot.style.background = '#5bb8ff';
+      else dot.style.background = 'rgba(255,255,255,0.10)';
+    });
+  }
+  updateProgDots(0);
+
+  /* Initialise label to first TOC section */
+  if (sections.length) sectionLabel.textContent = sections[0].getAttribute('data-toc-title');
+
+  function openIsland() {
+    isOpen = true;
+    island.classList.add('toc-open');
+    backdrop.classList.add('toc-open');
+  }
+
+  function closeIsland() {
+    isOpen = false;
+    island.classList.remove('toc-open');
+    backdrop.classList.remove('toc-open');
+  }
+
+  pill.addEventListener('click', function() { openIsland(); });
+  backdrop.addEventListener('click', function() { closeIsland(); });
+  closeBtn.addEventListener('click', function(e) { e.stopPropagation(); closeIsland(); });
+
+  function updateScroll() {
+    var scrollTop = window.scrollY || document.documentElement.scrollTop;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = docHeight > 0 ? Math.min(1, scrollTop / docHeight) : 0;
+
+    /* Show pill only after hero scrolls out of view */
+    if (heroEl) {
+      var heroBtm = heroEl.getBoundingClientRect().bottom;
+      if (heroBtm < 60) {
+        island.classList.add('toc-visible');
+      } else {
+        island.classList.remove('toc-visible');
+        if (isOpen) closeIsland();
+      }
+    }
+
+    /* Active section (120px threshold) */
+    var newActive = 0;
+    for (var i = sections.length - 1; i >= 0; i--) {
+      var rect = sections[i].getBoundingClientRect();
+      if (rect.top <= 120) { newActive = i; break; }
+    }
+
+    updateRingDots(newActive);
+    updateProgDots(newActive);
+
+    if (newActive !== activeIdx) {
+      items[activeIdx].classList.remove('toc-active');
+      items[newActive].classList.add('toc-active');
+      activeIdx = newActive;
+      sectionLabel.textContent = sections[newActive].getAttribute('data-toc-title');
+    }
+  }
+
+  window.addEventListener('scroll', updateScroll, { passive: true });
+  updateScroll();
+})();
+</script>
+
+</body>
+</html>

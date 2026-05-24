@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Journey — EPC Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&family=Montserrat:wght@300;400;500;700;800&family=Outfit:wght@400;500;600;700&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --mist: #f5f7fa;
+      --stone: #bababa;
+      --sky: #bddaec;
+      --steel: #5bb8ff;
+      --deep: #21374a;
+      --frost: #e3ecf4;
+      --haze: #8fb1cc;
+      --slate: #345a78;
+      --abyss: #142433;
+      --ash: #7a8c9a;
+      --text-dark: #0d1b26;
+      --text-mid: #345a78;
+      --text-muted: #5a7a8f;
+      --shadow-card: rgba(20,36,51,0.1) 0px 4px 16px, rgba(20,36,51,0.04) 0px 1px 3px;
+      --max: 1150px;
+      --font: 'Outfit', system-ui, -apple-system, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text-dark); background: #fff; line-height: 1.6; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    section { padding: 96px 0; }
+
+    /* ── NAV ── */
+    @keyframes nav-fade-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .logo        { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .10s both; }
+    .nav-links li:nth-child(1) { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .20s both; }
+    .nav-links li:nth-child(2) { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .33s both; }
+    .nav-links li:nth-child(3) { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .46s both; }
+    .nav-links li:nth-child(4) { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .59s both; }
+    .nav-links li:nth-child(5) { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .72s both; }
+    .nav-cta     { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .85s both; }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: #fff; border-bottom: 1px solid #e8edf2;
+      font-family: 'Montserrat', system-ui, sans-serif;
+    }
+    .nav-in {
+      max-width: var(--max); margin: 0 auto; padding: 0 20px;
+      height: 60px; display: flex; align-items: stretch; gap: 32px;
+    }
+    .logo { display: flex; align-items: center; align-self: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .logo img { height: 38px; filter: none; }
+    .nav-links { display: flex; align-items: stretch; align-self: stretch; gap: 0; list-style: none; flex: 1; }
+    .nav-links > li { display: flex; }
+    .nav-links > li > a {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 15px; font-weight: 600; color: var(--text-dark); font-variant: small-caps;
+      text-decoration: none; padding: 0 20px;
+      border-radius: 0;
+      transition: color .2s, background .2s; position: relative;
+    }
+    .nav-links > li > a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--steel);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .25s cubic-bezier(.5,.85,.25,1.1);
+    }
+    .nav-links > li > a:hover { background: #fff; color: var(--steel); }
+    .nav-links > li > a:hover::after { transform: scaleX(1); }
+    .nav-links > li > a.active,
+    .nav-links > li > a.active:hover { background: transparent; color: var(--steel); font-weight: 600; }
+    .nav-links > li > a.active::after,
+    .nav-links > li > a.active:hover::after { transform: scaleX(1); }
+    .has-mega > a { gap: 10px; }
+    .has-mega > a .nav-chevron {
+      display: inline-block; width: 6px; height: 6px; flex-shrink: 0;
+      border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform .25s cubic-bezier(.5,.85,.25,1.1);
+    }
+    .has-mega:hover > a .nav-chevron { transform: rotate(-135deg) translateY(-2px); }
+    .has-mega { position: relative; }
+    .mega-menu {
+      position: absolute; top: calc(100% + 8px); left: 0; z-index: 200;
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 0;
+      box-shadow: 0 16px 48px rgba(20,36,51,0.12), 0 2px 8px rgba(20,36,51,0.05);
+      padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 380px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translateY(-6px) scale(0.98); transform-origin: top left;
+      transition: opacity .2s cubic-bezier(.16,1,.3,1), transform .2s cubic-bezier(.16,1,.3,1), visibility .2s;
+    }
+    .has-mega:hover .mega-menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
+    .mega-menu--sol { min-width: 620px; padding: 0; gap: 0; flex-direction: row; }
+    .mega-menu--tech { min-width: 260px; padding: 0; gap: 0; flex-direction: column; }
+    .mega-menu--tech .mega-sol-left { width: 280px; background: #fff; border-right: none; border-radius: 12px; }
+    .mega-sol-left { width: 280px; flex-shrink: 0; padding: 10px 0; border-right: 1px solid #e8edf2; display: flex; flex-direction: column; background: #e3ecf4; }
+    .mega-sol-right { flex: 1; padding: 18px 20px; display: none; flex-direction: column; }
+    .mega-sol-right.sol-active { display: flex; }
+    .mega-sol-label {
+      font-size: 11px; font-weight: 600; color: #21374a;
+      text-transform: uppercase; letter-spacing: 0.1em; padding: 8px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .mega-sol-item, .mega-tech-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 9px 12px; margin: 1px 8px; border-radius: 8px;
+      text-decoration: none; position: relative; transition: background .15s, box-shadow .15s;
+    }
+    .mega-sol-item:hover, .mega-sol-item.sol-item-active, .mega-tech-item:hover {
+      background: #fff; box-shadow: 0 1px 6px rgba(20,36,51,0.08);
+    }
+    .mega-sol-item[data-sub]::after {
+      content: '›'; position: absolute; right: 12px; top: 50%;
+      transform: translateY(-50%); color: var(--haze); font-size: 18px; line-height: 1;
+    }
+    .mega-sol-icon { width: 34px; height: 34px; border-radius: 50%; background: #e3ecf4; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .mega-sol-icon svg { width: 16px; height: 16px; stroke: var(--slate); fill: none; stroke-width: 1.5; }
+    .mega-sol-name { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); line-height: 1.2; }
+    .mega-sol-desc { display: block; font-size: 11px; color: var(--text-muted); line-height: 1.4; margin-top: 2px; }
+    .mega-sol-cta {
+      font-size: 10px; font-weight: 600; color: var(--abyss);
+      background: #fff; border: 1px solid #e0e8f0;
+      padding: 3px 9px; border-radius: 20px; text-decoration: none;
+      white-space: nowrap; transition: border-color .15s, box-shadow .15s; text-transform: lowercase;
+    }
+    .mega-sol-cta:hover { border-color: var(--steel); box-shadow: 0 2px 8px rgba(91,184,255,0.2); }
+    .mega-sub-label { font-size: 11px; font-weight: 600; color: var(--haze); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
+    .mega-sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mega-sub-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; transition: background .15s; }
+    .mega-sub-item:hover { background: var(--mist); }
+    .mega-sub-name { font-size: 12px; font-weight: 600; color: var(--text-dark); }
+    .mega-sub-desc { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+    .nav-cta { display: flex; align-items: center; flex-shrink: 0; }
+    .btn-nav-cta {
+      position: relative; display: inline-flex; align-items: center; overflow: hidden;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--abyss); text-decoration: none;
+      padding: 8px 20px; border: 1.5px solid var(--steel); background: transparent;
+      transition: color .3s;
+    }
+    .btn-nav-cta-label { position: relative; z-index: 1; }
+    .btn-nav-cta-fill {
+      position: absolute; inset: 0; background: #47769f;
+      transform: translateY(100%); opacity: 0;
+      transition: transform .3s cubic-bezier(.16,1,.3,1), opacity .3s;
+    }
+    .btn-nav-cta:hover .btn-nav-cta-fill { transform: translateY(0); opacity: 1; }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb { padding-top: 60px; background: var(--mist); border-bottom: 1px solid #e8edf2; }
+    .breadcrumb-in {
+      max-width: var(--max); margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--text-muted);
+    }
+    .breadcrumb-in a { color: var(--text-muted); text-decoration: none; transition: color .15s; }
+    .breadcrumb-in a:hover { color: var(--steel); }
+    .breadcrumb-sep { color: var(--haze); }
+    .breadcrumb-cur { color: var(--deep); font-weight: 600; }
+
+    /* ── PAGE HEADER ── */
+    .page-header { background: var(--abyss); padding: 80px 0 72px; }
+    .page-header .section-eyebrow { color: var(--haze); margin-bottom: 16px; }
+    .page-header h1 {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: clamp(32px, 4vw, 52px); font-weight: 700;
+      color: #fff; line-height: 1.1; letter-spacing: -0.02em;
+    }
+    .page-header h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #5bb8ff 0%, #3ab0e8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .page-header-sub { font-size: 16px; color: var(--haze); line-height: 1.7; max-width: 580px; margin-top: 18px; }
+
+    /* ── SHARED ── */
+    .section-eyebrow {
+      font-family: 'Oxanium', system-ui, sans-serif;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
+      color: var(--slate); text-transform: uppercase; margin-bottom: 14px;
+    }
+    .section-h2 {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: clamp(28px, 3.5vw, 44px); font-weight: 700;
+      color: var(--deep); line-height: 1.15; letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .section-h2 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #1a6abf 0%, #3ab0e8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .section-body { font-size: 15px; line-height: 1.75; color: var(--text-muted); }
+
+    /* ── TIMELINE ── */
+    .about-timeline { background: #fff; }
+    .timeline-header { margin-bottom: 56px; }
+    .timeline { position: relative; display: flex; flex-direction: column; gap: 0; }
+    .timeline::before {
+      content: ''; position: absolute; left: 120px; top: 0; bottom: 0;
+      width: 1px; background: #e8edf2;
+    }
+    .timeline-item { display: flex; gap: 0; position: relative; }
+    .timeline-year {
+      width: 120px; flex-shrink: 0; padding: 28px 24px 28px 0;
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 14px; font-weight: 700; color: var(--slate);
+      text-align: right; line-height: 1;
+    }
+    .timeline-dot {
+      position: relative; flex-shrink: 0; width: 40px;
+      display: flex; justify-content: center; padding-top: 34px;
+    }
+    .timeline-dot::before {
+      content: ''; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--steel); border: 2px solid #fff;
+      box-shadow: 0 0 0 2px var(--steel); flex-shrink: 0;
+    }
+    .timeline-content { flex: 1; padding: 24px 0 24px 20px; border-bottom: 1px solid #f0f4f8; }
+    .timeline-item:last-child .timeline-content { border-bottom: none; }
+    .timeline-title { font-size: 15px; font-weight: 700; color: var(--deep); margin-bottom: 6px; }
+    .timeline-desc { font-size: 13px; line-height: 1.65; color: var(--text-muted); }
+
+    /* ── CTA ── */
+    .cta-band { background: #fff; padding: 64px 0; text-align: center; }
+    .cta-card { border: 1px solid rgba(91,184,255,0.2); box-shadow: 0 8px 40px rgba(20,36,51,0.08), 0 1px 4px rgba(20,36,51,0.05); padding: 72px 80px; position: relative; overflow: hidden; }
+    #particles-js { position: absolute; inset: 0; z-index: 0; background: #e3ecf4; }
+    .cta-overlay { position: absolute; inset: 0; z-index: 1; background: rgba(227,236,244,0.72); pointer-events: none; }
+    .cta-inner { position: relative; z-index: 2; }
+    .cta-band-sub { font-size: 16px; color: var(--slate); line-height: 1.7; max-width: 680px; margin: 0 auto 36px; text-align: center; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .cta-el { opacity: 0; transform: translateY(20px); }
+    .cta-band.in-view .cta-el { animation: nav-fade-up .6s ease-out both; }
+    .cta-inner .cta-el:nth-child(1) { animation-delay: .15s; }
+    .cta-inner .cta-el:nth-child(2) { animation-delay: .30s; }
+    .cta-inner .cta-el:nth-child(3) { animation-delay: .45s; }
+    .btn-contact { position: relative; display: inline-flex; align-items: center; gap: 4px; overflow: hidden; border-radius: 0; border: 1.5px solid rgba(122,140,154,0.5); background: rgba(122,140,154,0.15); padding: 14px 56px; font-family: var(--font); font-size: 14px; font-weight: 600; color: var(--mist); text-decoration: none; cursor: pointer; transition: border-color 600ms cubic-bezier(.23,1,.32,1), color 600ms cubic-bezier(.23,1,.32,1); }
+    .btn-contact:hover { border-color: transparent; color: #fff; }
+    .btn-contact-circle { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 16px; height: 16px; border-radius: 50%; background: #65d1fa; opacity: 0; pointer-events: none; transition: width 800ms cubic-bezier(.19,1,.22,1), height 800ms cubic-bezier(.19,1,.22,1), opacity 800ms cubic-bezier(.19,1,.22,1); }
+    .btn-contact:hover .btn-contact-circle { width: 400px; height: 400px; opacity: 1; }
+    .btn-contact-label { position: relative; z-index: 1; white-space: nowrap; transform: translateX(-12px); transition: transform 800ms ease-out; }
+    .btn-contact:hover .btn-contact-label { transform: translateX(12px); }
+    .btn-contact-arr-l { position: absolute; left: -25%; z-index: 9; display: flex; align-items: center; color: var(--mist); transition: left 800ms cubic-bezier(.34,1.56,.64,1), color 800ms; }
+    .btn-contact:hover .btn-contact-arr-l { left: 16px; color: #fff; }
+    .btn-contact-arr-r { position: absolute; right: 16px; z-index: 9; display: flex; align-items: center; color: var(--mist); transition: right 800ms cubic-bezier(.34,1.56,.64,1), color 800ms; }
+    .btn-contact:hover .btn-contact-arr-r { right: -25%; color: #fff; }
+    .cta-card h2 {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: clamp(26px, 3.5vw, 42px); font-weight: 700;
+      line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px;
+    }
+
+    /* ── FOOTER ── */
+    footer { background: var(--abyss); border-top: 1px solid rgba(71,118,159,0.14); padding: 60px 0 32px; }
+    .ft-main { display: flex; justify-content: flex-start; align-items: flex-start; gap: 80px; margin-bottom: 52px; }
+    .ft-left { flex: 1; }
+    .ft-brand-name { font-family: 'Montserrat', system-ui, sans-serif; font-size: 38px; font-weight: 700; color: #fff; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1; }
+    .ft-brand-desc { font-size: 15px; line-height: 1.7; color: #e3ecf4; max-width: 420px; margin-bottom: 28px; }
+    .ft-addr { flex-shrink: 0; width: 260px; display: flex; flex-direction: column; gap: 28px; margin-left: auto; }
+    .ft-addr-region { display:inline-flex; align-items:center; font-family:'Oxanium',system-ui,sans-serif; font-size:9px; font-weight:500; letter-spacing:0.18em; color:#5b9ec4; text-transform:uppercase; background:rgba(91,184,255,0.08); border:1px solid rgba(91,184,255,0.2); padding:4px 10px; margin-bottom:12px; }
+    .ft-addr-name { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+    .ft-addr-body { font-size: 12px; line-height: 1.7; color: #e3ecf4; opacity: 0.7; }
+    .ft-addr-body svg { stroke: #e3ecf4 !important; opacity: 0.7; }
+    .ft-addr-body a { color: #e3ecf4; text-decoration: none; transition: color .15s; }
+    .ft-addr-body a:hover { color: var(--sky); }
+    .ft-cols { display: flex; gap: 80px; flex-shrink: 0; align-items: flex-start; padding-top: 60px; }
+    .ft-col-label { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: #fff; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 28px; }
+    .ft-col-links { display: flex; flex-direction: column; gap: 18px; }
+    .ft-col-links a { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 400; color: var(--haze); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: color .15s; }
+    .ft-col-links a:hover { color: #fff; }
+    .ft-btm { border-top: 1px solid rgba(71,118,159,0.14); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .ft-copy { font-size: 12px; color: var(--ash); }
+    .ft-legal { display: flex; flex-wrap: wrap; gap: 20px; }
+    .ft-legal a { font-size: 12px; color: var(--ash); text-decoration: none; transition: color .15s; }
+    .ft-legal a:hover { color: var(--haze); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <a href="index.html" class="logo">
+      <img src="brand-assets/EPC-logo-01.png" alt="EPC Solutions" style="height:40px;"><span style="font-size:18px;font-weight:700;color:#142433;letter-spacing:-0.3px;font-family:'Outfit',sans-serif;">EPC Solutions</span>
+    </a>
+    <ul class="nav-links">
+      <li class="has-mega">
+        <a href="index.html#services">Solutions <span class="nav-chevron"></span></a>
+        <div class="mega-menu mega-menu--sol">
+          <div class="mega-sol-left">
+            <div class="mega-sol-label">Core Solutions<a href="index.html#process" class="mega-sol-cta">View All</a></div>
+            <a href="nec-suite.html" class="mega-sol-item sol-item-active" data-sub="nec">
+              <span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6M9 16h6M9 8h2M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span>
+              <span><strong class="mega-sol-name">NEC Suite</strong><span class="mega-sol-desc">AI-driven NEC contract management</span></span>
+            </a>
+            <a href="index.html#process" class="mega-sol-item">
+              <span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg></span>
+              <span><strong class="mega-sol-name">elrCheck</strong><span class="mega-sol-desc">Intelligent engineering inspection &amp; review</span></span>
+            </a>
+            <a href="index.html#process" class="mega-sol-item" data-sub="vsp">
+              <span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+              <span><strong class="mega-sol-name">VSP</strong><span class="mega-sol-desc">Real-time visual site progress monitoring</span></span>
+            </a>
+            <a href="index.html#process" class="mega-sol-item">
+              <span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <span><strong class="mega-sol-name">VisionAlert</strong><span class="mega-sol-desc">AI computer vision for safety &amp; compliance</span></span>
+            </a>
+            <a href="index.html#process" class="mega-sol-item">
+              <span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></span>
+              <span><strong class="mega-sol-name">Spatial DeepMap</strong><span class="mega-sol-desc">3D spatial intelligence &amp; digital twin</span></span>
+            </a>
+          </div>
+          <div class="mega-sol-right" id="mega-sub-vsp">
+            <div class="mega-sub-label">VSP</div>
+            <div class="mega-sub-grid">
+              <a href="index.html#process" class="mega-sub-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><strong class="mega-sub-name">Collaboration &amp; Document</strong></span></a>
+              <a href="index.html#process" class="mega-sub-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span><strong class="mega-sub-name">Cost &amp; Control</strong></span></a>
+              <a href="index.html#process" class="mega-sub-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span><strong class="mega-sub-name">Planning &amp; Schedule</strong></span></a>
+              <a href="index.html#process" class="mega-sub-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span><strong class="mega-sub-name">Supply Chain</strong></span></a>
+              <a href="index.html#process" class="mega-sub-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span><strong class="mega-sub-name">Smart Site Safety</strong></span></a>
+              <a href="index.html#process" class="mega-sub-item"><span><strong class="mega-sub-name">On-Site Management</strong></span></a>
+            </div>
+          </div>
+          <div class="mega-sol-right sol-active" id="mega-sub-nec">
+            <div class="mega-sub-label">NEC Suite</div>
+            <div class="mega-sub-grid">
+              <a href="payalx.html" class="mega-sub-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span><strong class="mega-sub-name">PayAlx</strong><span class="mega-sub-desc">Smart Cost Control</span></span></a>
+              <a href="nec-suite.html#cms" class="mega-sub-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><span><strong class="mega-sub-name">CMS</strong><span class="mega-sub-desc">Contract management system</span></span></a>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="has-mega">
+        <a href="index.html#capabilities">Technology <span class="nav-chevron"></span></a>
+        <div class="mega-menu mega-menu--tech">
+          <div class="mega-sol-left">
+            <div class="mega-sol-label">Core Technologies<a href="index.html#capabilities" class="mega-sol-cta">View All</a></div>
+            <a href="index.html#capabilities" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a9 9 0 0 1 9 9c0 3.18-3 7-9 13C6 18 3 14.18 3 11a9 9 0 0 1 9-9z"/><circle cx="12" cy="11" r="3"/></svg></span><span><strong class="mega-sol-name">eLLM</strong><span class="mega-sol-desc">Engineering Smart Language Model</span></span></a>
+            <a href="index.html#capabilities" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></span><span><strong class="mega-sol-name">eAgent</strong><span class="mega-sol-desc">Engineering Agent Platform</span></span></a>
+            <a href="index.html#capabilities" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></span><span><strong class="mega-sol-name">eKnowledge</strong><span class="mega-sol-desc">Knowledge Graph System</span></span></a>
+            <a href="index.html#capabilities" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span><span><strong class="mega-sol-name">eVision</strong><span class="mega-sol-desc">Computer Vision Platform</span></span></a>
+            <a href="index.html#capabilities" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></span><span><strong class="mega-sol-name">eSpatial</strong><span class="mega-sol-desc">Spatial Intelligence Platform</span></span></a>
+          </div>
+        </div>
+      </li>
+      <li class="has-mega">
+        <a href="index.html#projects">Case studies <span class="nav-chevron"></span></a>
+        <div class="mega-menu mega-menu--tech">
+          <div class="mega-sol-left">
+            <div class="mega-sol-label">Series<a href="index.html#projects" class="mega-sol-cta">View All</a></div>
+            <a href="index.html#projects" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6M9 16h6M9 8h2M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span><span><strong class="mega-sol-name">NEC Series</strong></span></a>
+            <a href="index.html#projects" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><strong class="mega-sol-name">4S Series</strong></span></a>
+            <a href="index.html#projects" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg></span><span><strong class="mega-sol-name">elrCheck Series</strong></span></a>
+            <a href="index.html#projects" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></span><span><strong class="mega-sol-name">VSP Series</strong></span></a>
+          </div>
+        </div>
+      </li>
+      <li class="has-mega">
+        <a href="#" class="active">Company <span class="nav-chevron"></span></a>
+        <div class="mega-menu mega-menu--tech">
+          <div class="mega-sol-left">
+            <a href="about.html" class="mega-tech-item">
+              
+              <span><strong class="mega-sol-name">About EPC</strong></span>
+            </a>
+            <a href="journey.html" class="mega-tech-item">
+              
+              <span><strong class="mega-sol-name">Our Journey</strong></span>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li><a href="index.html#news">News</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="index.html#contact" class="btn-nav-cta">
+        <span class="btn-nav-cta-label">Get Started</span>
+        <span class="btn-nav-cta-fill">Get Started</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="breadcrumb-in">
+    <a href="index.html">Home</a>
+    <span class="breadcrumb-sep">›</span>
+    <span style="color:var(--text-muted);">Company</span>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-cur">Our Journey</span>
+  </div>
+</div>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+  <div class="wrap">
+    <div class="section-eyebrow">Our Journey</div>
+    <h1>A decade of <em>building</em></h1>
+    <p class="page-header-sub">From a Hong Kong engineering consultancy to a global AI platform company — tracing the milestones that shaped who we are.</p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="about-timeline">
+  <div class="wrap">
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2013</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-title">Founded in Hong Kong</div>
+          <p class="timeline-desc">EPC Solutions established with a focus on engineering consultancy and project delivery services for major infrastructure programmes in the Hong Kong and Greater Bay Area markets.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2016</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-title">First NEC Contract Automation Research</div>
+          <p class="timeline-desc">Initiated internal R&amp;D programme to explore computational approaches to NEC contract management, driven by the scale and complexity of the Shatin to Central Link and other major rail projects.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2018</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-title">Beijing Office Opens</div>
+          <p class="timeline-desc">Expanded operations to Beijing, establishing EPC Solutions (Beijing) Ltd to serve infrastructure and construction clients across mainland China.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2020</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-title">eLLM &amp; eAgent Platform Launch</div>
+          <p class="timeline-desc">Released the eLLM Engineering Smart Language Model and eAgent Engineering Agent Platform — the first AI systems purpose-built for engineering and construction document intelligence.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-title">NEC Suite &amp; VSP Go Live</div>
+          <p class="timeline-desc">Deployed NEC Suite and VSP Series across multiple Hong Kong government contracts, achieving significant reductions in payment assessment time and compensation event processing cycles.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-title">International Expansion</div>
+          <p class="timeline-desc">Extended platform deployments to international clients, with NEC Suite and elrCheck entering projects across Southeast Asia and the Middle East — marking EPC Solutions' transition to a global AI platform company.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" id="contact">
+  <div class="wrap">
+    <div class="cta-card">
+      <div id="particles-js"></div>
+      <div class="cta-overlay"></div>
+      <div class="cta-inner">
+        <h2 class="cta-el"><span style="background:linear-gradient(90deg,#1a6abf 0%,#3ab0e8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Transform</span> <span style="color:#142433;">your construction projects</span></h2>
+        <p class="cta-band-sub cta-el"><span style="display:block;white-space:nowrap;">You are one easy step away from the future of construction intelligence.</span> Contact us and learn how our solutions can help you take your project's operations to the next level.</p>
+        <div class="cta-row cta-el">
+          <a href="mailto:projects@epcsolutions.com" class="btn-contact">
+            <span class="btn-contact-arr-l" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            <span class="btn-contact-label">Get Started</span>
+            <span class="btn-contact-circle" aria-hidden="true"></span>
+            <span class="btn-contact-arr-r" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="ft-main">
+      <div class="ft-left">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:24px;">
+          <img src="brand-assets/EPC-logo-01.png" alt="EPC" style="height:36px;filter:brightness(0) invert(1);">
+          <div class="ft-brand-name" style="margin-bottom:0;font-family:'Montserrat',sans-serif;font-variant:small-caps;font-size:26px;">EPC solutions</div>
+        </div>
+        <p class="ft-brand-desc">Leading artificial intelligence technology firm building upon a robust foundation in the engineering and construction sector, and supported by over a decade of specialized technical expertise.</p>
+        <div class="ft-addr" style="flex-direction:row;gap:48px;margin-top:28px;margin-left:0;width:auto;">
+          <div>
+            <div class="ft-addr-region">Hong Kong</div>
+            <div class="ft-addr-name" style="font-family:'Montserrat',sans-serif;font-weight:480;">EPC Solutions (Hong Kong) Ltd</div>
+            <div class="ft-addr-body" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;gap:10px;align-items:flex-start;"><svg style="width:14px;height:14px;stroke:var(--haze);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Room 1003, 10th Floor, Softbank Centre,<br>54-58 Des Voeux Road Central,<br>Central, Hong Kong</span></div>
+              <div style="display:flex;gap:10px;align-items:flex-start;"><svg style="width:14px;height:14px;stroke:var(--haze);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.4 2 2 0 0 1 3.62 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.72-.72a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg><span>Mobile: +852 - 9836 8247<br>Fax: +852 - 2915 8756</span></div>
+              <div style="display:flex;gap:10px;align-items:flex-start;"><svg style="width:14px;height:14px;stroke:var(--haze);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:michael.lo@epc-china.com">michael.lo@epc-china.com</a></div>
+            </div>
+          </div>
+          <div>
+            <div class="ft-addr-region">Beijing</div>
+            <div class="ft-addr-name" style="font-family:'Montserrat',sans-serif;font-weight:480;">EPC Solutions (Beijing) Ltd</div>
+            <div class="ft-addr-body" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;gap:10px;align-items:flex-start;"><svg style="width:14px;height:14px;stroke:var(--haze);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>RuiChen International Centre,<br>No.13 Nongzhanguan South Road,<br>Chaoyang District, Beijing</span></div>
+              <div style="display:flex;gap:10px;align-items:flex-start;"><svg style="width:14px;height:14px;stroke:var(--haze);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.4 2 2 0 0 1 3.62 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.72-.72a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg><span>8610-65031522 / 1539 / 1559<br>Fax: 8610-65071127</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ft-cols">
+        <div>
+          <div class="ft-col-label">Platform</div>
+          <div class="ft-col-links">
+            <a href="nec-suite.html">NEC Suite</a>
+            <a href="#">elrCheck</a>
+            <a href="#">VSP</a>
+            <a href="#">VisionAlert</a>
+            <a href="#">Spatial DeepMap</a>
+            <a href="#">Smart Lock</a>
+          </div>
+        </div>
+        <div>
+          <div class="ft-col-label">Company</div>
+          <div class="ft-col-links">
+            <a href="about.html">About Us</a>
+            <a href="journey.html">Journey</a>
+            <a href="payalx.html">Technology</a>
+            <a href="index.html#projects">Case Studies</a>
+            <a href="index.html#contact">Contact</a>
+          </div>
+        </div>
+        <div>
+          <div class="ft-col-label">Download</div>
+        </div>
+      </div>
+    </div>
+    <div class="ft-btm">
+      <div class="ft-copy">© 2026 EPC Solutions. All rights reserved.</div>
+      <div class="ft-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  var items = document.querySelectorAll('.mega-sol-item');
+  var panels = document.querySelectorAll('.mega-sol-right');
+  items.forEach(function(item) {
+    item.addEventListener('mouseenter', function() {
+      items.forEach(function(i) { i.classList.remove('sol-item-active'); });
+      panels.forEach(function(p) { p.classList.remove('sol-active'); });
+      item.classList.add('sol-item-active');
+      var sub = item.dataset.sub;
+      if (sub) {
+        var panel = document.getElementById('mega-sub-' + sub);
+        if (panel) panel.classList.add('sol-active');
+      }
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  var band = document.querySelector('.cta-band');
+  if (!band) return;
+  var obs = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) { band.classList.add('in-view'); obs.disconnect(); }
+  }, { threshold: 0.2 });
+  obs.observe(band);
+})();
+</script>
+
+</body>
+</html>

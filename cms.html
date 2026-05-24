@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS — EPC Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&family=Montserrat:wght@300;400;500;700;800&family=Outfit:wght@400;500;600;700&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --mist: #f5f7fa;
+      --stone: #bababa;
+      --sky: #bddaec;
+      --steel: #5bb8ff;
+      --deep: #21374a;
+      --frost: #e3ecf4;
+      --haze: #8fb1cc;
+      --slate: #345a78;
+      --abyss: #142433;
+      --ash: #7a8c9a;
+      --text-dark: #0d1b26;
+      --text-mid: #345a78;
+      --text-muted: #5a7a8f;
+      --shadow-card: rgba(20,36,51,0.1) 0px 4px 16px, rgba(20,36,51,0.04) 0px 1px 3px;
+      --max: 1150px;
+      --font: 'Outfit', system-ui, -apple-system, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text-dark); background: #fff; line-height: 1.6; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    section { padding: 96px 0; }
+
+    /* ── NAV ── */
+    @keyframes nav-fade-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .logo        { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .10s both; }
+    .nav-links li:nth-child(1) { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .20s both; }
+    .nav-links li:nth-child(2) { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .33s both; }
+    .nav-links li:nth-child(3) { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .46s both; }
+    .nav-links li:nth-child(4) { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .59s both; }
+    .nav-links li:nth-child(5) { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .72s both; }
+    .nav-cta     { animation: nav-fade-up .5s cubic-bezier(.16,1,.3,1) .85s both; }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: #fff; border-bottom: 1px solid #e8edf2;
+      font-family: 'Montserrat', system-ui, sans-serif;
+    }
+    .nav-in {
+      max-width: var(--max); margin: 0 auto; padding: 0 20px;
+      height: 60px; display: flex; align-items: stretch; gap: 32px;
+    }
+    .logo { display: flex; align-items: center; align-self: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .logo img { height: 38px; filter: none; }
+    .logo-txt { font-size: 27px; font-weight: 700; color: var(--deep); letter-spacing: -0.3px; font-family: 'Montserrat', system-ui, sans-serif; font-variant: small-caps; }
+    .logo-epc { display: inline-block; transform: scaleY(1.1); transform-origin: center; }
+    .nav-links { display: flex; align-items: stretch; align-self: stretch; gap: 0; list-style: none; flex: 1; }
+    .nav-links > li { display: flex; }
+    .nav-links > li > a {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 15px; font-weight: 600; color: var(--text-dark); font-variant: small-caps;
+      text-decoration: none; padding: 0 20px;
+      border-radius: 0;
+      transition: color .2s, background .2s; position: relative;
+    }
+    .nav-links > li > a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--steel);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .25s cubic-bezier(.5,.85,.25,1.1);
+    }
+    .nav-links > li > a:hover { background: #fff; color: var(--steel); }
+    .nav-links > li > a:hover::after { transform: scaleX(1); }
+    .nav-links > li > a.active,
+    .nav-links > li > a.active:hover { background: transparent; color: var(--steel); font-weight: 600; }
+    .nav-links > li > a.active::after,
+    .nav-links > li > a.active:hover::after { transform: scaleX(1); }
+    .has-mega > a { gap: 10px; }
+    .has-mega > a .nav-chevron {
+      display: inline-block; width: 6px; height: 6px; flex-shrink: 0;
+      border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+      transform: rotate(45deg) translateY(-2px);
+      transition: transform .25s cubic-bezier(.5,.85,.25,1.1);
+    }
+    .has-mega:hover > a .nav-chevron { transform: rotate(-135deg) translateY(-2px); }
+    .has-mega > a:hover::after { transform: scaleX(0) !important; }
+    .mega-menu::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--steel); transform: scaleX(0); transform-origin: left; transition: transform .25s cubic-bezier(.5,.85,.25,1.1); }
+    .has-mega { position: relative; }
+    .mega-menu {
+      position: absolute; top: 100%; left: 0; z-index: 200;
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 0;
+      box-shadow: 0 16px 48px rgba(20,36,51,0.12), 0 2px 8px rgba(20,36,51,0.05);
+      padding: 32px 24px 24px; display: flex; flex-direction: column; gap: 16px; min-width: 380px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transform: translateY(-6px) scale(0.98); transform-origin: top left;
+      transition: opacity .2s cubic-bezier(.16,1,.3,1), transform .2s cubic-bezier(.16,1,.3,1), visibility .2s;
+    }
+    .has-mega:hover .mega-menu { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
+    .has-mega:hover .mega-menu::before { transform: scaleX(1); }
+    .mega-menu--sol { min-width: 620px; padding: 0; gap: 0; flex-direction: row; }
+    .mega-menu--tech { min-width: 260px; padding: 0; gap: 0; flex-direction: column; }
+    .mega-menu--tech .mega-sol-left { width: 280px; background: #fff; border-right: none; border-radius: 12px; }
+    .mega-sol-left { width: 280px; flex-shrink: 0; padding: 10px 0; border-right: 1px solid #e8edf2; display: flex; flex-direction: column; background: #e3ecf4; }
+    .mega-sol-right { flex: 1; padding: 18px 20px; display: none; flex-direction: column; }
+    .mega-sol-right.sol-active { display: flex; }
+    .mega-sol-label {
+      font-size: 11px; font-weight: 600; color: #21374a;
+      text-transform: uppercase; letter-spacing: 0.1em; padding: 8px 16px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .mega-sol-item, .mega-tech-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 9px 12px; margin: 1px 8px; border-radius: 8px;
+      text-decoration: none; position: relative; transition: background .15s, box-shadow .15s;
+    }
+    .mega-sol-item:hover, .mega-sol-item.sol-item-active, .mega-tech-item:hover {
+      background: #fff; box-shadow: 0 1px 6px rgba(20,36,51,0.08);
+    }
+    .mega-sol-item[data-sub]::after {
+      content: '›'; position: absolute; right: 12px; top: 50%;
+      transform: translateY(-50%); color: var(--haze); font-size: 18px; line-height: 1;
+    }
+    .mega-sol-icon { width: 34px; height: 34px; border-radius: 50%; background: #e3ecf4; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .mega-sol-icon svg { width: 16px; height: 16px; stroke: var(--slate); fill: none; stroke-width: 1.5; }
+    .mega-sol-name { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); line-height: 1.2; }
+    .mega-sol-desc { display: block; font-size: 11px; color: var(--text-muted); line-height: 1.4; margin-top: 2px; }
+    .mega-sol-cta {
+      font-size: 10px; font-weight: 600; color: var(--abyss);
+      background: #fff; border: 1px solid #e0e8f0;
+      padding: 3px 9px; border-radius: 20px; text-decoration: none;
+      white-space: nowrap; transition: border-color .15s, box-shadow .15s; text-transform: lowercase;
+    }
+    .mega-sol-cta:hover { border-color: var(--steel); box-shadow: 0 2px 8px rgba(91,184,255,0.2); }
+    .mega-sub-label { font-size: 11px; font-weight: 600; color: var(--haze); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
+    .mega-sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    #mega-sub-nec .mega-sub-grid { grid-template-columns: 1fr; }
+    .mega-sub-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 8px; text-decoration: none; transition: background .15s; }
+    .mega-sub-item:hover { background: var(--mist); }
+    .mega-sub-name { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); }
+    .mega-sub-desc { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .nav-cta { display: flex; align-items: stretch; flex-shrink: 0; margin-right: -20px; }
+    .btn-nav-cta {
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--abyss); color: #fff;
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 12px; font-weight: 700; text-decoration: none;
+      text-transform: uppercase; letter-spacing: 1.4px;
+      padding: 0 48px; border-radius: 0; white-space: nowrap;
+    }
+    .btn-nav-cta-label { display: inline-block; transform: translateY(0); opacity: 1; transition: transform 300ms ease, opacity 300ms ease; }
+    .btn-nav-cta:hover .btn-nav-cta-label { transform: translateY(-120%); opacity: 0; }
+    .btn-nav-cta-fill {
+      position: absolute; inset: 0; z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+      background: #47769f; transform: translateY(100%); opacity: 0;
+      transition: transform 300ms ease, opacity 300ms ease;
+    }
+    .btn-nav-cta:hover .btn-nav-cta-fill { transform: translateY(0); opacity: 1; }
+
+    /* ── BREADCRUMB ── */
+    .breadcrumb {
+      padding-top: 60px; padding-bottom: 0;
+      background: var(--mist); border-bottom: 1px solid #e8edf2;
+    }
+    .breadcrumb-in {
+      max-width: var(--max); margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--text-muted);
+    }
+    .breadcrumb-in a { color: var(--text-muted); text-decoration: none; transition: color .15s; }
+    .breadcrumb-in a:hover { color: var(--steel); }
+    .breadcrumb-sep { color: var(--haze); }
+    .breadcrumb-cur { color: var(--deep); font-weight: 600; }
+
+    /* ── HERO ── */
+    .nec-hero {
+      background: linear-gradient(rgba(20,36,51,0.94),rgba(20,36,51,0.94)),url('brand-assets/stock/yamu_jay-ai-generated-9087010.jpg') center/cover no-repeat;
+      padding: 80px 0 90px;
+      position: relative; overflow: hidden;
+    }
+    .nec-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 70% at 80% 50%, rgba(52,90,120,0.55) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .nec-hero-grid { display: none; }
+    .nec-hero-in {
+      position: relative; z-index: 2;
+      max-width: var(--max); margin: 0 auto; padding: 0 20px;
+    }
+    .nec-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'Oxanium', system-ui, sans-serif;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
+      color: var(--steel); text-transform: uppercase;
+      background: rgba(91,184,255,0.08); border: 1px solid rgba(91,184,255,0.2);
+      padding: 5px 12px; border-radius: 0; margin-bottom: 22px;
+    }
+    .nec-hero h1 {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: clamp(38px, 5vw, 62px); font-weight: 700;
+      color: #fff; line-height: 1.08; letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+    .nec-hero h1 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #5bb8ff 0%, #3ab0e8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .nec-hero-sub {
+      font-size: 16px; line-height: 1.7; color: #f5f7fa; max-width: 500px; margin-bottom: 36px;
+    }
+    .nec-hero-actions { display: flex; gap: 14px; align-items: center; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--steel); color: var(--abyss);
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 13px; font-weight: 700; text-decoration: none;
+      padding: 12px 28px; border-radius: 0; letter-spacing: 0.04em;
+      transition: background .2s, transform .2s;
+    }
+    .btn-primary:hover { background: #3ab0e8; transform: translateY(-1px); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: var(--haze);
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 13px; font-weight: 600; text-decoration: none;
+      padding: 12px 24px; border: 1px solid rgba(143,177,204,0.3);
+      border-radius: 0; transition: border-color .2s, color .2s;
+    }
+    .btn-ghost:hover { border-color: var(--haze); color: #fff; }
+
+    /* Hero card panel */
+    .nec-hero-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(143,177,204,0.15);
+      border-radius: 12px; padding: 28px;
+      backdrop-filter: blur(8px);
+    }
+    .nec-hero-card-title {
+      font-size: 11px; font-weight: 600; color: var(--haze);
+      text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 18px;
+    }
+    .nec-stat-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; text-align: left; }
+    .nec-stat {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(143,177,204,0.1);
+      border-radius: 8px; padding: 16px;
+    }
+    .nec-stat-val {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: 28px; font-weight: 700; color: #fff; line-height: 1;
+      margin-bottom: 4px;
+    }
+    .nec-stat-val span { color: var(--steel); }
+    .nec-stat-lbl { font-size: 13px; color: var(--haze); line-height: 1.4; }
+    .nec-hero-kpi-row { position: relative; height: 110px; border-top: 1px solid rgba(143,177,204,0.15); padding-top: 40px; margin-top: 48px; }
+    .nec-hero-kpi-row::before, .nec-hero-kpi-row::after { content: ''; position: absolute; top: 40px; width: 1px; height: calc(100% - 40px); background: rgba(143,177,204,0.25); }
+    .nec-hero-kpi-row::before { left: 37.5%; }
+    .nec-hero-kpi-row::after { left: 62.5%; }
+    .nec-hero-kpi { position: absolute; transform: translateX(-50%); text-align: center; padding-right: 0; margin-right: 0; border-right: none; }
+    .nec-hero-kpi:nth-child(1) { left: 25%; }
+    .nec-hero-kpi:nth-child(2) { left: 50%; }
+    .nec-hero-kpi:nth-child(3) { left: 75%; }
+    .nec-hero-kpi-val { font-family: 'Montserrat', system-ui, sans-serif; font-size: 56px; font-weight: 700; color: #f5f7fa; line-height: 1; text-shadow: 0 0 8px rgba(245,247,250,0.3), 0 0 24px rgba(143,177,204,0.2); margin-bottom: 6px; }
+    .nec-hero-kpi-val span { color: #f5f7fa; }
+    .nec-hero-kpi-lbl { font-size: 13px; color: #65d1fa; }
+
+    /* ── OVERVIEW ── */
+    .nec-overview { background: #fff; }
+    .nec-overview-in {
+      display: flex; flex-direction: column; gap: 48px;
+    }
+    .section-eyebrow {
+      font-family: 'Oxanium', system-ui, sans-serif;
+      font-size: 13px; font-weight: 600; letter-spacing: 1.4px;
+      color: #345a78; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .section-h2 {
+      font-family: 'Montserrat', system-ui, sans-serif;
+      font-size: clamp(28px, 3.5vw, 42px); font-weight: 700;
+      color: #000; line-height: 1.15; letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .section-h2 em {
+      font-style: normal;
+      background: linear-gradient(90deg, #1a6abf 0%, #3ab0e8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .section-body { font-size: 16px; line-height: 1.75; color: #345a78; margin-bottom: 18px; }
+
+    /* ── MODULES ── */
+    .nec-modules { background: var(--mist); }
+    .modules-header { text-align: left; margin-bottom: 56px; }
+    .module-feature {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 17px; color: #21374a;
+    }
+    .module-feature-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #21374a; flex-shrink: 0;
+    }
+
+    /* ── CAPABILITIES ── */
+    .nec-capabilities { background: #fff; }
+
+    /* ── EC BTN ── */
+    .ec-btn {
+      position: relative; display: inline-block; overflow: hidden;
+      padding: 4px; width: 180px; height: 44px;
+      background: rgba(71,118,159,0.25); border: none; border-radius: 0;
+      text-decoration: none; cursor: pointer;
+    }
+    .ec-btn-circle {
+      display: block; height: 36px; width: 36px; border-radius: 0;
+      background: #21374a; transition: width 500ms cubic-bezier(.16,1,.3,1);
+    }
+    .ec-btn:hover .ec-btn-circle { width: 100%; }
+    .ec-btn-arrow {
+      position: absolute; top: 50%; left: 10px; transform: translateY(-50%);
+      display: flex; align-items: center;
+      transition: transform 500ms cubic-bezier(.16,1,.3,1);
+    }
+    .ec-btn:hover .ec-btn-arrow { transform: translateY(-50%) translateX(4px); }
+    .ec-btn-arrow svg { width: 16px; height: 16px; stroke: #fff; stroke-width: 2; fill: none; }
+    .ec-btn-label {
+      position: absolute; top: 50%; left: calc(50% + 8px);
+      transform: translate(-50%, -50%);
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: 1.4px;
+      color: #21374a; white-space: nowrap; transition: color 500ms;
+    }
+    .ec-btn:hover .ec-btn-label { color: #fff; }
+
+    /* ── CTA BAND ── */
+    @keyframes hero-fade-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .cta-band { background: #fff; padding: 64px 0; text-align: center; }
+    .cta-card { border: 1px solid rgba(91,184,255,0.2); box-shadow: 0 8px 40px rgba(20,36,51,0.08), 0 1px 4px rgba(20,36,51,0.05); padding: 72px 80px; position: relative; overflow: hidden; }
+    #particles-js { position: absolute; inset: 0; z-index: 0; background: #e3ecf4; }
+    .cta-overlay { position: absolute; inset: 0; z-index: 1; background: rgba(227,236,244,0.72); pointer-events: none; }
+    .cta-inner { position: relative; z-index: 2; }
+    .cta-band h2 { font-family: 'Montserrat', system-ui, sans-serif; font-size: clamp(20px, 2.6vw, 38px); font-weight: 700; color: var(--deep); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.04; white-space: nowrap; margin: 0 auto 22px; transform: scaleY(1.4); transform-origin: center top; display: block; }
+    .cta-band h2 em { font-style: normal; color: var(--steel); }
+    .cta-band-sub { font-size: 16px; color: var(--slate); line-height: 1.7; max-width: 680px; margin: 0 auto 36px; text-align: center; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .cta-el { opacity: 0; transform: translateY(20px); }
+    .cta-band.in-view .cta-el { animation: hero-fade-up .6s ease-out both; }
+    .cta-inner .cta-el:nth-child(1) { animation-delay: .15s; }
+    .cta-inner .cta-el:nth-child(2) { animation-delay: .30s; }
+    .cta-inner .cta-el:nth-child(3) { animation-delay: .45s; }
+    .btn-contact { position: relative; display: inline-flex; align-items: center; gap: 4px; overflow: hidden; border-radius: 0; border: 1.5px solid rgba(122,140,154,0.5); background: rgba(122,140,154,0.15); padding: 14px 56px; font-family: var(--font); font-size: 14px; font-weight: 600; color: var(--mist); text-decoration: none; cursor: pointer; transition: border-color 600ms cubic-bezier(.23,1,.32,1), color 600ms cubic-bezier(.23,1,.32,1); }
+    .btn-contact:hover { border-color: transparent; color: #fff; }
+    .btn-contact-circle { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 16px; height: 16px; border-radius: 50%; background: #65d1fa; opacity: 0; pointer-events: none; transition: width 800ms cubic-bezier(.19,1,.22,1), height 800ms cubic-bezier(.19,1,.22,1), opacity 800ms cubic-bezier(.19,1,.22,1); }
+    .btn-contact:hover .btn-contact-circle { width: 400px; height: 400px; opacity: 1; }
+    .btn-contact-label { position: relative; z-index: 1; white-space: nowrap; transform: translateX(-12px); transition: transform 800ms ease-out; }
+    .btn-contact:hover .btn-contact-label { transform: translateX(12px); }
+    .btn-contact-arr-l { position: absolute; left: -25%; z-index: 9; display: flex; align-items: center; color: var(--mist); transition: left 800ms cubic-bezier(.34,1.56,.64,1), color 800ms; }
+    .btn-contact:hover .btn-contact-arr-l { left: 16px; color: #fff; }
+    .btn-contact-arr-r { position: absolute; right: 16px; z-index: 9; display: flex; align-items: center; color: var(--mist); transition: right 800ms cubic-bezier(.34,1.56,.64,1), color 800ms; }
+    .btn-contact:hover .btn-contact-arr-r { right: -25%; color: #fff; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--abyss); border-top: 1px solid rgba(71,118,159,0.14); padding: 60px 0 32px; }
+    .ft-main { display: flex; justify-content: flex-start; align-items: flex-start; gap: 80px; margin-bottom: 52px; }
+    .ft-left { flex: 1; }
+    .ft-brand-name { font-family: 'Montserrat', system-ui, sans-serif; font-size: 38px; font-weight: 700; color: #fff; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1; }
+    .ft-brand-desc { font-size: 15px; line-height: 1.7; color: #e3ecf4; max-width: 420px; margin-bottom: 28px; }
+    .ft-addr { flex-shrink: 0; width: 260px; display: flex; flex-direction: column; gap: 28px; margin-left: auto; }
+    .ft-addr-region { display:inline-flex; align-items:center; font-family:'Oxanium',system-ui,sans-serif; font-size:9px; font-weight:500; letter-spacing:0.18em; color:#5b9ec4; text-transform:uppercase; background:rgba(91,184,255,0.08); border:1px solid rgba(91,184,255,0.2); padding:4px 10px; margin-bottom:12px; }
+    .ft-addr-name { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 6px; }
+    .ft-addr-body { font-size: 12px; line-height: 1.7; color: #e3ecf4; opacity: 0.7; }
+    .ft-addr-body svg { stroke: #e3ecf4 !important; opacity: 0.7; }
+    .ft-addr-body a { color: #e3ecf4; text-decoration: none; transition: color .15s; }
+    .ft-addr-body a:hover { color: var(--sky); }
+    .ft-cols { display: flex; gap: 80px; flex-shrink: 0; align-items: flex-start; padding-top: 60px; }
+    .ft-col-label { font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 700; color: #fff; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 28px; }
+    .ft-col-links { display: flex; flex-direction: column; gap: 18px; }
+    .ft-col-links a { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 400; color: var(--haze); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: color .15s; }
+    .ft-col-links a:hover { color: #fff; }
+    .ft-btm { border-top: 1px solid rgba(71,118,159,0.14); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .ft-copy { font-size: 12px; color: var(--ash); }
+    .ft-legal { display: flex; flex-wrap: wrap; gap: 20px; }
+    .ft-legal a { font-size: 12px; color: var(--ash); text-decoration: none; transition: color .15s; }
+    .ft-legal a:hover { color: var(--haze); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <a href="index.html" class="logo">
+      <img src="brand-assets/EPC-logo-01.png" alt="EPC Solutions" style="height:40px;"><span class="logo-txt"><span class="logo-epc">EPC</span> solutions</span>
+    </a>
+    <ul class="nav-links">
+      <li class="has-mega">
+        <a href="index.html#services" class="active">Solutions <span class="nav-chevron"></span></a>
+        <div class="mega-menu mega-menu--sol">
+          <div class="mega-sol-left">
+            <div class="mega-sol-label">Core Solutions<a href="index.html#process" class="mega-sol-cta">View All</a></div>
+            <a href="nec-suite.html" class="mega-sol-item sol-item-active" data-sub="nec">
+              <span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6M9 16h6M9 8h2M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span>
+              <span><strong class="mega-sol-name">NEC Suite</strong><span class="mega-sol-desc">AI-driven NEC contract management</span></span>
+            </a>
+            <a href="index.html#process" class="mega-sol-item">
+              <span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg></span>
+              <span><strong class="mega-sol-name">elrCheck</strong><span class="mega-sol-desc">Intelligent engineering inspection &amp; review</span></span>
+            </a>
+            <a href="index.html#process" class="mega-sol-item" data-sub="vsp">
+              <span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+              <span><strong class="mega-sol-name">VSP</strong><span class="mega-sol-desc">4D/5D Visual Simulation</span></span>
+            </a>
+            <a href="index.html#process" class="mega-sol-item">
+              <span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <span><strong class="mega-sol-name">VisionAlert</strong><span class="mega-sol-desc">Safety Monitoring System</span></span>
+            </a>
+            <a href="index.html#process" class="mega-sol-item">
+              <span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></span>
+              <span><strong class="mega-sol-name">Spatial DeepMap</strong><span class="mega-sol-desc">Facility Operations & Maintenance</span></span>
+            </a>
+          </div>
+          <div class="mega-sol-right" id="mega-sub-vsp">
+            <div class="mega-sub-label">VSP</div>
+            <div class="mega-sub-grid">
+              <a href="index.html#process" class="mega-sub-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span><strong class="mega-sub-name">Collaboration &amp; Document</strong></span></a>
+              <a href="index.html#process" class="mega-sub-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span><strong class="mega-sub-name">Cost &amp; Control</strong></span></a>
+              <a href="index.html#process" class="mega-sub-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span><strong class="mega-sub-name">Planning &amp; Schedule</strong></span></a>
+              <a href="index.html#process" class="mega-sub-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span><span><strong class="mega-sub-name">Supply Chain</strong></span></a>
+              <a href="index.html#process" class="mega-sub-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span><strong class="mega-sub-name">Smart Site Safety</strong></span></a>
+              <a href="index.html#process" class="mega-sub-item"><span><strong class="mega-sub-name">On-Site Management</strong></span></a>
+            </div>
+          </div>
+          <div class="mega-sol-right sol-active" id="mega-sub-nec">
+            <div class="mega-sub-label">NEC SOFTWARE SUITE</div>
+            <div class="mega-sub-grid">
+              <a href="payalx.html" class="mega-sub-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span><strong class="mega-sub-name">PayAlx</strong><span class="mega-sub-desc">Smart Cost Control</span></span></a>
+              <a href="cms.html" class="mega-sub-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><span><strong class="mega-sub-name">CMS</strong><span class="mega-sub-desc">Contract Management System</span></span></a>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="has-mega">
+        <a href="index.html#capabilities">Technology <span class="nav-chevron"></span></a>
+        <div class="mega-menu mega-menu--tech">
+          <div class="mega-sol-left">
+            <div class="mega-sol-label">Core Technologies<a href="index.html#capabilities" class="mega-sol-cta">View All</a></div>
+            <a href="index.html#capabilities" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a9 9 0 0 1 9 9c0 3.18-3 7-9 13C6 18 3 14.18 3 11a9 9 0 0 1 9-9z"/><circle cx="12" cy="11" r="3"/></svg></span><span><strong class="mega-sol-name">eLLM</strong><span class="mega-sol-desc">Engineering Smart Language Model</span></span></a>
+            <a href="index.html#capabilities" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></span><span><strong class="mega-sol-name">eAgent</strong><span class="mega-sol-desc">Engineering Agent Platform</span></span></a>
+            <a href="index.html#capabilities" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></span><span><strong class="mega-sol-name">XSP Platform</strong><span class="mega-sol-desc">BIM Data Management</span></span></a>
+            <a href="index.html#capabilities" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span><span><strong class="mega-sol-name">Foundation Platform</strong><span class="mega-sol-desc">Process & Data Configuration</span></span></a>
+            <a href="index.html#capabilities" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></span><span><strong class="mega-sol-name">IoT Platform</strong><span class="mega-sol-desc">High-Performance Connectivity</span></span></a>
+          </div>
+        </div>
+      </li>
+      <li class="has-mega">
+        <a href="index.html#projects">Case studies <span class="nav-chevron"></span></a>
+        <div class="mega-menu mega-menu--tech">
+          <div class="mega-sol-left">
+            <div class="mega-sol-label">Series<a href="index.html#projects" class="mega-sol-cta">View All</a></div>
+            <a href="index.html#projects" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12h6M9 16h6M9 8h2M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></span><span><strong class="mega-sol-name">NEC Series</strong></span></a>
+            <a href="index.html#projects" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><strong class="mega-sol-name">4S Series</strong></span></a>
+            <a href="index.html#projects" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35M11 8v6M8 11h6"/></svg></span><span><strong class="mega-sol-name">elrCheck Series</strong></span></a>
+            <a href="index.html#projects" class="mega-tech-item"><span class="mega-sol-icon"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg></span><span><strong class="mega-sol-name">VSP Series</strong></span></a>
+          </div>
+        </div>
+      </li>
+      <li class="has-mega">
+        <a href="#">Company <span class="nav-chevron"></span></a>
+        <div class="mega-menu mega-menu--tech">
+          <div class="mega-sol-left">
+            <a href="about.html" class="mega-tech-item">
+              <span><strong class="mega-sol-name">About EPC</strong></span>
+            </a>
+            <a href="journey.html" class="mega-tech-item">
+              <span><strong class="mega-sol-name">Our Journey</strong></span>
+            </a>
+          </div>
+        </div>
+      </li>
+      <li><a href="index.html#news">News</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="index.html#contact" class="btn-nav-cta">
+        <span class="btn-nav-cta-label">Get Started</span>
+        <span class="btn-nav-cta-fill">Get Started</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="breadcrumb-in">
+    <a href="index.html">Home</a>
+    <span class="breadcrumb-sep">›</span>
+    <a href="index.html#services">Solutions</a>
+    <span class="breadcrumb-sep">›</span>
+    <span>NEC Suite</span>
+    <span class="breadcrumb-sep">›</span>
+    <span class="breadcrumb-cur">CMS</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="nec-hero" style="padding-top:40px;">
+  <div class="nec-hero-grid"></div>
+  <div class="nec-hero-in">
+    <div class="nec-eyebrow">NEC SOFTWARE SUITE</div>
+    <h1>CMS</h1>
+    <div style="font-size:22px;font-weight:500;color:#65d1fa;margin-top:2px;letter-spacing:0.02em;">Contract Management System</div>
+    <p class="nec-hero-sub">
+      The Contract Management System (CMS) enables effective control of early warnings and compensation events by ensuring compliance, transparency, and timely decision-making under NEC ECC.
+    </p>
+    <div class="nec-stat-row" style="margin-top:36px;">
+      <div class="nec-stat">
+        <div class="nec-stat-val" style="font-size:16px;">Early warning</div>
+        <div class="nec-stat-lbl">Risk analysis and potential impact.</div>
+      </div>
+      <div class="nec-stat">
+        <div class="nec-stat-val" style="font-size:16px;">Compensation event</div>
+        <div class="nec-stat-lbl">Contractor can take the lead in initiating a NCE.</div>
+      </div>
+      <div class="nec-stat">
+        <div class="nec-stat-val" style="font-size:16px;">PMC</div>
+        <div class="nec-stat-lbl">Project manager's communication.</div>
+      </div>
+      <div class="nec-stat">
+        <div class="nec-stat-val" style="font-size:16px;">Documents management</div>
+        <div class="nec-stat-lbl">Centralized plaform with retrieval and traceability.</div>
+      </div>
+    </div>
+    <div class="nec-hero-kpi-row">
+      <div class="nec-hero-kpi">
+        <div class="nec-hero-kpi-val">12</div>
+        <div class="nec-hero-kpi-lbl">Types of document template</div>
+      </div>
+      <div class="nec-hero-kpi">
+        <div class="nec-hero-kpi-val">25</div>
+        <div class="nec-hero-kpi-lbl">Configured statistical charts</div>
+      </div>
+      <div class="nec-hero-kpi">
+        <div class="nec-hero-kpi-val">7</div>
+        <div class="nec-hero-kpi-lbl">Dashboard modules</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section class="nec-overview">
+  <div class="wrap">
+    <div class="nec-overview-in">
+      <div>
+        <div class="section-eyebrow">Overview</div>
+        <h2 class="section-h2" style="color:#000;text-align:center;">Intelligent Data Entry and Analysis</h2>
+        <p class="section-body" style="text-align:center;max-width:640px;margin-left:auto;margin-right:auto;">Provides a comprehensive system for managing all information. Utilizing Computational Reasoning (CR) and AI, to enhance data input efficiency and accuracy, significantly simplifying the review process.</p>
+      </div>
+      <div id="cms-vwrap" style="position:relative;border-radius:6px;overflow:hidden;box-shadow:0 4px 20px rgba(20,36,51,0.12);background:#000;cursor:pointer;">
+        <video id="cms-vid" src="brand-assets/video/media2-49.mp4" preload="metadata" style="width:100%;display:block;"></video>
+        <!-- thumbnail overlay -->
+        <div id="cms-poster" style="position:absolute;inset:0;transition:opacity .4s ease;">
+          <img src="brand-assets/screenshot/thumbnail-01.png" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.35);">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
+            <div style="width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,0.18);backdrop-filter:blur(4px);border:1.5px solid rgba(255,255,255,0.35);display:flex;align-items:center;justify-content:center;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><polygon points="6,4 20,12 6,20"/></svg>
+            </div>
+          </div>
+        </div>
+        <!-- centre play button -->
+        <div id="cms-center-play" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:auto;transition:opacity .25s ease;opacity:1;">
+          <div style="width:72px;height:72px;border-radius:50%;background:rgba(91,184,255,0.75);backdrop-filter:blur(6px);border:2px solid rgba(91,184,255,0.9);display:flex;align-items:center;justify-content:center;transition:transform .2s ease;" id="cms-center-btn">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="white" style="margin-left:4px;"><polygon points="5,3 21,12 5,21"/></svg>
+          </div>
+        </div>
+        <!-- controls bar -->
+        <div id="cms-ctrl" style="position:absolute;bottom:0;left:0;right:0;padding:20px 16px 12px;background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,transparent 100%);display:flex;align-items:center;gap:10px;transition:opacity .35s ease;opacity:0;">
+          <button id="cms-pp" style="background:none;border:none;cursor:pointer;padding:0;display:flex;align-items:center;flex-shrink:0;">
+            <svg id="cms-play-icon" width="20" height="20" viewBox="0 0 24 24" fill="white"><polygon points="6,4 20,12 6,20"/></svg>
+            <svg id="cms-pause-icon" width="20" height="20" viewBox="0 0 24 24" fill="white" style="display:none;"><rect x="5" y="4" width="4" height="16"/><rect x="15" y="4" width="4" height="16"/></svg>
+          </button>
+          <div id="cms-prog-wrap" style="flex:1;height:16px;display:flex;align-items:center;cursor:pointer;position:relative;">
+            <div style="position:absolute;inset:6px 0;background:rgba(255,255,255,0.25);border-radius:2px;pointer-events:none;"></div>
+            <div id="cms-prog" style="position:absolute;left:0;top:6px;bottom:6px;width:0%;background:#5bb8ff;border-radius:2px;pointer-events:none;transition:width .1s linear;"></div>
+            <div id="cms-thumb" style="position:absolute;left:0%;top:50%;transform:translate(-50%,-50%);width:13px;height:13px;border-radius:2px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,0.4);pointer-events:none;transition:left .1s linear;"></div>
+          </div>
+          <span id="cms-time" style="font-size:12px;color:#fff;white-space:nowrap;font-family:'Outfit',sans-serif;min-width:38px;text-align:right;">0:00</span>
+        </div>
+      </div>
+      <script>
+      (function() {
+        var wrap = document.getElementById('cms-vwrap');
+        var vid  = document.getElementById('cms-vid');
+        var poster = document.getElementById('cms-poster');
+        var ctrl = document.getElementById('cms-ctrl');
+        var pp   = document.getElementById('cms-pp');
+        var playIcon  = document.getElementById('cms-play-icon');
+        var pauseIcon = document.getElementById('cms-pause-icon');
+        var prog = document.getElementById('cms-prog');
+        var thumb = document.getElementById('cms-thumb');
+        var progWrap = document.getElementById('cms-prog-wrap');
+        var timeEl = document.getElementById('cms-time');
+        var centerPlay = document.getElementById('cms-center-play');
+        var centerBtn  = document.getElementById('cms-center-btn');
+        var hideTimer = null;
+        var started = false;
+        var dragging = false;
+
+        function fmt(s) {
+          var m = Math.floor(s / 60);
+          var sec = Math.floor(s % 60);
+          return m + ':' + (sec < 10 ? '0' : '') + sec;
+        }
+        function showCtrl() {
+          ctrl.style.opacity = '1';
+          clearTimeout(hideTimer);
+          if (!vid.paused) hideTimer = setTimeout(function() { ctrl.style.opacity = '0'; }, 2500);
+        }
+        function togglePlay() {
+          if (vid.paused) { vid.play(); } else { vid.pause(); }
+        }
+
+        poster.addEventListener('click', function() { vid.play(); });
+        wrap.addEventListener('click', function(e) {
+          if (e.target === poster || poster.contains(e.target)) return;
+          togglePlay();
+        });
+        pp.addEventListener('click', function(e) { e.stopPropagation(); togglePlay(); });
+
+        vid.addEventListener('play', function() {
+          if (!started) { poster.style.opacity = '0'; poster.style.pointerEvents = 'none'; started = true; }
+          playIcon.style.display  = 'none';
+          pauseIcon.style.display = '';
+          centerPlay.style.opacity = '0';
+          centerPlay.style.pointerEvents = 'none';
+          showCtrl();
+        });
+        vid.addEventListener('pause', function() {
+          playIcon.style.display  = '';
+          pauseIcon.style.display = 'none';
+          ctrl.style.opacity = '1';
+          centerPlay.style.opacity = '1';
+          centerPlay.style.pointerEvents = 'auto';
+          clearTimeout(hideTimer);
+        });
+        centerPlay.addEventListener('click', function(e) {
+          e.stopPropagation();
+          vid.play();
+        });
+        centerBtn.addEventListener('mouseenter', function() {
+          centerBtn.style.transform = 'scale(1.1)';
+        });
+        centerBtn.addEventListener('mouseleave', function() {
+          centerBtn.style.transform = 'scale(1)';
+        });
+        wrap.addEventListener('mouseenter', function() {
+          if (started && vid.paused) { centerPlay.style.opacity = '1'; centerPlay.style.pointerEvents = 'auto'; }
+        });
+        function updateBar(pct) {
+          prog.style.width = pct + '%';
+          thumb.style.left = pct + '%';
+        }
+        vid.addEventListener('timeupdate', function() {
+          if (!dragging && vid.duration) updateBar(vid.currentTime / vid.duration * 100);
+          timeEl.textContent = fmt(vid.currentTime);
+        });
+        wrap.addEventListener('mousemove', function() { if (started) showCtrl(); });
+
+        function seekFromEvent(e) {
+          var r = progWrap.getBoundingClientRect();
+          var pct = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+          vid.currentTime = pct * vid.duration;
+          updateBar(pct * 100);
+          timeEl.textContent = fmt(vid.currentTime);
+        }
+        progWrap.addEventListener('click', function(e) { e.stopPropagation(); });
+        progWrap.addEventListener('mousedown', function(e) {
+          e.stopPropagation();
+          dragging = true;
+          seekFromEvent(e);
+          prog.style.transition = 'none';
+          thumb.style.transition = 'none';
+        });
+        document.addEventListener('mousemove', function(e) {
+          if (!dragging) return;
+          seekFromEvent(e);
+        });
+        document.addEventListener('mouseup', function() {
+          if (!dragging) return;
+          dragging = false;
+          prog.style.transition = 'width .1s linear';
+          thumb.style.transition = 'left .1s linear';
+        });
+      })();
+      </script>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="nec-modules" id="modules">
+  <div class="wrap">
+    <div class="modules-header">
+      <div class="section-eyebrow">Features</div>
+      <h2 class="section-h2" style="color:#000;">Integrated control of NEC principles</h2>
+      <div style="margin-top:16px;">
+        <div style="font-size:18px;font-weight:500;letter-spacing:0.08em;color:#21374a;">Early Warning and Compensation Event</div>
+        <div style="margin-top:8px;margin-left:18px;display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:16px;color:#345a78;line-height:1.6;"><span style="width:7px;height:7px;background:#345a78;transform:rotate(45deg);flex-shrink:0;display:inline-block;"></span>Fully aligned with NEC ECC contractual procedures and time limits.</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:16px;color:#345a78;line-height:1.6;"><span style="width:7px;height:7px;background:#345a78;transform:rotate(45deg);flex-shrink:0;display:inline-block;"></span>Covers notification, assessment, agreement, and implementation.</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;">
+        <div style="font-size:18px;font-weight:500;letter-spacing:0.08em;color:#21374a;">Contract Compliance and Process Control</div>
+        <div style="margin-top:8px;margin-left:18px;display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:16px;color:#345a78;line-height:1.6;"><span style="width:7px;height:7px;background:#345a78;transform:rotate(45deg);flex-shrink:0;display:inline-block;"></span>Built-in NEC ECC rules and approval logic with full audit trail of all actions.</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:16px;color:#345a78;line-height:1.6;"><span style="width:7px;height:7px;background:#345a78;transform:rotate(45deg);flex-shrink:0;display:inline-block;"></span>Automatic checks to prevent omissions and late actions.</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:16px;color:#345a78;line-height:1.6;"><span style="width:7px;height:7px;background:#345a78;transform:rotate(45deg);flex-shrink:0;display:inline-block;"></span>Ensures standardized, compliant, and auditable contract management.</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;">
+        <div style="font-size:18px;font-weight:500;letter-spacing:0.08em;color:#21374a;">Real-Time Monitoring and Visibility</div>
+        <div style="margin-top:8px;margin-left:18px;display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:16px;color:#345a78;line-height:1.6;"><span style="width:7px;height:7px;background:#345a78;transform:rotate(45deg);flex-shrink:0;display:inline-block;"></span>Drill-down from project-level summaries to event-level details.</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:16px;color:#345a78;line-height:1.6;"><span style="width:7px;height:7px;background:#345a78;transform:rotate(45deg);flex-shrink:0;display:inline-block;"></span>Management dashboards with alerts and status indicators.</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;">
+        <div style="font-size:18px;font-weight:500;letter-spacing:0.08em;color:#21374a;">Centralized Document and Evidence Management</div>
+        <div style="margin-top:8px;margin-left:18px;display:flex;flex-direction:column;gap:6px;">
+          <div style="display:flex;align-items:center;gap:10px;font-size:16px;color:#345a78;line-height:1.6;"><span style="width:7px;height:7px;background:#345a78;transform:rotate(45deg);flex-shrink:0;display:inline-block;"></span>Central repository for notices, assessments, responses, and supporting documents.</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:16px;color:#345a78;line-height:1.6;"><span style="width:7px;height:7px;background:#345a78;transform:rotate(45deg);flex-shrink:0;display:inline-block;"></span>Ensures all decisions are supported by documented evidence.</div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:16px;color:#345a78;line-height:1.6;"><span style="width:7px;height:7px;background:#345a78;transform:rotate(45deg);flex-shrink:0;display:inline-block;"></span>Enables fast retrieval and traceability.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section class="nec-capabilities" style="background:linear-gradient(rgba(227,236,244,0.18),rgba(227,236,244,0.18)),linear-gradient(rgba(255,255,255,0.92),rgba(255,255,255,0.92)),url('brand-assets/stock/adamhilltravel-star-ferry-5403942.jpg') center/cover no-repeat;border:1px solid #c2d8e8;box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 7px #c2d8e8;">
+  <div class="wrap">
+    <div style="max-width:720px;margin:0 auto;">
+        <div style="margin-bottom:0.5px;"><span class="nec-eyebrow" style="margin-bottom:4px;">Application</span></div>
+        <div style="margin-bottom:14px;"><span class="nec-eyebrow" style="color:#345a78;font-family:'Montserrat',sans-serif;text-transform:none;">2020s</span></div>
+        <h2 class="section-h2" style="color:#345a78;text-align:center;padding:0 60px;">Hong Kong Government Public Works</h2>
+        <p class="section-body" style="font-size:17px;color:#21374a;text-align:center;padding:0 60px;">Our contract management system and digital payment solutions have been successfully applied across multiple government projects in Hong Kong.</p>
+        <div style="margin-top:28px;display:flex;justify-content:center;">
+          <a href="#" class="ec-btn"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">EXPLORE</span></a>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" id="contact">
+  <div class="wrap">
+    <div class="cta-card">
+      <div id="particles-js"></div>
+      <div class="cta-overlay"></div>
+      <div class="cta-inner">
+        <h2 class="cta-el"><span style="background:linear-gradient(90deg,#1a6abf 0%,#3ab0e8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Transform</span> <span style="color:#000;">your construction projects</span></h2>
+        <p class="cta-band-sub cta-el"><span style="display:block;white-space:nowrap;">You are one easy step away from the future of construction intelligence.</span> Contact us and learn how our solutions can help you take your project's operations to the next level.</p>
+        <div class="cta-row cta-el">
+          <a href="mailto:projects@epcsolutions.com" class="btn-contact">
+            <span class="btn-contact-arr-l" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            <span class="btn-contact-label">Get Started</span>
+            <span class="btn-contact-circle" aria-hidden="true"></span>
+            <span class="btn-contact-arr-r" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="ft-main">
+      <div class="ft-left">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:24px;">
+          <img src="brand-assets/EPC-logo-01.png" alt="EPC" style="height:36px;filter:brightness(0) invert(1);">
+          <div class="ft-brand-name" style="margin-bottom:0;font-family:'Montserrat',sans-serif;font-variant:small-caps;font-size:26px;">EPC solutions</div>
+        </div>
+        <p class="ft-brand-desc">Leading artificial intelligence technology firm building upon a robust foundation in the engineering and construction sector, and supported by over a decade of specialized technical expertise.</p>
+        <div class="ft-addr" style="flex-direction:row;gap:48px;margin-top:28px;margin-left:0;width:auto;">
+          <div>
+            <div class="ft-addr-region">Hong Kong</div>
+            <div class="ft-addr-name" style="font-family:'Montserrat',sans-serif;font-weight:480;">EPC Solutions (Hong Kong) Ltd</div>
+            <div class="ft-addr-body" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;gap:10px;align-items:flex-start;"><svg style="width:14px;height:14px;stroke:var(--haze);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Room 1003, 10th Floor, Softbank Centre,<br>54-58 Des Voeux Road Central,<br>Central, Hong Kong</span></div>
+              <div style="display:flex;gap:10px;align-items:flex-start;"><svg style="width:14px;height:14px;stroke:var(--haze);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.4 2 2 0 0 1 3.62 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.72-.72a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg><span>Mobile: +852 - 9836 8247<br>Fax: +852 - 2915 8756</span></div>
+              <div style="display:flex;gap:10px;align-items:flex-start;"><svg style="width:14px;height:14px;stroke:var(--haze);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><a href="mailto:michael.lo@epc-china.com">michael.lo@epc-china.com</a></div>
+            </div>
+          </div>
+          <div>
+            <div class="ft-addr-region">Beijing</div>
+            <div class="ft-addr-name" style="font-family:'Montserrat',sans-serif;font-weight:480;">EPC Solutions (Beijing) Ltd</div>
+            <div class="ft-addr-body" style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;gap:10px;align-items:flex-start;"><svg style="width:14px;height:14px;stroke:var(--haze);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>RuiChen International Centre,<br>No.13 Nongzhanguan South Road,<br>Chaoyang District, Beijing</span></div>
+              <div style="display:flex;gap:10px;align-items:flex-start;"><svg style="width:14px;height:14px;stroke:var(--haze);fill:none;stroke-width:1.5;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.65 3.4 2 2 0 0 1 3.62 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l.72-.72a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg><span>8610-65031522 / 1539 / 1559<br>Fax: 8610-65071127</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ft-cols">
+        <div>
+          <div class="ft-col-label">Platform</div>
+          <div class="ft-col-links">
+            <a href="nec-suite.html">NEC Suite</a>
+            <a href="#">elrCheck</a>
+            <a href="#">VSP</a>
+            <a href="#">VisionAlert</a>
+            <a href="#">Spatial DeepMap</a>
+            <a href="#">Smart Lock</a>
+          </div>
+        </div>
+        <div>
+          <div class="ft-col-label">Company</div>
+          <div class="ft-col-links">
+            <a href="about.html">About Us</a>
+            <a href="journey.html">Journey</a>
+            <a href="payalx.html">Technology</a>
+            <a href="index.html#projects">Case Studies</a>
+            <a href="index.html#contact">Contact</a>
+          </div>
+        </div>
+        <div>
+          <div class="ft-col-label">Download</div>
+        </div>
+      </div>
+    </div>
+    <div class="ft-btm">
+      <div class="ft-copy">© 2026 EPC Solutions. All rights reserved.</div>
+      <div class="ft-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Accessibility</a>
+        <a href="#">Cookie Settings</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  var items = document.querySelectorAll('.mega-sol-item');
+  var panels = document.querySelectorAll('.mega-sol-right');
+  items.forEach(function(item) {
+    item.addEventListener('mouseenter', function() {
+      items.forEach(function(i) { i.classList.remove('sol-item-active'); });
+      panels.forEach(function(p) { p.classList.remove('sol-active'); });
+      item.classList.add('sol-item-active');
+      var sub = item.dataset.sub;
+      if (sub) {
+        var panel = document.getElementById('mega-sub-' + sub);
+        if (panel) panel.classList.add('sol-active');
+      }
+    });
+  });
+})();
+</script>
+
+<script>
+(function () {
+  var band = document.querySelector('.cta-band');
+  if (!band) return;
+  var obs = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) { band.classList.add('in-view'); obs.disconnect(); }
+  }, { threshold: 0.2 });
+  obs.observe(band);
+})();
+(function () {
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js';
+  s.async = true;
+  document.body.appendChild(s);
+  s.onload = function () {
+    window.particlesJS('particles-js', {
+      particles: { number: { value: 140, density: { enable: true, value_area: 800 } }, color: { value: '#0277bd' }, shape: { type: 'circle', stroke: { width: 0.5, color: '#039be5' } }, opacity: { value: 0.52, random: true, anim: { enable: true, speed: 1, opacity_min: 0.1 } }, size: { value: 3, random: true, anim: { enable: true, speed: 2, size_min: 1 } }, line_linked: { enable: true, distance: 160, color: '#0288d1', opacity: 0.18, width: 1.2 }, move: { enable: true, speed: 2, random: true, out_mode: 'bounce' } },
+      interactivity: { detect_on: 'canvas', events: { onhover: { enable: true, mode: 'grab' }, onclick: { enable: true, mode: 'push' }, resize: true }, modes: { grab: { distance: 220, line_linked: { opacity: 0.8 } }, push: { particles_nb: 4 }, repulse: { distance: 180, duration: 0.4 } } },
+      retina_detect: true
+    });
+  };
+})();
+</script>
+
+</body>
+</html>

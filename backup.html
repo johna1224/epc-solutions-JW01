@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Core Solutions — EPC Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&family=Montserrat:wght@300;400;500;700;800&family=Outfit:wght@400;500;600;700&family=Oxanium:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --mist: #f5f7fa;
+      --stone: #bababa;
+      --sky: #bddaec;
+      --steel: #5bb8ff;
+      --deep: #21374a;
+      --frost: #e3ecf4;
+      --haze: #8fb1cc;
+      --slate: #345a78;
+      --abyss: #142433;
+      --ash: #7a8c9a;
+      --text-dark: #0d1b26;
+      --text-mid: #345a78;
+      --text-muted: #5a7a8f;
+      --shadow-w: rgba(20,36,51,0.06) 0px 1px 2px, rgba(20,36,51,0.06) 0px 2px 4px;
+      --shadow-card: rgba(20,36,51,0.1) 0px 4px 16px, rgba(20,36,51,0.04) 0px 1px 3px;
+      --max: 1150px;
+      --font: 'Outfit', system-ui, -apple-system, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text-dark); background: #fff; line-height: 1.6; }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+    section { padding: 96px 0; }
+
+    /* Core Solutions heading */
+    .cs-heading {
+      font-family: var(--font);
+      font-size: clamp(36px, 4.2vw, 56px); font-weight: 700;
+      color: var(--deep); font-variant: small-caps; text-transform: none;
+      letter-spacing: 0.04em; line-height: 1.1; margin-bottom: 16px;
+    }
+    .cs-heading em { font-style: normal; color: var(--steel); }
+
+    /* Expanding Cards — Core Solutions */
+    .ec-list {
+      display: grid;
+      grid-template-columns: 5fr 1fr 1fr 1fr 1fr;
+      grid-template-rows: 1fr;
+      height: 500px; gap: 6px; list-style: none;
+      transition: grid-template-columns 500ms ease-out;
+    }
+    .ec-item {
+      position: relative; overflow: hidden;
+      cursor: pointer; min-width: 56px; background: #5476bd;
+    }
+    .ec-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover;
+      transform: scale(1.08); filter: grayscale(1) sepia(0.7) hue-rotate(162deg) saturate(1.5) brightness(0.6);
+      transition: transform 300ms ease-out, filter 300ms ease-out;
+    }
+    .ec-item[data-active="true"] .ec-img { transform: scale(1); filter: grayscale(0) brightness(0.45) saturate(0.7); }
+    .ec-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(14,28,40,0.88) 0%, rgba(14,28,40,0.45) 45%, rgba(14,28,40,0.18) 100%);
+    }
+    .ec-article {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      gap: 10px; padding: 28px;
+    }
+    .ec-collapsed {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      writing-mode: horizontal-tb;
+      font-family: 'Oxanium', system-ui, sans-serif;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.18em;
+      font-variant: small-caps; text-transform: none; color: rgba(255,255,255,0.65);
+      white-space: nowrap;
+      transition: opacity 250ms ease-out;
+    }
+    .ec-item[data-active="true"] .ec-collapsed { opacity: 0; pointer-events: none; }
+    .ec-icon {
+      width: 28px; height: 28px; color: rgba(255,255,255,0.9); flex-shrink: 0;
+      opacity: 0; transition: opacity 300ms 75ms ease-out;
+    }
+    .ec-item[data-active="true"] .ec-icon { opacity: 1; }
+    .ec-title {
+      font-size: 30px; font-weight: 700; color: #fff; line-height: 1.2;
+      font-family: 'Montserrat', sans-serif;
+      opacity: 0; transition: opacity 300ms 150ms ease-out;
+    }
+    .ec-item[data-active="true"] .ec-title { opacity: 1; }
+    .ec-desc {
+      font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.78);
+      max-width: 300px;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+      height: calc(1.6em * 3);
+      opacity: 0; transition: opacity 300ms 225ms ease-out;
+    }
+    .ec-item[data-active="true"] .ec-desc { opacity: 1; }
+    .ec-btn {
+      position: relative; display: block; overflow: hidden;
+      margin-top: 20px; padding: 4px; width: 148px; height: 44px;
+      background: rgba(52,90,120,0.2); border: none; border-radius: 0;
+      text-decoration: none; cursor: pointer;
+      opacity: 0; transition: opacity 300ms 280ms ease-out;
+    }
+    .ec-item[data-active="true"] .ec-btn { opacity: 1; }
+    .ec-btn-circle {
+      display: block; height: 36px; width: 36px; border-radius: 0;
+      background: #345a78;
+      transition: width 500ms cubic-bezier(.16,1,.3,1);
+    }
+    .ec-btn:hover .ec-btn-circle { width: 100%; }
+    .ec-btn-arrow {
+      position: absolute; top: 50%; left: 10px;
+      transform: translateY(-50%);
+      display: flex; align-items: center;
+      transition: transform 500ms cubic-bezier(.16,1,.3,1);
+    }
+    .ec-btn:hover .ec-btn-arrow { transform: translateY(-50%) translateX(4px); }
+    .ec-btn-arrow svg { width: 16px; height: 16px; stroke: #fff; stroke-width: 2; fill: none; }
+    .ec-btn-label {
+      position: absolute; top: 50%; left: calc(50% + 8px);
+      transform: translate(-50%, -50%);
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+      color: #e3ecf4; white-space: nowrap;
+      transition: color 500ms;
+    }
+    .ec-btn:hover .ec-btn-label { color: #ffffff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+    .ec-btn--sm { width: 118px; height: 34px; margin-top: 0; padding: 2px; background: transparent; }
+    .ec-btn--sm .ec-btn-circle { height: 29px; width: 29px; background: #47769f; }
+    .ec-btn--sm .ec-btn-arrow { left: 7px; }
+    .ec-btn--sm .ec-btn-arrow svg { width: 14px; height: 14px; }
+    .ec-btn--sm .ec-btn-label { font-size: 12px; left: calc(50% + 9px); font-family: 'Outfit', sans-serif; color: #21374a; letter-spacing: 0; }
+    .ec-btn--sm:hover .ec-btn-label { color: #fff; }
+
+    /* HoverSlider — Core Solutions (new) */
+    .hs-container { display:flex; gap:80px; align-items:stretch; justify-content:center; }
+    .hs-list { flex:0 0 250px; display:flex; flex-direction:column; justify-content:center; }
+    .hs-item { padding:22px 0; border-bottom:1px solid rgba(33,55,74,0.12); cursor:pointer; user-select:none; }
+    .hs-item:first-child { border-top:1px solid rgba(33,55,74,0.12); }
+    .hs-title { display:block; font-size:25px; font-weight:700; font-family:'Montserrat',sans-serif; color:#21374a; line-height:1; }
+    .hs-item-desc { font-size:14px; color:#6b8394; line-height:1.55; max-height:0; overflow:hidden; opacity:0; margin-top:0; transition:max-height 0.4s ease, opacity 0.35s ease, margin-top 0.4s ease; }
+    .hs-item.active .hs-item-desc { max-height:80px; opacity:1; margin-top:10px; }
+    .hs-item-btn { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; letter-spacing:0.12em; color:#1a6abf; text-decoration:none; max-height:0; overflow:hidden; opacity:0; margin-top:0; transition:max-height 0.4s ease, opacity 0.35s ease, margin-top 0.4s ease; }
+    .hs-item.active .hs-item-btn { max-height:30px; opacity:1; margin-top:14px; }
+    .hs-images { flex:0 0 600px; position:relative; overflow:hidden; height:550px; align-self:center; }
+    .hs-slide { position:absolute; inset:0; clip-path:polygon(0% 0%,100% 0%,100% 0%,0% 0%); transition:clip-path 0.8s cubic-bezier(0.33,1,0.68,1); filter:brightness(1.15); }
+    .hs-slide.active { clip-path:polygon(0% 0%,100% 0%,100% 100%,0% 100%); }
+    .hs-img { width:100%; height:100%; object-fit:cover; display:block; filter:brightness(0.45); }
+    .hs-slide::before { content:''; position:absolute; inset:0; background:#3ab0e8; mix-blend-mode:color; opacity:0.05; z-index:1; }
+    .hs-slide-overlay { position:absolute; bottom:0; left:0; right:0; padding:28px 32px; background:linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 60%, transparent 100%); z-index:2; }
+    .hs-slide-title { color:#fff; font-size:30px; font-weight:700; font-family:'Outfit',sans-serif; line-height:1.2; margin-bottom:8px; }
+    .hs-slide-desc { color:rgba(255,255,255,0.85); font-size:17px; line-height:1.6; }
+    .hs-char { position:relative; display:inline-block; overflow:hidden; }
+    .hs-char-dim { display:inline-block; opacity:0.25; transition:transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94), opacity 0.3s ease; }
+    .hs-char-bright { position:absolute; left:0; top:0; display:inline-block; transform:translateY(110%); transition:transform 0.3s cubic-bezier(0.25,0.46,0.45,0.94); }
+    .hs-item.active .hs-char-dim { transform:translateY(-110%); opacity:0; }
+    .hs-item.active .hs-char-bright { transform:translateY(0%); }
+    @media (max-width:768px) { .hs-container { flex-direction:column; } .hs-images { min-height:260px; } }
+
+    @media (max-width: 900px) {
+      .ec-list { grid-template-columns: 1fr; grid-template-rows: 5fr 1fr 1fr 1fr 1fr; height: 700px; transition: grid-template-rows 500ms ease-out; }
+      .ec-collapsed { writing-mode: horizontal-tb; transform: none; }
+    }
+    @media (max-width: 768px) {
+      .wrap { padding: 0 20px; }
+      section { padding: 64px 0; }
+      .ec-list { height: 600px; }
+    }
+
+    /* Services */
+    .bg-mist { background: var(--mist); }
+    .bg-dark { background: var(--abyss); }
+    .bg-deep { background: var(--deep); }
+
+    /* Skew Cards — Pioneering Innovations */
+    .skew-cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 0; margin: -16px -10px 0; }
+    .skew-card {
+      position: relative; width: 280px; height: 280px; margin: 30px 20px;
+      transition: transform 500ms ease, opacity 400ms ease, filter 400ms ease;
+      will-change: transform, opacity;
+    }
+    .skew-card:hover { transform: scale(1.05); }
+    .skew-cards.card-active .skew-card { opacity: 0.45; filter: brightness(0.75) saturate(0.6); }
+    .skew-cards.card-active .skew-card:hover { opacity: 1; filter: none; }
+    .skew-frame-outer {
+      position: absolute; inset: 0;
+      border: 1px solid rgba(91,184,255,0.35);
+      pointer-events: none; z-index: 100;
+      transition: opacity 300ms ease;
+    }
+    .skew-frame-inner {
+      position: absolute; inset: 5px;
+      border: 1px solid rgba(91,184,255,0.18);
+      pointer-events: none; z-index: 100;
+      transition: opacity 300ms ease;
+    }
+    .skew-card:hover .skew-frame-outer,
+    .skew-card:hover .skew-frame-inner { opacity: 0; }
+    .skew-gear {
+      position: absolute; width: 260px; height: 260px;
+      top: 50%; left: 50%; transform: translate(-50%, -50%);
+      object-fit: contain; pointer-events: none;
+      opacity: 0.07; z-index: 22;
+      transition: opacity 400ms ease;
+    }
+    .skew-card:hover .skew-gear { opacity: 0; }
+    .skew-card--ellm .skew-gear { width: 380px; height: 380px; }
+    .skew-panel {
+      position: absolute; top: 0; left: 50px; width: 50%; height: 100%;
+      border-radius: 0;
+      transform: skewX(15deg);
+      transition: all 500ms ease;
+    }
+    .skew-blur { filter: blur(30px); }
+    .skew-card:hover .skew-panel {
+      transform: skewX(0deg); left: 20px; width: calc(100% - 40px);
+    }
+    .skew-blobs { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
+    .skew-blob {
+      position: absolute; width: 0; height: 0; border-radius: 0; opacity: 0;
+      background: rgba(255,255,255,0.1); backdrop-filter: blur(10px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: all 500ms ease;
+    }
+    .skew-blob-tl { top: 0; left: 0; transition-duration: 100ms; }
+    .skew-blob-br { bottom: 0; right: 0; transition-delay: 0s; }
+    .skew-card:hover .skew-blob-tl { top: -50px; left: 50px; width: 100px; height: 100px; opacity: 1; }
+    .skew-card:hover .skew-blob-br { bottom: -50px; right: 50px; width: 100px; height: 100px; opacity: 1; transition-duration: 500ms; }
+    .skew-content {
+      position: relative; z-index: 20; left: 0;
+      padding: 100px 30px 20px;
+      height: 100%; box-sizing: border-box;
+      background: transparent;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 32px rgba(20,36,51,0.18);
+      border-radius: 0; color: #fff;
+      display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start;
+      transition: left 450ms cubic-bezier(0.4,0,0.2,1), padding-top 450ms cubic-bezier(0.4,0,0.2,1), background 450ms ease;
+    }
+    .skew-card:hover .skew-content { left: -25px; padding-top: 20px; background: linear-gradient(to right, rgba(91,184,255,0.18) 0%, transparent 7%), linear-gradient(to left, rgba(91,184,255,0.18) 0%, transparent 7%), linear-gradient(to bottom, rgba(91,184,255,0.18) 0%, transparent 7%), linear-gradient(to top, rgba(91,184,255,0.18) 0%, transparent 7%), rgba(255,255,255,0.55); }
+    .skew-card--ellm .skew-content { background: #fff; }
+    .skew-card--ellm:hover .skew-content { background: rgba(255,255,255,0.9); }
+    .skew-card--ellm .skew-content h3 { color: #000; font-size: 30px; }
+    .skew-card--xsp .skew-content h3 { font-size: 30px; color: #65d1fa; }
+    .skew-card--xsp .skew-content { background: #fff; overflow: visible; }
+    .skew-card--xsp .skew-frame-outer { display: none; }
+    .skew-card--xsp .skew-frame-inner { display: none; }
+    .skew-card--xsp .skew-content p { color: rgba(255,255,255,0.82); }
+    .skew-card--xsp .skew-btn { border-radius: 0; color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.15); clip-path: inset(0 100% 0 0); transition: color 200ms, opacity 350ms ease 0ms, max-height 350ms ease 0ms, clip-path 0ms ease 0ms; }
+    .xsp-box {
+      position: absolute; inset: 20px; z-index: 25;
+      background: #fff; border: none;
+      box-shadow: 0 2px 8px rgba(91,158,196,0.1), 0 16px 40px rgba(91,158,196,0.22);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      pointer-events: none; transition: opacity 300ms ease;
+      overflow: hidden;
+    }
+    @keyframes pulseBar { 0% { transform: scaleY(var(--initial-scale)); } 100% { transform: scaleY(calc(var(--initial-scale) * 0.7)); } }
+    .xsp-number { position: absolute; top: -10px; left: -36px; font-family: 'Oxanium', system-ui, sans-serif; font-size: 160px; font-weight: 700; color: #65d1fa; opacity: 0.15; line-height: 1; pointer-events: none; user-select: none; -webkit-text-stroke: 1px #5bb8ff; z-index: 1; }
+    .eagent-number { position: absolute; top: -10px; left: -36px; font-family: 'Oxanium', system-ui, sans-serif; font-size: 160px; font-weight: 700; color: #65d1fa; opacity: 0.15; line-height: 1; pointer-events: none; user-select: none; -webkit-text-stroke: 1px #5bb8ff; z-index: 1; }
+    .skew-card--xsp:hover .xsp-box { opacity: 0; }
+    .xsp-inner-card { width: 100%; transition: background 300ms ease, border 300ms ease, padding 300ms ease, box-shadow 300ms ease; }
+    .skew-card--xsp:hover .xsp-inner-card { background: #65d1fa; border: 1px solid #e3ecf4; padding: 2px 16px 4px 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); margin-bottom: 4px; margin-left: -30px; width: calc(100% + 44px); }
+    .skew-card--xsp:hover .xsp-inner-card h3 { margin-bottom: -20px; margin-top: 0px; }
+    .skew-card--xsp:hover .skew-content { background: rgba(255,255,255,0.9); }
+    .skew-card--xsp:hover .skew-content::before { opacity: 0; }
+    .skew-card--xsp:hover .skew-content h3 { color: #fff; font-size: 30px; }
+    .skew-card--xsp:hover .skew-content p { color: #21374a; margin-top: 10px; padding: 0 8px 0 0; line-height: 1.45; }
+    .skew-card--xsp:hover .skew-subtitle { color: #fff !important; font-size: 9px !important; display: inline-block; width: auto; }
+    .skew-card--xsp:hover .skew-btn:hover { color: #fff; }
+    .skew-card--foundation .skew-content { background: #fff; overflow: visible; }
+    .skew-card--foundation .skew-content::before, .skew-card--foundation .skew-content::after { content: none; }
+    .skew-card--foundation .skew-frame-outer { display: none; }
+    .skew-card--foundation .skew-frame-inner { display: none; }
+    .iot-box { position: absolute; inset: 20px; z-index: 25; background: #fff; border: none; box-shadow: 0 2px 8px rgba(91,158,196,0.1), 0 16px 40px rgba(91,158,196,0.22); display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; transition: opacity 300ms ease; overflow: hidden; }
+    .skew-card--iot:hover .iot-box { opacity: 0; }
+    .iot-number { position: absolute; top: -10px; left: -36px; font-family: 'Oxanium', system-ui, sans-serif; font-size: 160px; font-weight: 700; color: #65d1fa; opacity: 0.15; line-height: 1; pointer-events: none; user-select: none; -webkit-text-stroke: 1px #5bb8ff; z-index: 1; }
+    .skew-card--iot .skew-frame-outer { display: none; }
+    .skew-card--iot .skew-frame-inner { display: none; }
+    .skew-card--foundation .skew-content h3 { font-size: 30px; color: #65d1fa; }
+    .skew-card--foundation .skew-content p { color: rgba(255,255,255,0.82); }
+    .skew-card--foundation .skew-btn { border-radius: 0; color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.15); clip-path: inset(0 100% 0 0); transition: color 200ms, opacity 350ms ease 0ms, max-height 350ms ease 0ms, clip-path 0ms ease 0ms; }
+    .foundation-box { position: absolute; inset: 20px; z-index: 25; background: #fff; border: none; box-shadow: 0 2px 8px rgba(91,158,196,0.1), 0 16px 40px rgba(91,158,196,0.22); display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; transition: opacity 300ms ease; overflow: hidden; }
+    .foundation-number { position: absolute; top: -10px; left: -36px; font-family: 'Oxanium', system-ui, sans-serif; font-size: 160px; font-weight: 700; color: #65d1fa; opacity: 0.15; line-height: 1; pointer-events: none; user-select: none; -webkit-text-stroke: 1px #5bb8ff; z-index: 1; }
+    .skew-card--foundation:hover .foundation-box { opacity: 0; }
+    .foundation-inner-card { width: 100%; transition: background 300ms ease, border 300ms ease, padding 300ms ease, box-shadow 300ms ease; }
+    .skew-card--foundation:hover .foundation-inner-card { background: #65d1fa; border: 1px solid #e3ecf4; padding: 2px 16px 4px 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); margin-bottom: 4px; margin-left: -30px; width: calc(100% + 44px); }
+    .skew-card--foundation:hover .foundation-inner-card h3 { margin-bottom: -20px; margin-top: 0px; }
+    .skew-card--foundation:hover .skew-content { background: rgba(255,255,255,0.9); }
+    .skew-card--foundation:hover .skew-content h3 { color: #fff; font-size: 30px; }
+    .skew-card--foundation:hover .skew-content p { color: #21374a; margin-top: 10px; padding: 0 8px 0 0; line-height: 1.45; }
+    .skew-card--foundation:hover .skew-subtitle { color: #fff !important; font-size: 9px !important; display: inline-block; width: auto; }
+    .skew-card--foundation:hover .skew-btn:hover { color: #fff; }
+    .skew-card--iot .skew-content { background: #fff; overflow: visible; }
+    .iot-inner-card { width: 100%; transition: background 300ms ease, border 300ms ease, padding 300ms ease, box-shadow 300ms ease; }
+    .skew-card--iot:hover .iot-inner-card { background: #65d1fa; border: 1px solid #e3ecf4; padding: 2px 16px 4px 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); margin-bottom: 4px; margin-left: -30px; width: calc(100% + 44px); }
+    .skew-card--iot:hover .iot-inner-card h3 { margin-bottom: -20px; margin-top: 0px; }
+    .skew-card--iot:hover .skew-content { background: rgba(255,255,255,0.9); }
+    .skew-card--iot:hover .skew-content h3 { color: #fff; font-size: 30px; }
+    .skew-card--iot:hover .skew-content p { color: #21374a; margin-top: 10px; padding: 0 8px 0 0; line-height: 1.45; }
+    .skew-card--iot:hover .skew-subtitle { color: #fff !important; font-size: 9px !important; display: inline-block; width: auto; }
+    .skew-card--iot .skew-btn { border-radius: 0; color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.15); clip-path: inset(0 100% 0 0); transition: color 200ms, opacity 350ms ease 0ms, max-height 350ms ease 0ms, clip-path 0ms ease 0ms; }
+    .skew-card--iot:hover .skew-btn:hover { color: #fff; }
+    .skew-card--ellm:hover .skew-content h3 { color: #fff; font-size: 30px; }
+    .skew-card--ellm .skew-content p { color: #345a78; }
+    .skew-card--ellm:hover .skew-content p { color: #21374a; margin-top: 10px; padding: 0 8px 0 0; line-height: 1.45; }
+    .skew-card--ellm .skew-subtitle { color: #000 !important; }
+    .skew-card--ellm:hover .skew-subtitle { color: #fff !important; font-size: 9px !important; display: inline-block; width: auto; }
+    .skew-card--ellm .skew-btn { border-radius: 0; color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.15); clip-path: inset(0 100% 0 0); transition: color 200ms, opacity 350ms ease 0ms, max-height 350ms ease 0ms, clip-path 0ms ease 0ms; }
+    .skew-card--ellm:hover .skew-btn:hover { color: #fff; }
+    .ellm-inner-card { width: 100%; transition: background 300ms ease, border 300ms ease, padding 300ms ease, box-shadow 300ms ease; }
+    .skew-card--ellm:hover .ellm-inner-card {
+      background: #65d1fa;
+      border: 1px solid #e3ecf4;
+      padding: 2px 16px 4px 16px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      margin-bottom: 4px;
+      margin-left: -30px;
+      width: calc(100% + 44px);
+    }
+    .skew-card--ellm:hover .ellm-inner-card h3 { margin-bottom: -20px; margin-top: 0px; }
+    .eagent-box {
+      position: absolute; inset: 20px; z-index: 25;
+      background: #fff; border: none;
+      box-shadow: 0 2px 8px rgba(91,158,196,0.1), 0 16px 40px rgba(91,158,196,0.22);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      pointer-events: none; transition: opacity 300ms ease;
+      overflow: hidden;
+    }
+    .skew-card--eagent:hover .eagent-box { opacity: 0; }
+    .eagent-inner-card { width: 100%; transition: background 300ms ease, border 300ms ease, padding 300ms ease, box-shadow 300ms ease; }
+    .skew-card--eagent:hover .eagent-inner-card { background: #65d1fa; border: 1px solid #e3ecf4; padding: 2px 16px 4px 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); margin-bottom: 4px; margin-left: -30px; width: calc(100% + 44px); }
+    .skew-card--eagent:hover .eagent-inner-card h3 { margin-bottom: -20px; margin-top: 0px; }
+    .ellm-subtitle-default { display: inline-flex; }
+    .skew-card--ellm:hover .ellm-subtitle-default { display: none; }
+    .ellm-subtitle-hover { display: none; }
+    .skew-card--ellm:hover .ellm-subtitle-hover { display: inline-block; width: auto; }
+    .ellm-pattern {
+      position: absolute; inset: 0; z-index: 15;
+      opacity: 1; transition: opacity 400ms ease;
+      pointer-events: none; overflow: hidden;
+    }
+    .skew-card--ellm:hover .ellm-pattern { opacity: 0; }
+    .ellm-pattern-bg {
+      position: absolute; inset: 0;
+      background-color: #f5f7fa;
+      background-image:
+        radial-gradient(4px 100px at 0px 235px,rgba(91,158,196,0.5),transparent),radial-gradient(4px 100px at 300px 235px,rgba(91,158,196,0.5),transparent),radial-gradient(1.5px 1.5px at 150px 117.5px,rgba(91,158,196,0.5) 100%,transparent 150%),
+        radial-gradient(4px 100px at 0px 252px,rgba(91,158,196,0.5),transparent),radial-gradient(4px 100px at 300px 252px,rgba(91,158,196,0.5),transparent),radial-gradient(1.5px 1.5px at 150px 126px,rgba(91,158,196,0.5) 100%,transparent 150%),
+        radial-gradient(4px 100px at 0px 150px,rgba(91,158,196,0.5),transparent),radial-gradient(4px 100px at 300px 150px,rgba(91,158,196,0.5),transparent),radial-gradient(1.5px 1.5px at 150px 75px,rgba(91,158,196,0.5) 100%,transparent 150%),
+        radial-gradient(4px 100px at 0px 253px,rgba(91,158,196,0.5),transparent),radial-gradient(4px 100px at 300px 253px,rgba(91,158,196,0.5),transparent),radial-gradient(1.5px 1.5px at 150px 126.5px,rgba(91,158,196,0.5) 100%,transparent 150%),
+        radial-gradient(4px 100px at 0px 204px,rgba(91,158,196,0.5),transparent),radial-gradient(4px 100px at 300px 204px,rgba(91,158,196,0.5),transparent),radial-gradient(1.5px 1.5px at 150px 102px,rgba(91,158,196,0.5) 100%,transparent 150%),
+        radial-gradient(4px 100px at 0px 134px,rgba(91,158,196,0.5),transparent),radial-gradient(4px 100px at 300px 134px,rgba(91,158,196,0.5),transparent),radial-gradient(1.5px 1.5px at 150px 67px,rgba(91,158,196,0.5) 100%,transparent 150%),
+        radial-gradient(4px 100px at 0px 179px,rgba(91,158,196,0.5),transparent),radial-gradient(4px 100px at 300px 179px,rgba(91,158,196,0.5),transparent),radial-gradient(1.5px 1.5px at 150px 89.5px,rgba(91,158,196,0.5) 100%,transparent 150%),
+        radial-gradient(4px 100px at 0px 299px,rgba(91,158,196,0.5),transparent),radial-gradient(4px 100px at 300px 299px,rgba(91,158,196,0.5),transparent),radial-gradient(1.5px 1.5px at 150px 149.5px,rgba(91,158,196,0.5) 100%,transparent 150%),
+        radial-gradient(4px 100px at 0px 215px,rgba(91,158,196,0.5),transparent),radial-gradient(4px 100px at 300px 215px,rgba(91,158,196,0.5),transparent),radial-gradient(1.5px 1.5px at 150px 107.5px,rgba(91,158,196,0.5) 100%,transparent 150%),
+        radial-gradient(4px 100px at 0px 281px,rgba(91,158,196,0.5),transparent),radial-gradient(4px 100px at 300px 281px,rgba(91,158,196,0.5),transparent),radial-gradient(1.5px 1.5px at 150px 140.5px,rgba(91,158,196,0.5) 100%,transparent 150%),
+        radial-gradient(4px 100px at 0px 158px,rgba(91,158,196,0.5),transparent),radial-gradient(4px 100px at 300px 158px,rgba(91,158,196,0.5),transparent),radial-gradient(1.5px 1.5px at 150px 79px,rgba(91,158,196,0.5) 100%,transparent 150%),
+        radial-gradient(4px 100px at 0px 210px,rgba(91,158,196,0.5),transparent),radial-gradient(4px 100px at 300px 210px,rgba(91,158,196,0.5),transparent),radial-gradient(1.5px 1.5px at 150px 105px,rgba(91,158,196,0.5) 100%,transparent 150%);
+      background-size:
+        300px 235px,300px 235px,300px 235px,300px 252px,300px 252px,300px 252px,300px 150px,300px 150px,300px 150px,
+        300px 253px,300px 253px,300px 253px,300px 204px,300px 204px,300px 204px,300px 134px,300px 134px,300px 134px,
+        300px 179px,300px 179px,300px 179px,300px 299px,300px 299px,300px 299px,300px 215px,300px 215px,300px 215px,
+        300px 281px,300px 281px,300px 281px,300px 158px,300px 158px,300px 158px,300px 210px,300px 210px,300px 210px;
+      background-position:
+        0px 220px,3px 220px,151.5px 337.5px,25px 24px,28px 24px,176.5px 150px,50px 16px,53px 16px,201.5px 91px,
+        75px 224px,78px 224px,226.5px 230.5px,100px 19px,103px 19px,251.5px 121px,125px 120px,128px 120px,276.5px 187px,
+        150px 31px,153px 31px,301.5px 120.5px,175px 235px,178px 235px,326.5px 384.5px,200px 121px,203px 121px,351.5px 228.5px,
+        225px 224px,228px 224px,376.5px 364.5px,250px 26px,253px 26px,401.5px 105px,275px 75px,278px 75px,426.5px 180px;
+      animation: ellm-rain 150s linear infinite;
+    }
+    .ellm-pattern-overlay {
+      position: absolute; inset: 0;
+      backdrop-filter: blur(1em);
+      background-image: radial-gradient(circle at 50% 50%, transparent 0, transparent 2px, #f5f7fa 2px);
+      background-size: 8px 8px;
+    }
+    @keyframes ellm-rain {
+      from {
+        background-position:
+          0px 220px,3px 220px,151.5px 337.5px,25px 24px,28px 24px,176.5px 150px,50px 16px,53px 16px,201.5px 91px,
+          75px 224px,78px 224px,226.5px 230.5px,100px 19px,103px 19px,251.5px 121px,125px 120px,128px 120px,276.5px 187px,
+          150px 31px,153px 31px,301.5px 120.5px,175px 235px,178px 235px,326.5px 384.5px,200px 121px,203px 121px,351.5px 228.5px,
+          225px 224px,228px 224px,376.5px 364.5px,250px 26px,253px 26px,401.5px 105px,275px 75px,278px 75px,426.5px 180px;
+      }
+      to {
+        background-position:
+          0px 6800px,3px 6800px,151.5px 6917.5px,25px 13632px,28px 13632px,176.5px 13758px,50px 5416px,53px 5416px,201.5px 5491px,
+          75px 17175px,78px 17175px,226.5px 17301.5px,100px 5119px,103px 5119px,251.5px 5221px,125px 8428px,128px 8428px,276.5px 8495px,
+          150px 9876px,153px 9876px,301.5px 9965.5px,175px 13391px,178px 13391px,326.5px 13540.5px,200px 14741px,203px 14741px,351.5px 14848.5px,
+          225px 18770px,228px 18770px,376.5px 18910.5px,250px 5082px,253px 5082px,401.5px 5161px,275px 6375px,278px 6375px,426.5px 6480px;
+      }
+    }
+    .skew-card--eagent .skew-content { background: #fff; }
+    .skew-card--eagent:hover .skew-content { background: rgba(255,255,255,0.9); }
+    .skew-card--ellm .skew-frame-outer { display: none; }
+    .skew-card--ellm .skew-frame-inner { display: none; }
+    .ellm-box { position: absolute; inset: 20px; z-index: 25; background: #fff; border: none; box-shadow: 0 2px 8px rgba(91,158,196,0.1), 0 16px 40px rgba(91,158,196,0.22); display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; transition: opacity 300ms ease; overflow: hidden; }
+    .skew-card--ellm:hover .ellm-box { opacity: 0; }
+    .ellm-number { position: absolute; top: -10px; left: -36px; font-family: 'Oxanium', system-ui, sans-serif; font-size: 160px; font-weight: 700; color: #65d1fa; opacity: 0.15; line-height: 1; pointer-events: none; user-select: none; -webkit-text-stroke: 1px #5bb8ff; z-index: 1; }
+    .skew-card--eagent .skew-frame-outer { display: none; }
+    .skew-card--eagent .skew-frame-inner { display: none; }
+    .skew-card--eagent .skew-content h3 { color: #fff; }
+    .skew-card--eagent:hover .skew-content h3 { color: #fff; font-size: 30px; }
+    .skew-card--eagent .skew-content p { color: rgba(255,255,255,0.82); }
+    .skew-card--eagent:hover .skew-content p { color: #21374a; margin-top: 10px; padding: 0 8px 0 0; line-height: 1.45; }
+    .skew-card--eagent:hover .skew-subtitle { color: #fff !important; font-size: 9px !important; display: inline-block; width: auto; }
+    .skew-card--eagent .skew-btn { border-radius: 0; color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.15); clip-path: inset(0 100% 0 0); transition: color 200ms, opacity 350ms ease 0ms, max-height 350ms ease 0ms, clip-path 0ms ease 0ms; }
+    .skew-card--eagent:hover .skew-btn:hover { color: #fff; }
+    .skew-content h3 {
+      font-family: 'Montserrat', system-ui, sans-serif; font-size: 25px; font-weight: 700; margin-bottom: 4px; color: #5bb8ff;
+      width: 100%; text-align: center;
+      transition: text-align 0ms 225ms, margin-bottom 450ms ease;
+    }
+    .skew-card:hover .skew-content h3 { text-align: left; margin-bottom: 0; transition: text-align 0ms, margin-bottom 450ms ease; }
+    .skew-subtitle {
+      width: 100%; text-align: center;
+      transition: text-align 0ms 225ms;
+    }
+    .skew-card:hover .skew-subtitle { text-align: left; transition: text-align 0ms; }
+    .skew-content p { font-size: 13px; line-height: 1.65; margin: 0; max-height: 0; overflow: hidden; opacity: 0; color: #345a78; transition: opacity 350ms ease 0ms, max-height 350ms ease 0ms, margin-bottom 350ms ease 0ms; }
+    .skew-card:hover .skew-content p { opacity: 0.88; max-height: 150px; margin-bottom: 16px; transition: opacity 350ms ease 380ms, max-height 350ms ease 380ms, margin-bottom 350ms ease 380ms; }
+    .skew-btn {
+      display: inline-block; font-size: 11px; font-weight: 700; font-family: 'Montserrat', system-ui, sans-serif;
+      color: #345a78; background: rgba(227,236,244,0.4);
+      padding: 5px 12px; border-radius: 4px; text-decoration: none;
+      transition: color 200ms, opacity 350ms ease 0ms, max-height 350ms ease 0ms;
+      align-self: flex-start; max-height: 0; overflow: hidden; opacity: 0;
+    }
+    .skew-card:hover .skew-btn { opacity: 1; max-height: 50px; transition: color 200ms, opacity 350ms ease 380ms, max-height 350ms ease 380ms; }
+    .skew-btn:hover { color: #65d1fa; }
+    .skew-card--xsp:hover .skew-btn { color: #fff; background: #65d1fa; margin-top: auto; margin-bottom: 6px; clip-path: inset(0 0% 0 0); transition: color 200ms, opacity 0ms ease 580ms, max-height 0ms ease 580ms, clip-path 350ms ease 580ms; }
+    .skew-card--foundation:hover .skew-btn { color: #fff; background: #65d1fa; margin-top: auto; margin-bottom: 6px; clip-path: inset(0 0% 0 0); transition: color 200ms, opacity 0ms ease 730ms, max-height 0ms ease 730ms, clip-path 350ms ease 730ms; }
+    .skew-card--ellm:hover .skew-btn { color: #fff; background: #65d1fa; margin-top: auto; margin-bottom: 6px; clip-path: inset(0 0% 0 0); transition: color 200ms, opacity 0ms ease 730ms, max-height 0ms ease 730ms, clip-path 350ms ease 730ms; }
+    .skew-card--eagent:hover .skew-btn { color: #fff; background: #65d1fa; margin-top: auto; margin-bottom: 6px; clip-path: inset(0 0% 0 0); transition: color 200ms, opacity 0ms ease 580ms, max-height 0ms ease 580ms, clip-path 350ms ease 580ms; }
+    .skew-card--iot:hover .skew-btn { color: #fff; background: #65d1fa; margin-top: auto; margin-bottom: 6px; clip-path: inset(0 0% 0 0); transition: color 200ms, opacity 0ms ease 580ms, max-height 0ms ease 580ms, clip-path 350ms ease 580ms; }
+    /* New-style eLLM card (index.html design) */
+    .skew-panels-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .skew-card--wide { width: 504px; height: 300px; }
+    .skew-card--wide .skew-panel { opacity: 0.8; border-radius: 4px; }
+    .skew-card--wide:hover .skew-panel { transform: skewX(0deg); left: 0; width: 100%; }
+    .skew-card--wide .skew-content { padding: 20px 40px; background: rgba(255,255,255,0.05); }
+    .skew-card--wide:hover .skew-content { left: -25px; padding-top: 60px; background: rgba(255,255,255,0.05); }
+    .skew-card--wide .skew-content h3 { font-size: 24px; font-weight: 700; margin-bottom: 6px; color: #fff; }
+    .skew-card--wide .skew-subtitle { font-size: 10px; color: rgba(255,255,255,0.7); margin-bottom: 14px; border: 0.25px solid rgba(255,255,255,0.45); padding: 3px 8px; display: inline-block; }
+    .skew-card--wide .skew-content p { font-size: 13px; line-height: 1.65; margin: 0 0 20px; color: rgba(255,255,255,0.82); max-height: 0; overflow: hidden; opacity: 0; transition: opacity 300ms ease 200ms, max-height 300ms ease 200ms; }
+    .skew-card--wide:hover .skew-content p { max-height: 120px; opacity: 1; }
+    .skew-card--wide .skew-btn { display: inline-block; font-size: 11px; font-weight: 700; color: #000; background: #fff; padding: 8px 16px; border-radius: 0; text-decoration: none; margin-top: auto; align-self: flex-start; opacity: 0; clip-path: none; transition: background 200ms, box-shadow 200ms, opacity 300ms ease 200ms; }
+    .skew-card--wide:hover .skew-btn { opacity: 1; clip-path: none; }
+    .skew-card:hover .skew-watermark { opacity: 0 !important; }
+
+    /* Core Solutions 3 — Blog Card Carousel */
+    .cs3-section { background: #f5f7fa; padding: 80px 0; }
+    .cs3-inner { max-width: 1150px; margin: 0 auto; padding: 0 20px; }
+    .cs3-header { text-align: center; margin-bottom: 48px; }
+    .cs3-carousel { position: relative; }
+    .cs3-track-wrap { overflow: hidden; }
+    .cs3-grid { display: flex; gap: 8px; transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1); }
+    .cs3-nav { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
+    .cs3-nav-btn { width: 40px; height: 40px; border-radius: 0; border: 1.5px solid rgba(33,55,74,0.2); background: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s, border-color 0.2s; }
+    .cs3-nav-btn:hover { background: #47769f; border-color: #47769f; }
+    .cs3-nav-btn:hover svg { stroke: #fff; }
+    .cs3-nav-btn:disabled { opacity: 0.3; cursor: default; pointer-events: none; }
+    .cs3-nav-btn svg { width: 16px; height: 16px; stroke: #21374a; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .cs3-card { display: grid; grid-template-rows: auto auto 1fr auto; background: #fff; border: 1px solid rgba(33,55,74,0.12); border-radius: 0; overflow: hidden; }
+    .cs3-img-wrap { aspect-ratio: 3/4; overflow: hidden; display: block; position: relative; }
+    .cs3-img-wrap::after { content: ''; position: absolute; inset: 30% 0 0 0; background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.82) 100%); pointer-events: none; }
+    .cs3-img-title { position: absolute; bottom: 14px; left: 14px; right: 14px; font-size: 25px; font-weight: 600; color: #fff; font-family: 'Montserrat', sans-serif; line-height: 1.3; pointer-events: none; z-index: 1; text-shadow: 0 1px 12px rgba(0,0,0,0.5); }
+    .cs3-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transition: transform 0.4s ease; }
+    .cs3-img-wrap:hover img { transform: scale(1.06); }
+    .cs3-card-header { padding: 14px 14px 6px; }
+    .cs3-card-title { font-size: 20px; font-weight: 600; color: #21374a; font-family: 'Outfit', sans-serif; line-height: 1.35; margin: 0; }
+    .cs3-card-title a { color: inherit; text-decoration: none; pointer-events: none; }
+    .cs3-card-content { padding: 0 14px 6px; }
+    .cs3-desc { font-size: 16px; line-height: 1.6; color: #21374a; font-family: 'Outfit', sans-serif; font-weight: 300; margin: 0; }
+    .cs3-card-footer { padding: 30px 14px 14px; }
+    .cs3-read-more { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600; color: #21374a; font-family: 'Outfit', sans-serif; text-decoration: none; transition: color 0.3s ease; }
+    .cs3-read-more:hover { color: #65d1fa; text-decoration: none; }
+    .cs3-rm-arrow { display: inline-flex; align-items: center; gap: 0; }
+    .cs3-rm-tail { display: inline-block; width: 14px; height: 1.5px; background: currentColor; transform: scaleX(0.57); transform-origin: right center; transition: transform 0.3s ease; }
+    .cs3-read-more:hover .cs3-rm-tail { transform: scaleX(1); }
+    .cs3-rm-head { display: inline-flex; align-items: center; flex-shrink: 0; }
+    .cs3-rm-head svg { width: 7px; height: 9px; }
+  </style>
+</head>
+<body>
+
+<!-- CORE SOLUTIONS -->
+<section id="process" style="background:#fff;">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:56px;">
+      <h2 class="cs-heading" style="font-size:60px;font-family:'Outfit',sans-serif;"><span style="color:#000;-webkit-text-fill-color:#000;">Core</span> <em><span style="background:linear-gradient(90deg,#1a6abf 0%,#3ab0e8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Solutions 1</span></em></h2>
+      <p style="font-size:17px;line-height:1.68;color:#21374a;max-width:900px;font-weight:400;margin:14px auto 0;">Five AI solutions that comprehensively cover the entire lifecycle of engineering, construction, and facility operations — enabling the industry to achieve more efficient, safer, and smarter management.</p>
+    </div>
+    <ul class="ec-list" id="ec-list">
+
+      <li class="ec-item" data-active="true">
+        <img class="ec-img" src="brand-assets/stock/financial-market-data-analysis.jpg" alt="Engineering Intelligence">
+        <div class="ec-overlay"></div>
+        <article class="ec-article">
+          <span class="ec-collapsed">NEC Suite</span>
+          <h3 class="ec-title">NEC Suite</h3>
+          <p class="ec-desc">An AI-driven NEC contract management system for large-scale engineering projects.</p>
+          <a href="nec-suite.html" class="ec-btn"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">LEARN MORE</span></a>
+        </article>
+      </li>
+
+      <li class="ec-item" data-active="false">
+        <img class="ec-img" src="brand-assets/stock/marina-zvada-fNxmdlYHRm8-unsplash.jpg" alt="Procurement Intelligence">
+        <div class="ec-overlay"></div>
+        <article class="ec-article">
+          <span class="ec-collapsed">ELRCheck</span>
+          <h3 class="ec-title">elrCheck</h3>
+          <p class="ec-desc">Intelligent engineering inspection and review system ensuring compliance and quality standards.</p>
+          <a href="#" class="ec-btn"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">LEARN MORE</span></a>
+        </article>
+      </li>
+
+      <li class="ec-item" data-active="false">
+        <img class="ec-img" src="brand-assets/stock/tylijura-architecture-8972191.jpg" alt="VSP">
+        <div class="ec-overlay"></div>
+        <article class="ec-article">
+          <span class="ec-collapsed">VSP</span>
+          <h3 class="ec-title">VSP</h3>
+          <p class="ec-desc">Visual Simulation Platform for 4D/5D project modeling and construction sequence optimization.</p>
+          <a href="#" class="ec-btn"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">LEARN MORE</span></a>
+        </article>
+      </li>
+
+      <li class="ec-item" data-active="false">
+        <img class="ec-img" src="brand-assets/stock/【EPC】〖ref〗　image-03〈2〉.jpg" alt="VisionAlert">
+        <div class="ec-overlay"></div>
+        <article class="ec-article">
+          <span class="ec-collapsed">VisionAlert</span>
+          <h3 class="ec-title">VisionAlert</h3>
+          <p class="ec-desc">Real-time AI computer vision monitoring for site safety and progress tracking.</p>
+          <a href="#" class="ec-btn"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">LEARN MORE</span></a>
+        </article>
+      </li>
+
+      <li class="ec-item" data-active="false">
+        <img class="ec-img" src="brand-assets/stock/conquip-construction-423514.jpg" alt="Spatial DeepMap">
+        <div class="ec-overlay"></div>
+        <article class="ec-article">
+          <span class="ec-collapsed">Spatial DeepMap</span>
+          <h3 class="ec-title">Spatial DeepMap</h3>
+          <p class="ec-desc">AI-driven spatial intelligence for facility O&amp;M and underground utility re-modelling.</p>
+          <a href="#" class="ec-btn"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">LEARN MORE</span></a>
+        </article>
+      </li>
+
+    </ul>
+  </div>
+</section>
+
+<!-- CORE SOLUTIONS — HoverSlider (new) -->
+<section style="background:#fff;">
+  <div class="wrap">
+    <div class="hs-container">
+      <div class="hs-list" id="hs-list">
+        <div style="margin-bottom:32px;">
+          <h2 class="cs-heading" style="font-size:60px;font-family:'Outfit',sans-serif;text-align:left;"><em><span style="background:linear-gradient(90deg,#1a6abf 0%,#3ab0e8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Core Solutions 2</span></em></h2>
+          <p style="font-size:15px;line-height:1.68;color:#21374a;font-weight:400;margin:10px 0 0;">Five AI solutions that comprehensively cover the entire lifecycle of engineering, construction, and facility operations.</p>
+        </div>
+        <div class="hs-item active" data-index="0">
+          <span class="hs-title" data-text="NEC Suite"></span>
+          <span style="display:block;font-size:12px;font-family:'Outfit',sans-serif;font-weight:500;color:#6b8394;letter-spacing:0.04em;margin-top:-2px;">AI-driven NEC contract management</span>
+        </div>
+        <div class="hs-item" data-index="1">
+          <span class="hs-title" data-text="elrCheck"></span>
+          <span class="hs-sub" style="display:block;font-size:12px;font-family:'Outfit',sans-serif;font-weight:500;color:#6b8394;letter-spacing:0.04em;margin-top:-2px;">Intelligent engineering inspection &amp; review</span>
+        </div>
+        <div class="hs-item" data-index="2">
+          <span class="hs-title" data-text="VSP"></span>
+        </div>
+        <div class="hs-item" data-index="3">
+          <span class="hs-title" data-text="VisionAlert"></span>
+        </div>
+        <div class="hs-item" data-index="4">
+          <span class="hs-title" data-text="Spatial DeepMap"></span>
+        </div>
+      </div>
+      <div class="hs-images" id="hs-images">
+        <div class="hs-slide active" data-index="0">
+          <img class="hs-img" src="brand-assets/stock/financial-market-data-analysis.jpg" alt="NEC Suite">
+          <div class="hs-slide-overlay">
+            <h3 class="hs-slide-title">NEC Suite</h3>
+            <p class="hs-slide-desc">An AI-driven management system that transforms NEC processes into structured, auditable, and data-driven workflows, embedding contract principles into integrated control of cost, time, and risk.</p>
+            <a href="nec-suite.html" class="ec-btn" style="opacity:1;margin-top:16px;"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">LEARN MORE</span></a>
+          </div>
+        </div>
+        <div class="hs-slide" data-index="1">
+          <img class="hs-img" src="brand-assets/stock/marina-zvada-fNxmdlYHRm8-unsplash.jpg" alt="elrCheck">
+          <div class="hs-slide-overlay">
+            <h3 class="hs-slide-title">elrCheck</h3>
+            <p class="hs-slide-desc">An automated engineering approval and compliance checking platform for contractor work submissions that intelligently understands 2D drawings and 3D models.</p>
+            <a href="#" class="ec-btn" style="opacity:1;margin-top:16px;"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">LEARN MORE</span></a>
+          </div>
+        </div>
+        <div class="hs-slide" data-index="2">
+          <img class="hs-img" src="brand-assets/stock/tylijura-architecture-8972191.jpg" alt="VSP">
+          <div class="hs-slide-overlay">
+            <h3 class="hs-slide-title">VSP</h3>
+            <p class="hs-slide-desc">The Visual Smart Platform (VSP) is an AI-enabled, BIM-based software suite for consolidating 3D models with multi-module data to deliver visualized decision-making support for major engineering projects.</p>
+            <a href="#" class="ec-btn" style="opacity:1;margin-top:16px;"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">LEARN MORE</span></a>
+          </div>
+        </div>
+        <div class="hs-slide" data-index="3">
+          <img class="hs-img" src="brand-assets/stock/【EPC】〖ref〗　image-03〈2〉.jpg" alt="VisionAlert">
+          <div class="hs-slide-overlay">
+            <h3 class="hs-slide-title">VisionAlert</h3>
+            <p class="hs-slide-desc">An AI-powered facility safety monitoring solution for construction sites, combining AI cameras with LLMs on standard CCTV systems to identify abnormal behaviors and proactively issue early warnings.</p>
+            <a href="#" class="ec-btn" style="opacity:1;margin-top:16px;"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">LEARN MORE</span></a>
+          </div>
+        </div>
+        <div class="hs-slide" data-index="4">
+          <img class="hs-img" src="brand-assets/stock/conquip-construction-423514.jpg" alt="Spatial DeepMap">
+          <div class="hs-slide-overlay">
+            <h3 class="hs-slide-title">Spatial DeepMap</h3>
+            <p class="hs-slide-desc">AI-driven spatial intelligence for facility operations and maintenance, especially for underground pipeline and utilities re-modelling to reflect truly as-built conditions.</p>
+            <a href="#" class="ec-btn" style="opacity:1;margin-top:16px;"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">LEARN MORE</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CORE SOLUTIONS 3 — Color Change Cards -->
+<section class="cs3-section">
+  <div class="cs3-inner">
+    <div class="cs3-header">
+      <h2 class="cs-heading" style="font-size:60px;font-family:'Outfit',sans-serif;"><em><span style="background:linear-gradient(90deg,#1a6abf 0%,#3ab0e8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Core Solutions 3</span></em></h2>
+      <p style="font-size:17px;line-height:1.68;color:#21374a;max-width:900px;font-weight:400;margin:14px auto 0;">Five AI solutions that comprehensively cover the entire lifecycle of engineering, construction, and facility operations — enabling the industry to achieve more efficient, safer, and smarter management.</p>
+    </div>
+    <div class="cs3-carousel">
+    <div class="cs3-track-wrap">
+    <div class="cs3-grid">
+      <!-- NEC Suite -->
+      <div class="cs3-card">
+        <a href="#" class="cs3-img-wrap"><img src="brand-assets/stock/financial-market-data-analysis.jpg" alt="NEC Suite"><span class="cs3-img-title">NEC Suite</span></a>
+        <div class="cs3-card-header"></div>
+        <div class="cs3-card-content"><p class="cs3-desc">An AI-driven NEC contract management system for large-scale engineering projects.</p></div>
+        <div class="cs3-card-footer"><a href="#" class="ec-btn ec-btn--sm" style="opacity:1;"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">Learn More</span></a></div>
+      </div>
+      <!-- elrCheck -->
+      <div class="cs3-card">
+        <a href="#" class="cs3-img-wrap"><img src="brand-assets/stock/marina-zvada-fNxmdlYHRm8-unsplash.jpg" alt="elrCheck"><span class="cs3-img-title">elrCheck</span></a>
+        <div class="cs3-card-header"></div>
+        <div class="cs3-card-content"><p class="cs3-desc">Intelligent engineering inspection and review system ensuring compliance and quality standards.</p></div>
+        <div class="cs3-card-footer"><a href="#" class="ec-btn ec-btn--sm" style="opacity:1;"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">Learn More</span></a></div>
+      </div>
+      <!-- VSP -->
+      <div class="cs3-card">
+        <a href="#" class="cs3-img-wrap"><img src="brand-assets/stock/tylijura-architecture-8972191.jpg" alt="VSP"><span class="cs3-img-title">VSP</span></a>
+        <div class="cs3-card-header"></div>
+        <div class="cs3-card-content"><p class="cs3-desc">Visual Simulation Platform for 4D/5D project modeling and construction sequence optimization.</p></div>
+        <div class="cs3-card-footer"><a href="#" class="ec-btn ec-btn--sm" style="opacity:1;"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">Learn More</span></a></div>
+      </div>
+      <!-- VisionAlert -->
+      <div class="cs3-card">
+        <a href="#" class="cs3-img-wrap"><img src="brand-assets/stock/【EPC】〖ref〗　image-03〈2〉.jpg" alt="VisionAlert"><span class="cs3-img-title">VisionAlert</span></a>
+        <div class="cs3-card-header"></div>
+        <div class="cs3-card-content"><p class="cs3-desc">Real-time AI computer vision monitoring for site safety and progress tracking.</p></div>
+        <div class="cs3-card-footer"><a href="#" class="ec-btn ec-btn--sm" style="opacity:1;"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">Learn More</span></a></div>
+      </div>
+      <!-- Spatial DeepMap -->
+      <div class="cs3-card">
+        <a href="#" class="cs3-img-wrap"><img src="brand-assets/stock/conquip-construction-423514.jpg" alt="Spatial DeepMap"><span class="cs3-img-title">Spatial DeepMap</span></a>
+        <div class="cs3-card-header"></div>
+        <div class="cs3-card-content"><p class="cs3-desc">AI-driven spatial intelligence for facility O&amp;M and underground utility re-modelling.</p></div>
+        <div class="cs3-card-footer"><a href="#" class="ec-btn ec-btn--sm" style="opacity:1;"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">Learn More</span></a></div>
+      </div>
+    </div>
+    </div><!-- end track-wrap -->
+    <div class="cs3-nav">
+      <button class="cs3-nav-btn cs3-prev" aria-label="Previous"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button class="cs3-nav-btn cs3-next" aria-label="Next"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+    </div><!-- end carousel -->
+  </div>
+</section>
+
+<section class="bg-mist" id="capabilities" data-toc-title="Technology">
+  <div class="wrap">
+    <div style="text-align:center;margin-bottom:56px;">
+      <div style="display:inline-flex;align-items:center;gap:8px;font-family:'Oxanium',system-ui,sans-serif;font-size:11px;font-weight:500;letter-spacing:0.18em;color:var(--steel);text-transform:uppercase;background:rgba(91,184,255,0.08);border:1px solid rgba(91,184,255,0.2);padding:5px 12px;border-radius:0;margin-bottom:22px;">CORE TECHNOLOGIES</div>
+      <h2 class="cs-heading" style="font-variant:normal;font-size:clamp(30px,3.5vw,46px);"><span style="color:#000;-webkit-text-fill-color:#000;">Comprehensive<br>Platform Architecture</span></h2>
+      <p style="font-size:17px;line-height:1.68;color:#21374a;max-width:900px;font-weight:400;margin:14px auto 0;">
+        Our industry-leading technology stack, building on proprietary models and specialized agents, is designed specifically for the complexities of the engineering and construction industry.
+      </p>
+      <p style="font-size:17px;line-height:1.68;color:#21374a;max-width:900px;font-weight:400;margin:10px auto 0;">
+        Five domain specialized AI platforms powering the entire engineering lifecycle, from design and construction, to safety, procurement, cost and documentation.
+      </p>
+    </div>
+    <div class="skew-cards">
+      <div class="skew-card skew-card--ellm group">
+        <span class="skew-panel" style="background:transparent;"></span>
+        <span class="skew-panel skew-blur" style="background:transparent;"></span>
+        <span class="skew-blobs"><span class="skew-blob skew-blob-tl"></span><span class="skew-blob skew-blob-br"></span></span>
+        <div class="ellm-pattern"><div class="ellm-pattern-bg"></div><div class="ellm-pattern-overlay"></div></div>
+        <div class="ellm-box">
+          <div class="ellm-number">01</div>
+          <h3 style="font-family:'Montserrat',system-ui,sans-serif;font-size:30px;font-weight:900;color:#65d1fa;text-align:center;margin-bottom:4px;line-height:1.1;position:relative;z-index:1;">eLLM</h3>
+          <span style="background:#5b9ec4;display:inline-flex;align-items:center;padding:6px 14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,0.35);opacity:1;position:relative;z-index:1;"><span style="font-size:10.5px;font-weight:600;letter-spacing:0.08em;color:#fff;font-family:'Outfit',sans-serif;">Engineering Smart Language Model</span></span>
+        </div>
+        <div class="skew-content">
+          <div class="ellm-inner-card">
+            <h3>eLLM</h3>
+            <div class="ellm-subtitle-hover skew-subtitle" style="font-size:10px;color:rgba(255,255,255,0.7);margin-bottom:0;font-family:'Montserrat',system-ui,sans-serif;font-weight:600;border:0.25px solid #fff;padding:3px 8px;position:relative;top:-6px;">Engineering Smart Language Model</div>
+            <span class="ellm-subtitle-default" style="background:#47769f;align-items:center;padding:6px 14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,0.35);opacity:1;position:relative;z-index:1;"><span style="font-size:10.5px;font-weight:600;letter-spacing:0.08em;color:#fff;font-family:'Outfit',sans-serif;">Engineering Smart Language Model</span></span>
+          </div>
+          <p>A multimodal foundation model that integrates Vision-Language and Computer Vision to process and reason with complex engineering data.</p>
+          <a href="#" class="skew-btn">Learn More</a>
+        </div>
+      </div>
+      <div class="skew-card skew-card--eagent group">
+        <span class="skew-panel" style="background:transparent;"></span>
+        <span class="skew-panel skew-blur" style="background:transparent;"></span>
+        <span class="skew-blobs"><span class="skew-blob skew-blob-tl"></span><span class="skew-blob skew-blob-br"></span></span>
+        <div class="eagent-box">
+          <div class="eagent-number">02</div>
+          <h3 style="font-family:'Montserrat',system-ui,sans-serif;font-size:30px;font-weight:900;color:#65d1fa;text-align:center;margin-bottom:4px;line-height:1.1;position:relative;z-index:1;">eAgent</h3>
+          <span style="background:#5b9ec4;display:inline-flex;align-items:center;padding:6px 14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,0.35);opacity:1;position:relative;z-index:1;"><span style="font-size:10.5px;font-weight:600;letter-spacing:0.08em;color:#fff;font-family:'Outfit',sans-serif;">Engineering Agent Platform</span></span>
+        </div>
+        <div class="skew-content">
+          <div class="eagent-inner-card">
+            <h3>eAgent</h3>
+            <div class="skew-subtitle" style="font-size:10px;color:rgba(255,255,255,0.7);margin-bottom:0;font-family:'Montserrat',system-ui,sans-serif;font-weight:600;border:0.25px solid #fff;padding:3px 8px;display:inline-block;position:relative;top:-6px;">Engineering Agent Platform</div>
+          </div>
+          <p>An enterprise-grade platform built on eLLM that deploys specialized intelligent agents for various business functions.</p>
+          <a href="#" class="skew-btn">Learn More</a>
+        </div>
+      </div>
+      <div style="flex:0 0 100%;height:0;margin:0;"></div>
+      <div class="skew-card skew-card--xsp group">
+        <span class="skew-panel" style="background:transparent;"></span>
+        <span class="skew-panel skew-blur" style="background:transparent;"></span>
+        <span class="skew-blobs"><span class="skew-blob skew-blob-tl"></span><span class="skew-blob skew-blob-br"></span></span>
+        <div class="xsp-box">
+          <div class="xsp-number">03</div>
+          <h3 style="font-family:'Montserrat',system-ui,sans-serif;font-size:30px;font-weight:900;color:#65d1fa;text-align:center;margin-bottom:4px;line-height:1.1;position:relative;z-index:1;">XSP<br>Platform</h3>
+          <span style="background:#5b9ec4;display:inline-flex;align-items:center;padding:6px 14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,0.35);opacity:1;position:relative;z-index:1;"><span style="font-size:10.5px;font-weight:600;letter-spacing:0.08em;color:#fff;font-family:'Outfit',sans-serif;">Foundational BIM Data Management</span></span>
+        </div>
+        <div class="skew-content">
+          <div class="xsp-inner-card">
+            <h3>XSP Platform</h3>
+            <div class="skew-subtitle" style="font-size:10px;color:rgba(255,255,255,0.7);margin-bottom:0;font-family:'Montserrat',system-ui,sans-serif;font-weight:600;border:0.25px solid #fff;padding:3px 8px;display:inline-block;position:relative;top:-6px;">Foundational BIM Data Management</div>
+          </div>
+          <p>A foundational platform designed to support the storage and management of multi-format static engineering data.</p>
+          <a href="#" class="skew-btn">Learn More</a>
+        </div>
+      </div>
+      <div class="skew-card skew-card--foundation group">
+        <span class="skew-panel" style="background:transparent;"></span>
+        <span class="skew-panel skew-blur" style="background:transparent;"></span>
+        <span class="skew-blobs"><span class="skew-blob skew-blob-tl"></span><span class="skew-blob skew-blob-br"></span></span>
+        <div class="foundation-box">
+          <div class="foundation-number">04</div>
+          <div style="position:absolute;bottom:-12px;right:-12px;opacity:0.13;pointer-events:none;z-index:1;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:110px;height:110px;"><ellipse cx="12" cy="5" rx="9" ry="3" fill="#65d1fa" stroke="none"/><path d="M 3,6 c0 1.66 4.03 3 9 3 s9-1.34 9-3 L 21,9.5 c0 1.66 -4.03 3 -9 3 s-9-1.34-9-3 Z" fill="#65d1fa" stroke="none" opacity="0.8"/><path d="M 3,10.5 c0 1.66 4.03 3 9 3 s9-1.34 9-3 L 21,14 c0 1.66 -4.03 3 -9 3 s-9-1.34-9-3 Z" fill="#65d1fa" stroke="none" opacity="0.45"/><path d="M 3,15 c0 1.66 4.03 3 9 3 s9-1.34 9-3 L 21,18.5 c0 1.66 -4.03 3 -9 3 s-9-1.34-9-3 Z" fill="#65d1fa" stroke="none" opacity="0.8"/></svg>
+          </div>
+          <h3 style="font-family:'Montserrat',system-ui,sans-serif;font-size:30px;font-weight:900;color:#65d1fa;text-align:center;margin-bottom:4px;line-height:1.1;position:relative;z-index:1;">Foundation Platform</h3>
+          <span style="background:#5b9ec4;display:inline-flex;align-items:center;padding:6px 14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,0.35);opacity:1;position:relative;z-index:1;"><span style="font-size:10.5px;font-weight:600;letter-spacing:0.08em;color:#fff;font-family:'Outfit',sans-serif;">Process &amp; Data Configuration</span></span>
+        </div>
+        <div class="skew-content">
+          <div class="foundation-inner-card">
+            <h3>Foundation</h3>
+            <div class="skew-subtitle" style="font-size:10px;color:rgba(255,255,255,0.7);margin-bottom:0;font-family:'Montserrat',system-ui,sans-serif;font-weight:600;border:0.25px solid #fff;padding:3px 8px;display:inline-block;text-align:left;position:relative;top:-6px;">Process &amp; Data Configuration</div>
+          </div>
+          <p>An organization-level digital platform designed for centralized governance and unified control at large enterprise headquarters.</p>
+          <a href="#" class="skew-btn">Learn More</a>
+        </div>
+      </div>
+      <div class="skew-card skew-card--iot group">
+        <span class="skew-panel" style="background:transparent;"></span>
+        <span class="skew-panel skew-blur" style="background:transparent;"></span>
+        <span class="skew-blobs"><span class="skew-blob skew-blob-tl"></span><span class="skew-blob skew-blob-br"></span></span>
+        <div class="iot-box">
+          <div class="iot-number">05</div>
+          <div style="position:absolute;bottom:-12px;right:-12px;opacity:0.13;pointer-events:none;z-index:1;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:110px;height:110px;"><line x1="9" y1="13.75" x2="9" y2="18" stroke="#84dafb" stroke-width="1.6" stroke-linecap="square"/><line x1="9" y1="20" x2="9" y2="21.25" stroke="#baeafd" stroke-width="1.6" stroke-linecap="square"/><line x1="12" y1="12" x2="12" y2="25" stroke="#84dafb" stroke-width="1.6" stroke-linecap="square"/><circle cx="12" cy="10.5" r="1.5" fill="none" stroke="#baeafd" stroke-width="1.6"/><line x1="15" y1="13.75" x2="15" y2="18" stroke="#84dafb" stroke-width="1.6" stroke-linecap="square"/><line x1="15" y1="20" x2="15" y2="21.25" stroke="#baeafd" stroke-width="1.6" stroke-linecap="square"/><path d="M 4,17 A 4,4 0 0,1 7,10 A 5.1,5.1 0 0,1 17,10 A 4,4 0 0,1 20,17" fill="none" stroke="#65d1fa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="4" y1="17" x2="6" y2="17" stroke="#65d1fa" stroke-width="1.5" stroke-linecap="round"/><line x1="18" y1="17" x2="20" y2="17" stroke="#65d1fa" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3 style="font-family:'Montserrat',system-ui,sans-serif;font-size:30px;font-weight:900;color:#65d1fa;text-align:center;margin-bottom:4px;line-height:1.1;position:relative;z-index:1;">IoT<br>Platform</h3>
+          <span style="background:#5b9ec4;display:inline-flex;align-items:center;padding:6px 14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,0.35);opacity:1;position:relative;z-index:1;"><span style="font-size:10.5px;font-weight:600;letter-spacing:0.08em;color:#fff;font-family:'Outfit',sans-serif;">High-Performance Connectivity</span></span>
+        </div>
+        <div class="skew-content">
+          <div class="iot-inner-card">
+            <h3>IoT Platform</h3>
+            <div class="skew-subtitle" style="font-size:10px;color:rgba(255,255,255,0.7);margin-bottom:0;font-family:'Montserrat',system-ui,sans-serif;font-weight:600;border:0.25px solid #fff;padding:3px 8px;display:inline-block;position:relative;top:-6px;">High-Performance Connectivity</div>
+          </div>
+          <p>3D spatial intelligence layer fusing BIM, GIS, and point-cloud data for digital-twin site management and clash detection at scale.</p>
+          <a href="#" class="skew-btn">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="icons" style="background:#fff;">
+  <div class="wrap">
+    <h2 class="cs-heading">ICONS</h2>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;margin-top:48px;">
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 24px;background:#f5f7fa;min-width:160px;flex:1;">
+        <svg viewBox="0 0 24 24" fill="none" style="width:52px;height:52px;">
+          <rect x="1.3" y="9.3" width="8" height="11.5" rx="3" fill="#f5f7fa" stroke="#21374a" stroke-width="2.2"/>
+          <rect x="1.3" y="1.3" width="13" height="12.5" rx="3" fill="#f5f7fa" stroke="#21374a" stroke-width="2.2"/>
+          <rect x="10.5" y="4.7" width="12" height="12" rx="3" fill="#f5f7fa" stroke="#21374a" stroke-width="2.2"/>
+          <line x1="7.3" y1="20.8" x2="7.3" y2="22.8" stroke="#21374a" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:#21374a;letter-spacing:0.04em;">LOGO</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 24px;background:#f5f7fa;min-width:160px;flex:1;"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 24px;background:#f5f7fa;min-width:160px;flex:1;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#65d1fa" stroke-linecap="round" stroke-linejoin="round" style="width:52px;height:52px;"><g transform="translate(0,2.57) scale(0.857)"><path d="M17,6 L17,19 L1,19 L1,2 L13,2" stroke-width="2.2"/><polyline points="5,11 8,15 20,4" stroke-width="3.2" stroke-linejoin="miter" stroke-linecap="square"/></g><line x1="17" y1="21.3" x2="20" y2="24" stroke="#65d1fa" stroke-width="3" stroke-linecap="square"/></svg>
+        <span style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:#21374a;letter-spacing:0.04em;">elrCheck</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 24px;background:#f5f7fa;min-width:160px;flex:1;"></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 24px;background:#f5f7fa;min-width:160px;flex:1;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;"><rect x="3" y="2" width="18" height="5" fill="#65d1fa" stroke="none"/><rect x="5" y="8" width="14" height="3.5" fill="#65d1fa" stroke="none"/><path d="M 5.5,12.5 A 6.5,6.5 0 0,0 18.5,12.5 Z" fill="#65d1fa" stroke="none"/><circle cx="12" cy="15.5" r="2" fill="white" stroke="none"/><circle cx="12" cy="15.5" r="1" fill="#baeafd" stroke="none"/></svg>
+        <span style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:#21374a;letter-spacing:0.04em;">Vision</span>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 24px;background:#f5f7fa;min-width:160px;flex:1;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;">
+          <rect x="2" y="2" width="20" height="20" fill="none" stroke="#65d1fa" stroke-width="1.2"/>
+          <line x1="2" y1="2" x2="5" y2="8" stroke="#65d1fa" stroke-width="1.2" stroke-linecap="butt"/>
+          <line x1="22" y1="2" x2="13" y2="8" stroke="#65d1fa" stroke-width="1.2" stroke-linecap="butt"/>
+          <line x1="2" y1="22" x2="5" y2="16" stroke="#65d1fa" stroke-width="1.2" stroke-linecap="butt"/>
+          <line x1="22" y1="22" x2="13" y2="16" stroke="#65d1fa" stroke-width="1.2" stroke-linecap="butt"/>
+          <rect x="5" y="8" width="8" height="8" fill="#65d1fa" stroke="none"/>
+        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;stroke:none;"><rect x="0" y="0" width="24" height="24" fill="#65d1fa" stroke="none"/><rect x="2.43" y="3.43" width="17.14" height="17.14" fill="#84dafb" stroke="none"/><rect x="3.86" y="8.86" width="8.23" height="8.23" fill="#baeafd" stroke="none"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;">
+          <g transform="translate(2,2) scale(0.85)">
+            <polygon points="6,15.4 16,15.4 12,12.3 2,12.3" fill="#baeafd" stroke="none"/>
+            <polygon points="0,12.3 14,12.3 18,8 4,8" fill="#84dafb" stroke="none"/>
+            <polygon points="2,8 20,8 16,2.5 -2,2.5" fill="#65d1fa" stroke="none"/>
+          </g>
+        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;">
+          <g transform="translate(1.4,-1.3) scale(0.92)">
+            <polygon points="12,20 24,20 20,15 8,15" fill="#baeafd" stroke="none"/>
+            <polygon points="9,17 25,17 21,12 5,12" fill="#84dafb" stroke="none"/>
+            <polygon points="3,13 23,13 19,7 -1,7" fill="#65d1fa" stroke="none"/>
+          </g>
+        </svg>
+        <span style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:#21374a;letter-spacing:0.04em;">deepmap</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 24px;background:#f5f7fa;min-width:160px;flex:1;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;"><g transform="translate(0,7.3)"><polygon points="4,12 12,9.6 20,12 12,14.4" fill="#65d1fa" stroke="none" opacity="0.45"/><polygon points="3,8.5 12,5.8 21,8.5 12,11.2" fill="#65d1fa" stroke="none" opacity="0.8"/><polygon points="2,5 12,2 22,5 12,8" fill="#65d1fa" stroke="none"/><path d="M 9.2,8.2 A 2.8,2.8 0 0,1 9.25,7.67 L 7.53,7.33 A 4.55,4.55 0 0,1 7.88,6.28 L 9.47,7.02 A 2.8,2.8 0 0,1 10.09,6.15 L 8.90,4.88 A 4.55,4.55 0 0,1 9.80,4.22 L 10.64,5.75 A 2.8,2.8 0 0,1 11.66,5.42 L 11.45,3.69 A 4.55,4.55 0 0,1 12.55,3.69 L 12.34,5.42 A 2.8,2.8 0 0,1 13.36,5.75 L 14.21,4.22 A 4.55,4.55 0 0,1 15.10,4.88 L 13.91,6.15 A 2.8,2.8 0 0,1 14.54,7.02 L 16.12,6.28 A 4.55,4.55 0 0,1 16.47,7.33 L 14.75,7.67 A 2.8,2.8 0 0,1 14.8,8.2 L 9.2,8.2 Z M 13.75,8.2 A 1.75,1.75 0 1,0 10.25,8.2 Z" fill="white" stroke="none" fill-rule="evenodd"/><line x1="8" y1="3.2" x2="8" y2="-1.5" stroke="#65d1fa" stroke-width="1" stroke-linecap="round"/><line x1="12" y1="2" x2="12" y2="-3.8" stroke="#65d1fa" stroke-width="1" stroke-linecap="round"/><line x1="16" y1="3.2" x2="16" y2="-1.5" stroke="#65d1fa" stroke-width="1" stroke-linecap="round"/><circle cx="8" cy="-1.5" r="1.2" fill="none" stroke="#65d1fa" stroke-width="1"/><circle cx="12" cy="-3.8" r="1.2" fill="none" stroke="#65d1fa" stroke-width="1"/><circle cx="16" cy="-1.5" r="1.2" fill="none" stroke="#65d1fa" stroke-width="1"/></g></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;"><g transform="translate(0,7.3)"><polygon points="4,12 12,9.6 20,12 12,14.4" fill="#65d1fa" stroke="none" opacity="0.45"/><polygon points="3,8.5 12,5.8 21,8.5 12,11.2" fill="#65d1fa" stroke="none" opacity="0.8"/><polygon points="2,5 12,2 22,5 12,8" fill="#65d1fa" stroke="none"/><line x1="8" y1="3.2" x2="8" y2="-0.3" stroke="#65d1fa" stroke-width="1" stroke-linecap="round"/><line x1="12" y1="2" x2="12" y2="-2.6" stroke="#65d1fa" stroke-width="1" stroke-linecap="round"/><line x1="16" y1="3.2" x2="16" y2="-0.3" stroke="#65d1fa" stroke-width="1" stroke-linecap="round"/><circle cx="8" cy="-1.5" r="1.2" fill="none" stroke="#65d1fa" stroke-width="1"/><circle cx="12" cy="-3.8" r="1.2" fill="none" stroke="#65d1fa" stroke-width="1"/><circle cx="16" cy="-1.5" r="1.2" fill="none" stroke="#65d1fa" stroke-width="1"/></g></svg>
+        <span style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:#21374a;letter-spacing:0.04em;">eLLM</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 24px;background:#f5f7fa;min-width:160px;flex:1;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;" overflow="visible"><path d="M 8,14.4 A 4,4 0 0,0 8.07,15.16 L 5.62,15.64 A 6.5,6.5 0 0,0 6.11,17.15 L 8.38,16.09 A 4,4 0 0,0 9.27,17.33 L 7.57,19.15 A 6.5,6.5 0 0,0 8.85,20.09 L 10.06,17.90 A 4,4 0 0,0 11.51,18.37 L 11.21,20.85 A 6.5,6.5 0 0,0 12.79,20.85 L 12.49,18.37 A 4,4 0 0,0 13.94,17.90 L 15.15,20.09 A 6.5,6.5 0 0,0 16.43,19.15 L 14.73,17.33 A 4,4 0 0,0 15.63,16.09 L 17.89,17.15 A 6.5,6.5 0 0,0 18.38,15.64 L 15.93,15.16 A 4,4 0 0,0 16,14.4 L 8,14.4 Z M 14.5,14.4 A 2.5,2.5 0 1,1 9.5,14.4 Z" fill="#65d1fa" stroke="none" fill-rule="evenodd" transform="translate(12,14.4) scale(1.5) translate(-12,-14.4)"/><line x1="8" y1="12.2" x2="8" y2="7.5" stroke="#65d1fa" stroke-width="1" stroke-linecap="round"/><line x1="12" y1="11" x2="12" y2="5.2" stroke="#65d1fa" stroke-width="1" stroke-linecap="round"/><line x1="16" y1="12.2" x2="16" y2="7.5" stroke="#65d1fa" stroke-width="1" stroke-linecap="round"/><circle cx="8" cy="7.5" r="1.2" fill="#65d1fa" stroke="none"/><circle cx="12" cy="5.2" r="1.2" fill="#65d1fa" stroke="none"/><circle cx="16" cy="7.5" r="1.2" fill="#65d1fa" stroke="none"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;"><path d="M 2.5,10.5 L 2.5,3.5 A 2,2 0 0,1 4.5,1.5 L 19.5,1.5 A 2,2 0 0,1 21.5,3.5 L 21.5,10.5 L 19.5,10.5 L 19.5,5.5 A 2,2 0 0,0 17.5,3.5 L 6.5,3.5 A 2,2 0 0,0 4.5,5.5 L 4.5,10.5 Z" fill="#65d1fa" stroke="none"/><rect x="1.5" y="10.5" width="4" height="7" rx="1.2" fill="none" stroke="#65d1fa" stroke-width="1"/><rect x="18.5" y="10.5" width="4" height="7" rx="1.2" fill="none" stroke="#65d1fa" stroke-width="1"/><rect x="8" y="8" width="8" height="8" fill="#65d1fa" stroke="none"/><path d="M 3.5,17.5 L 3.5,21.5 L 9.5,21.5" fill="none" stroke="#65d1fa" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/><rect x="9.2" y="19.7" width="3" height="3" fill="none" stroke="#65d1fa" stroke-width="1"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;"><path d="M 2.5,10.5 L 2.5,3.5 A 2,2 0 0,1 4.5,1.5 L 19.5,1.5 A 2,2 0 0,1 21.5,3.5 L 21.5,10.5 L 19.5,10.5 L 19.5,5.5 A 2,2 0 0,0 17.5,3.5 L 6.5,3.5 A 2,2 0 0,0 4.5,5.5 L 4.5,10.5 Z" fill="#65d1fa" stroke="none"/><rect x="1.5" y="10.5" width="4" height="7" rx="1.2" fill="none" stroke="#65d1fa" stroke-width="1"/><rect x="18.5" y="10.5" width="4" height="7" rx="1.2" fill="none" stroke="#65d1fa" stroke-width="1"/><polygon points="10,6 14,6 12,9" fill="#65d1fa" stroke="none"/><polygon points="12,9 14,12 12,18 10,12" fill="#65d1fa" stroke="none"/><path d="M 3.5,17.5 L 3.5,21.5 L 9.5,21.5" fill="none" stroke="#65d1fa" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/><rect x="9.2" y="19.7" width="3" height="3" fill="none" stroke="#65d1fa" stroke-width="1"/></svg>
+        <span style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:#21374a;letter-spacing:0.04em;">eAgent</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 24px;background:#f5f7fa;min-width:160px;flex:1;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;"><g transform="translate(12,17) scale(0.6) translate(-12,-12.8)" opacity="0.7"><path d="M 12,3 L 20.5,8 L 12,12.5 L 3.5,8 Z" fill="#65d1fa" stroke="none"/><path d="M 3.3,8.4 L 11.6,13.2 L 11.7,22.6 L 3,18 Z" fill="#baeafd" stroke="none"/><path d="M 12.4,13.2 L 20.7,8.4 L 21,18 L 12.3,22.6 Z" fill="#84dafb" stroke="none"/></g><g transform="translate(10,8.5) scale(0.6) translate(-12,-12.8)"><path d="M 12,3 L 20.5,8 L 12,12.5 L 3.5,8 Z" fill="#65d1fa" stroke="none"/><path d="M 3.3,8.4 L 11.6,13.2 L 11.7,22.6 L 3,18 Z" fill="#baeafd" stroke="none"/><path d="M 12.4,13.2 L 20.7,8.4 L 21,18 L 12.3,22.6 Z" fill="#84dafb" stroke="none"/></g></svg>
+        <span style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:#21374a;letter-spacing:0.04em;">XSP Platform</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 24px;background:#f5f7fa;min-width:160px;flex:1;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;"><ellipse cx="12" cy="5" rx="9" ry="3" fill="#65d1fa" stroke="none"/><path d="M 3,6 c0 1.66 4.03 3 9 3 s9-1.34 9-3 L 21,9.5 c0 1.66 -4.03 3 -9 3 s-9-1.34-9-3 Z" fill="#65d1fa" stroke="none" opacity="0.8"/><path d="M 3,10.5 c0 1.66 4.03 3 9 3 s9-1.34 9-3 L 21,14 c0 1.66 -4.03 3 -9 3 s-9-1.34-9-3 Z" fill="#65d1fa" stroke="none" opacity="0.45"/><path d="M 3,15 c0 1.66 4.03 3 9 3 s9-1.34 9-3 L 21,18.5 c0 1.66 -4.03 3 -9 3 s-9-1.34-9-3 Z" fill="#65d1fa" stroke="none" opacity="0.8"/></svg>
+        <span style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:#21374a;letter-spacing:0.04em;">Foundation Platform</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:32px 24px;background:#f5f7fa;min-width:160px;flex:1;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;"><g transform="translate(1,-2.9)"><rect x="1" y="9" width="11" height="8" fill="#65d1fa" stroke="none" opacity="0.8"/><rect x="6" y="6" width="9" height="7" fill="#65d1fa" stroke="none"/><rect x="12" y="10" width="9" height="7" fill="#65d1fa" stroke="none" opacity="0.45"/><path d="M 7.89,17.42 A 3.49,3.12 0 0,0 14.11,17.42 L 12.43,16.65 A 1.61,1.44 0 0,1 9.57,16.65 Z" fill="#65d1fa" stroke="none"/><path d="M 5.55,18.48 A 6.12,5.46 0 0,0 16.45,18.48 L 14.78,17.72 A 4.24,3.78 0 0,1 7.22,17.72 Z" fill="#65d1fa" stroke="none"/><path d="M 3.21,19.54 A 8.74,7.8 0 0,0 18.79,19.54 L 17.10,18.78 A 6.85,6.12 0 0,1 4.90,18.78 Z" fill="#65d1fa" stroke="none"/></g></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;"><g transform="translate(1,0.5)"><g transform="translate(17,7) rotate(-135) scale(0.6) translate(-11,-19.54)"><path d="M 7.89,17.42 A 3.49,3.12 0 0,0 14.11,17.42 L 12.43,16.65 A 1.61,1.44 0 0,1 9.57,16.65 Z" fill="#65d1fa" stroke="none"/><path d="M 5.55,18.48 A 6.12,5.46 0 0,0 16.45,18.48 L 14.78,17.72 A 4.24,3.78 0 0,1 7.22,17.72 Z" fill="#65d1fa" stroke="none"/><path d="M 3.21,19.54 A 8.74,7.8 0 0,0 18.79,19.54 L 17.10,18.78 A 6.85,6.12 0 0,1 4.90,18.78 Z" fill="#65d1fa" stroke="none"/><circle cx="11" cy="21.5" r="1.5" fill="#65d1fa" stroke="none"/></g><path d="M 8,14.4 A 4,4 0 0,0 8.07,15.16 L 5.62,15.64 A 6.5,6.5 0 0,0 6.11,17.15 L 8.38,16.09 A 4,4 0 0,0 9.27,17.33 L 7.57,19.15 A 6.5,6.5 0 0,0 8.85,20.09 L 10.06,17.90 A 4,4 0 0,0 11.51,18.37 L 11.21,20.85 A 6.5,6.5 0 0,0 12.79,20.85 L 12.49,18.37 A 4,4 0 0,0 13.94,17.90 L 15.15,20.09 A 6.5,6.5 0 0,0 16.43,19.15 L 14.73,17.33 A 4,4 0 0,0 15.63,16.09 L 17.89,17.15 A 6.5,6.5 0 0,0 18.38,15.64 L 15.93,15.16 A 4,4 0 0,0 16,14.4 L 8,14.4 Z M 14.5,14.4 A 2.5,2.5 0 1,1 9.5,14.4 Z" fill="#65d1fa" stroke="none" fill-rule="evenodd" transform="translate(12,19) scale(0.7) translate(-12,-14.4)"/><rect x="1" y="9" width="11" height="8" fill="#84dafb" stroke="none"/><rect x="12" y="10" width="9" height="7" fill="#baeafd" stroke="none"/><rect x="5.5" y="6" width="9" height="7" fill="#65d1fa" stroke="none"/></g></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;"><g transform="translate(1,-2.9)"><rect x="5" y="11" width="9" height="9" fill="#65d1fa" stroke="none"/><g transform="rotate(15,13,11.5) translate(22.9,27.79) scale(-0.9,-0.9)"><path d="M 7.89,17.42 A 3.49,3.12 0 0,0 14.11,17.42 L 12.43,16.65 A 1.61,1.44 0 0,1 9.57,16.65 Z" fill="#65d1fa" stroke="none"/><path d="M 5.55,18.48 A 6.12,5.46 0 0,0 16.45,18.48 L 14.78,17.72 A 4.24,3.78 0 0,1 7.22,17.72 Z" fill="#65d1fa" stroke="none"/><path d="M 3.21,19.54 A 8.74,7.8 0 0,0 18.79,19.54 L 17.10,18.78 A 6.85,6.12 0 0,1 4.90,18.78 Z" fill="#65d1fa" stroke="none"/></g><rect x="1" y="9" width="11" height="8" fill="#84dafb" stroke="none"/><rect x="12" y="12.5" width="9" height="4.5" fill="#baeafd" stroke="none"/></g></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;"><g transform="translate(2,1.52)"><g transform="translate(1.65,19.79) scale(0.85,-0.85)"><path d="M 7.89,17.42 A 3.49,3.12 0 0,0 14.11,17.42 L 12.43,16.65 A 1.61,1.44 0 0,1 9.57,16.65 Z" fill="#65d1fa" stroke="none"/><path d="M 5.55,18.48 A 6.12,5.46 0 0,0 16.45,18.48 L 14.78,17.72 A 4.24,3.78 0 0,1 7.22,17.72 Z" fill="#65d1fa" stroke="none"/><path d="M 3.21,19.54 A 8.74,7.8 0 0,0 18.79,19.54 L 17.10,18.78 A 6.85,6.12 0 0,1 4.90,18.78 Z" fill="#65d1fa" stroke="none"/></g><rect x="8" y="10.5" width="12" height="8" fill="#baeafd" stroke="none"/><rect x="5" y="6" width="9" height="8" fill="#65d1fa" stroke="none"/><rect x="-1" y="9" width="13" height="8" fill="#84dafb" stroke="none"/></g></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;">
+          <g transform="translate(0,1.9) scale(1,0.8)">
+            <path d="M6.5,19 C3.4,19 1,16.6 1,13.5 C1,11 2.6,9 4.8,8.2 C4.9,5.3 7.2,3 10,3 C11.8,3 13.4,3.9 14.3,5.3 C14.9,5.1 15.5,5 16,5 C18.8,5 21,7.2 21,10 C20.9,10.4 20.9,10.6 20.9,10.6 C22.2,11.5 23,12.9 23,14.5 C23,17 21,19 18.5,19 Z" fill="#65d1fa" stroke="none"/>
+          </g>
+        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:72px;height:72px;"><rect x="6.5" y="15.25" width="7" height="4" fill="none" stroke="#65d1fa" stroke-width="0.5"/><rect x="14.5" y="6.25" width="4" height="4" fill="none" stroke="#65d1fa" stroke-width="0.5"/><g transform="translate(2,-1.24)"><rect x="8" y="10.5" width="12" height="8" fill="#baeafd" stroke="none"/><rect x="5" y="6" width="9" height="8" fill="#65d1fa" stroke="none"/><rect x="-1" y="9" width="13" height="8" fill="#84dafb" stroke="none"/></g></svg>
+        <span style="font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;color:#21374a;letter-spacing:0.04em;">IoT Platform</span>
+      </div>
+
+    </div>
+
+    <!-- EPC / AEC cards -->
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:48px;">
+      <div style="display:flex;align-items:stretch;gap:12px;">
+        <div style="font-size:16px;font-weight:700;color:#fff;flex-shrink:0;padding:16px 20px;background:#5b9ec4;display:flex;align-items:center;justify-content:center;border:1.5px solid #e3ecf4;font-family:'Oxanium',sans-serif;">EPC</div>
+        <div style="font-size:15px;color:#21374a;line-height:1.6;padding:16px 20px;background:#fff;flex:1;border:1.5px solid #d0dde8;">Proven success in delivering process-driven projects for leading Chinese state-owned and private enterprises.</div>
+      </div>
+      <div style="display:flex;align-items:stretch;gap:12px;">
+        <div style="font-size:16px;font-weight:700;color:#fff;flex-shrink:0;padding:16px 20px;background:#5b9ec4;display:flex;align-items:center;justify-content:center;border:1.5px solid #e3ecf4;font-family:'Oxanium',sans-serif;">AEC</div>
+        <div style="font-size:15px;color:#21374a;line-height:1.6;padding:16px 20px;background:#fff;flex:1;border:1.5px solid #d0dde8;">Extensive involvement in infrastructure and construction projects for Hong Kong government public works.</div>
+      </div>
+    </div>
+
+    <!-- eLLM card (index.html style) -->
+    <div style="display:flex;justify-content:center;margin-top:48px;">
+      <div class="skew-card skew-card--wide">
+        <div class="skew-panels-wrap">
+          <span class="skew-panel" style="background:linear-gradient(315deg,#0a2845,#65d1fa);"></span>
+          <span class="skew-panel skew-blur" style="background:linear-gradient(315deg,#0a2845,#65d1fa);"></span>
+        </div>
+        <span class="skew-blobs"><span class="skew-blob skew-blob-tl"></span><span class="skew-blob skew-blob-br"></span></span>
+        <div class="skew-content">
+          <h3>eLLM</h3>
+          <div class="skew-subtitle">Engineering Smart Language Model</div>
+          <p>A multimodal foundation model that integrates Vision-Language and Computer Vision to process and reason with complex engineering data.</p>
+          <a href="#" class="skew-btn">Learn More</a>
+        </div>
+        <div class="skew-watermark" style="position:absolute;bottom:0px;left:80px;font-family:'Oxanium',system-ui,sans-serif;font-size:200px;font-weight:700;color:#baeafd;opacity:0.05;line-height:1;pointer-events:none;user-select:none;-webkit-text-stroke:1px #65d1fa;mix-blend-mode:screen;z-index:21;transition:opacity 300ms ease;">01</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+/* Expanding cards — Core Solutions */
+(function () {
+  var list = document.getElementById('ec-list');
+  if (!list) return;
+  var items = Array.from(list.querySelectorAll('.ec-item'));
+  var isDesktop = window.innerWidth >= 900;
+
+  function setActive(index) {
+    items.forEach(function (item, i) {
+      item.dataset.active = i === index ? 'true' : 'false';
+    });
+    if (isDesktop) {
+      list.style.gridTemplateColumns = items.map(function (_, i) { return i === index ? '5fr' : '1fr'; }).join(' ');
+      list.style.gridTemplateRows = '';
+    } else {
+      list.style.gridTemplateRows = items.map(function (_, i) { return i === index ? '5fr' : '1fr'; }).join(' ');
+      list.style.gridTemplateColumns = '';
+    }
+  }
+
+  items.forEach(function (item, i) {
+    item.addEventListener('mouseenter', function () { setActive(i); });
+    item.addEventListener('click',      function () { setActive(i); });
+    item.addEventListener('focus',      function () { setActive(i); });
+    item.setAttribute('tabindex', '0');
+  });
+
+  window.addEventListener('resize', function () {
+    isDesktop = window.innerWidth >= 900;
+    var active = items.findIndex(function (el) { return el.dataset.active === 'true'; });
+    setActive(active >= 0 ? active : 0);
+  });
+
+  setActive(0);
+})();
+</script>
+
+<script>
+/* HoverSlider — Core Solutions (new) */
+(function () {
+  function splitTitles() {
+    document.querySelectorAll('#hs-list .hs-title[data-text]').forEach(function (el) {
+      var text = el.getAttribute('data-text');
+      el.removeAttribute('data-text');
+      text.split('').forEach(function (char, i) {
+        var wrap = document.createElement('span');
+        wrap.className = 'hs-char';
+        var dim = document.createElement('span');
+        dim.className = 'hs-char-dim';
+        dim.textContent = char === ' ' ? ' ' : char;
+        dim.style.transitionDelay = (i * 0.025) + 's';
+        var bright = document.createElement('span');
+        bright.className = 'hs-char-bright';
+        bright.textContent = char === ' ' ? ' ' : char;
+        bright.style.transitionDelay = (i * 0.025) + 's';
+        wrap.appendChild(dim);
+        wrap.appendChild(bright);
+        el.appendChild(wrap);
+      });
+    });
+  }
+  function initHoverSlider() {
+    var items = Array.from(document.querySelectorAll('#hs-list .hs-item'));
+    var imgs  = Array.from(document.querySelectorAll('#hs-images .hs-slide'));
+    function setActive(index) {
+      items.forEach(function (item, i) { item.classList.toggle('active', i === index); });
+      imgs.forEach(function  (img,  i) { img.classList.toggle('active',  i === index); });
+    }
+    items.forEach(function (item, i) {
+      item.addEventListener('mouseenter', function () { setActive(i); });
+    });
+    setActive(0);
+  }
+  function initCs3Carousel() {
+    var wrap = document.querySelector('.cs3-track-wrap');
+    var track = document.querySelector('.cs3-grid');
+    if (!wrap || !track) return;
+    var cards = Array.from(track.querySelectorAll('.cs3-card'));
+    var prevBtn = document.querySelector('.cs3-prev');
+    var nextBtn = document.querySelector('.cs3-next');
+    var current = 0;
+    var visible = 4;
+    var gap = 8;
+
+    function getCardWidth() {
+      return (wrap.offsetWidth - gap * (visible - 1)) / visible;
+    }
+    function setCardWidths() {
+      var w = getCardWidth();
+      cards.forEach(function(c) { c.style.width = w + 'px'; c.style.flexShrink = '0'; });
+    }
+    function update() {
+      var w = getCardWidth();
+      track.style.transform = 'translateX(-' + current * (w + gap) + 'px)';
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current >= cards.length - visible;
+    }
+    prevBtn.addEventListener('click', function() { if (current > 0) { current--; update(); } });
+    nextBtn.addEventListener('click', function() { if (current < cards.length - visible) { current++; update(); } });
+    setCardWidths(); update();
+    window.addEventListener('resize', function() { setCardWidths(); update(); });
+  }
+
+  function initCs3() {
+    document.querySelectorAll('.cs3-heading[data-cs3-title]').forEach(function(el) {
+      var title = el.getAttribute('data-cs3-title');
+      el.removeAttribute('data-cs3-title');
+      title.split('').forEach(function(ch, i) {
+        var wrap = document.createElement('div');
+        wrap.className = 'cs3-letter';
+        if (ch === ' ') { wrap.style.width = '10px'; wrap.innerHTML = '<div class="cs3-letter-inner"><span>&nbsp;</span><span>&nbsp;</span></div>'; }
+        else { wrap.innerHTML = '<div class="cs3-letter-inner" style="transition-delay:' + (i * 0.03) + 's"><span>' + ch + '</span><span>' + ch + '</span></div>'; }
+        el.appendChild(wrap);
+      });
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { splitTitles(); initHoverSlider(); initCs3(); initCs3Carousel(); });
+  } else {
+    splitTitles(); initHoverSlider(); initCs3(); initCs3Carousel();
+  }
+})();
+</script>
+
+</body>
+</html>
