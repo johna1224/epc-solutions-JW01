@@ -59,7 +59,7 @@
       flex: 1; padding: 0 20px 0 0;
       height: 60px; display: flex; align-items: stretch; gap: 32px;
     }
-    .logo { height: 60px; padding-left: 100px; display: flex; align-items: center; gap: 12px; text-decoration: none; flex-shrink: 0; }
+    .logo { height: 60px; padding-left: 100px; display: flex; align-items: center; gap: 8px; text-decoration: none; flex-shrink: 0; }
     .logo img { height: 38px; filter: none; }
     .logo-txt { font-size: 27px; font-weight: 700; color: var(--deep); letter-spacing: -0.3px; font-family: 'Montserrat', system-ui, sans-serif; font-variant: small-caps; }
     .logo-epc { display: inline-block; transform: scaleY(1.1); transform-origin: center; }
@@ -181,10 +181,10 @@
     .mega-sol-icon svg { width: 16px; height: 16px; stroke: var(--slate); fill: none; stroke-width: 1.5; }
     .mega-sol-item[data-sub="elrcheck"]::after,
     .mega-sol-item[data-sub="elrcheck"]:hover::after { content: none; }
-    .mega-sol-item[data-sub="nec"] .mega-sol-icon,
-    .mega-sol-item[data-sub="elrcheck"] .mega-sol-icon { filter: saturate(0.5); transition: filter 0.2s ease; }
-    .mega-sol-item[data-sub="nec"]:hover .mega-sol-icon,
-    .mega-sol-item[data-sub="elrcheck"]:hover .mega-sol-icon { filter: saturate(1); }
+    .mega-sol-item[data-sub="nec"]::after,
+    .mega-sol-item[data-sub="vsp"]::after { font-size: 28px; }
+    .mega-sol-item .mega-sol-icon, .mega-tech-item .mega-sol-icon { filter: saturate(1) brightness(1); transition: transform 0.2s ease; }
+    .mega-sol-item:hover .mega-sol-icon, .mega-tech-item:hover .mega-sol-icon { filter: saturate(1) brightness(1); transform: scale(1.15); }
     .mega-sol-name { display: block; font-size: 14.5px; font-weight: 600; color: var(--text-dark); line-height: 1.2; }
     .mega-sol-desc { display: block; font-size: 9.5px; color: #47769f; line-height: 1.4; margin-top: 2px; }
     .mega-sol-footer {
@@ -208,7 +208,7 @@
     .mega-sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
     #mega-sub-nec .mega-sub-grid { grid-template-columns: 1fr; margin-top: 8px; }
     #mega-sub-vsp .mega-sub-grid { grid-template-columns: 1fr; }
-    #mega-sub-vsp .mega-sub-item { min-height: 48px; }
+    #mega-sub-vsp .mega-sub-item, #mega-sub-nec .mega-sub-item { min-height: 48px; }
     .mega-sub-item {
       display: flex; align-items: center; gap: 12px;
       padding: 10px 12px 10px 20px; border-radius: 0; text-decoration: none;
@@ -216,7 +216,7 @@
     }
     .mega-sub-item:hover { background: #fff; box-shadow: 0 1px 6px rgba(20,36,51,0.08); transform: translateX(2px); }
     .mega-sub-item:hover .mega-sub-name { color: var(--steel); }
-    .mega-sub-name { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); line-height: 1.2; transition: color .15s; }
+    .mega-sub-name { display: block; font-size: 14px; font-weight: 600; color: var(--text-dark); line-height: 1.2; transition: color .15s; }
     .mega-sub-desc { display: block; font-size: 9.5px; color: #47769f; line-height: 1.4; margin-top: 2px; }
 
     .nav-cta { display: flex; align-items: stretch; flex-shrink: 0; margin-right: 28px; }
@@ -263,7 +263,7 @@
       background: var(--abyss);
       min-height: 100vh;
       display: flex; align-items: center;
-      padding: 88px 0 140px; position: relative; overflow: hidden;
+      padding: 88px 0 140px; position: relative; overflow-x: clip;
     }
     .hero::before {
       content: ''; position: absolute; inset: 0; z-index: 0;
@@ -292,7 +292,7 @@
     .eyebrow.on-light { color: #47769f; font-weight: 600; font-family: 'Oxanium', sans-serif; }
     .hero h1 {
       font-family: 'Outfit', system-ui, sans-serif;
-      font-size: 85px; font-weight: 700; line-height: 1.04;
+      font-size: clamp(38px, 7vw, 85px); font-weight: 700; line-height: 1.04;
       color: #fff; max-width: 680px; margin-bottom: 22px;
       letter-spacing: 2px; text-transform: uppercase;
       transform: scaleY(1.3); transform-origin: left top; display: block;
@@ -435,7 +435,7 @@
       animation: marquee 72s linear infinite;
     }
     .clients-track img {
-      height: 48px; width: auto; max-width: 220px;
+      height: 35px; width: auto; max-width: 180px;
       display: block; flex-shrink: 0;
       object-fit: contain;
       filter: grayscale(100%) opacity(0.55) sepia(1) hue-rotate(170deg) saturate(1.5);
@@ -1024,6 +1024,7 @@
 
     /* Footer */
     footer { background: #142433; border-top: 1px solid rgba(71,118,159,0.14); padding: 60px 0 32px; }
+    footer .wrap { max-width: none; margin: 0; padding-left: 100px; padding-right: 140px; }
     .ft-main { display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; margin-bottom: 52px; }
     .ft-left { flex: 1; }
     .ft-brand-name { font-family: 'Montserrat', system-ui, sans-serif; font-size: 38px; font-weight: 700; color: #fff; letter-spacing: -0.5px; margin-bottom: 16px; line-height: 1; }
@@ -1035,10 +1036,10 @@
     .ft-social a { color: var(--ash); transition: color .15s; display: flex; }
     .ft-social a:hover { color: #fff; }
     .ft-social svg { width: 19px; height: 19px; display: block; }
-    .ft-cols { display: flex; gap: 80px; flex-shrink: 0; align-items: flex-start; padding-top: 60px; }
-    .ft-col-label { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 700; color: #fff; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 28px; }
+    .ft-cols { display: flex; gap: 48px; flex-shrink: 0; align-items: flex-start; padding-top: 70px; }
+    .ft-col-label { font-family: 'Montserrat', sans-serif; font-size: 12.5px; font-weight: 700; color: #fff; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 28px; }
     .ft-col-links { display: flex; flex-direction: column; gap: 18px; }
-    .ft-col-links a { font-family: 'Outfit', sans-serif; font-size: 11px; font-weight: 400; color: var(--haze); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: color .15s; }
+    .ft-col-links a { font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 500; color: var(--haze); letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; transition: color .15s; }
     .ft-col-links a:hover { color: #fff; }
     .ft-addr { flex-shrink: 0; width: 260px; display: flex; flex-direction: column; gap: 28px; }
     .ft-addr-region { display:inline-flex; align-items:center; font-family:'Oxanium',system-ui,sans-serif; font-size:9px; font-weight:500; letter-spacing:0.18em; color:#5b9ec4; text-transform:uppercase; background:rgba(91,184,255,0.08); border:1px solid rgba(91,184,255,0.2); padding:4px 10px; margin-bottom:12px; }
@@ -1084,6 +1085,10 @@
     .flex-between { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
 
     /* Responsive */
+    @media (max-width: 1200px) {
+      .hero-stat { width: 180px; height: 180px; padding: 16px 18px 30px; }
+      .hero-stats { margin-right: 0; }
+    }
     @media (max-width: 1024px) {
       .svc-grid, .proj-grid { grid-template-columns: repeat(2,1fr); }
       .stats-grid { grid-template-columns: repeat(2,1fr); }
@@ -1100,8 +1105,8 @@
       section { padding: 64px 0; }
       .hero { padding: 100px 0 64px; }
       .hero h1 { letter-spacing: -1px; }
-      .hero-stats { flex-direction: column; gap: 10px; padding-bottom: 24px; }
-      .hero-stat { min-width: 0; }
+      .hero-stats { flex-direction: column; gap: 10px; padding-bottom: 24px; margin-right: 0; }
+      .hero-stat { width: 100%; height: auto; min-width: 0; padding: 16px 20px; }
       .svc-grid, .proj-grid, .testi-grid { grid-template-columns: 1fr; }
       .split, .split.flip { grid-template-columns: 1fr; gap: 36px; direction: ltr; }
       .stats-grid { grid-template-columns: 1fr 1fr; }
@@ -1297,6 +1302,29 @@
     .cs3-ec-arrow svg { width: 14px; height: 14px; stroke: #fff; stroke-width: 2; fill: none; }
     .cs3-ec-label { position: absolute; top: 50%; left: calc(50% + 9px); transform: translate(-50%, -50%); font-family: 'Outfit', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0; color: #21374a; white-space: nowrap; transition: color 500ms; }
     .cs3-ec-btn:hover .cs3-ec-label { color: #fff; }
+  /* Smart Lock Carousel */
+  #smartlock .ec-btn-circle { height: 28px; width: 28px; }
+  #smartlock .ec-btn:hover .ec-btn-circle { width: 100%; }
+  #smartlock .ec-btn-arrow svg { width: 14px; height: 14px; }
+  #smartlock .ec-btn-label { font-size: 11px; }
+  .sl-carousel { width: 100%; max-width: 1450px; margin: 0 auto; }
+  .sl-layout { display: flex; align-items: center; justify-content: center; position: relative; }
+  .sl-img-wrap { position: relative; width: 600px; height: 600px; border-radius: 0; overflow: hidden; flex-shrink: 0; background: #e3ecf4; }
+  .sl-img-wrap img { width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: opacity 0.35s ease; }
+  .sl-img-wrap::after { content: ''; position: absolute; inset: 0; background: #5bb8ff; opacity: 0.5; mix-blend-mode: multiply; pointer-events: none; }
+  .sl-card { background: #fff; border-radius: 0; box-shadow: 0 8px 48px rgba(20,36,51,0.16); padding: 40px; margin-left: -120px; z-index: 10; width: 800px; flex-shrink: 0; }
+  .sl-card-inner { opacity: 1; transition: opacity 0.35s ease; }
+  .sl-name { font-size: clamp(30px,3.5vw,46px); font-weight: 700; margin: 0 0 6px; font-family: 'Outfit', sans-serif; letter-spacing: -1px; line-height: 1.2; background: linear-gradient(90deg, #1a6abf 0%, #3ab0e8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .sl-item-title { font-family: 'Oxanium', sans-serif; font-size: 13px; font-weight: 600; color: #47769f; text-transform: uppercase; letter-spacing: 1.4px; margin: 0 0 8px; }
+  .sl-desc { font-size: 17px; font-family: 'Outfit', sans-serif; color: #21374a; line-height: 1.75; margin: 0; }
+  .sl-nav { display: flex; justify-content: center; align-items: center; gap: 24px; margin-top: 32px; }
+  .sl-nav-btn { width: 48px; height: 48px; border-radius: 50%; background: #fff; border: 1.5px solid rgba(33,55,74,0.2); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s, border-color 0.2s; box-shadow: 0 2px 8px rgba(20,36,51,0.08); }
+  .sl-nav-btn:hover { background: #21374a; border-color: #21374a; }
+  .sl-nav-btn:hover svg { stroke: #fff; }
+  .sl-nav-btn svg { width: 22px; height: 22px; stroke: #21374a; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.2s; }
+  .sl-dots { display: flex; gap: 8px; align-items: center; }
+  .sl-dot { width: 10px; height: 10px; border-radius: 50%; background: #c8d6e2; border: none; cursor: pointer; transition: background 0.2s; padding: 0; }
+  .sl-dot.sl-active { background: #21374a; }
   </style>
 </head>
 <body>
@@ -1304,7 +1332,7 @@
 <!-- NAV -->
 <nav>
   <a href="#" class="logo">
-    <img src="brand-assets/EPC-logo-01.png" alt="EPC"><span class="logo-txt"><span class="logo-epc">EPC</span> solutions</span>
+    <img src="brand-assets/〖logo〗【１】montserrat-06b.png" alt="EPC Solutions" style="height:70px;width:auto;">
   </a>
   <div class="nav-in">
     <ul class="nav-links">
@@ -1313,9 +1341,9 @@
         <div class="mega-menu mega-menu--sol">
           <!-- Left column -->
           <div class="mega-sol-left">
-            <div class="mega-sol-label">Core Solutions</div>
+            <div class="mega-sol-label" style="padding:8px 16px;">Core Solutions</div>
             <a href="nec-suite.html" class="mega-sol-item" data-sub="nec">
-              <span class="mega-sol-icon" style="background:none;border-radius:0;align-self:center;"><svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:30px;height:30px;" overflow="visible"><g transform="translate(0,0)"><path d="M -2,9 L 3,9 L 3,23 L 14,23 L 14,29 L -2,29 Z" fill="#65d1fa" stroke="none" opacity="0.8"/><path d="M14 2H4V22H20V8Z" fill="#baeafd" stroke="none"/><path d="M14.2 2.2 L14.2 7.8 L19.8 7.8 Z" fill="#65d1fa" stroke="none"/><line x1="8" y1="9" x2="11" y2="9" stroke="white" stroke-width="2" stroke-linecap="square"/><line x1="16" y1="13" x2="8" y2="13" stroke="white" stroke-width="2" stroke-linecap="square"/><line x1="16" y1="17" x2="8" y2="17" stroke="white" stroke-width="2" stroke-linecap="square"/></g></svg></span>
+              <span class="mega-sol-icon" style="background:none;border-radius:0;align-self:center;"><svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:35px;height:35px;" overflow="visible"><g transform="translate(0,-2)"><path d="M -2,9 L 3,9 L 3,23 L 14,23 L 14,29 L -2,29 Z" fill="#65d1fa" stroke="none" opacity="0.8"/><path d="M14 2H4V22H20V8Z" fill="#baeafd" stroke="none"/><path d="M14.2 2.2 L14.2 7.8 L19.8 7.8 Z" fill="#65d1fa" stroke="none"/><line x1="8" y1="9" x2="11" y2="9" stroke="white" stroke-width="2" stroke-linecap="square"/><line x1="16" y1="13" x2="8" y2="13" stroke="white" stroke-width="2" stroke-linecap="square"/><line x1="16" y1="17" x2="8" y2="17" stroke="white" stroke-width="2" stroke-linecap="square"/></g></svg></span>
               <span><strong class="mega-sol-name">NEC Suite</strong><span class="mega-sol-desc">AI-driven NEC contract<br>management</span></span>
             </a>
             <a href="#process" class="mega-sol-item" data-sub="elrcheck">
@@ -1323,7 +1351,7 @@
               <span><strong class="mega-sol-name">elrCheck</strong><span class="mega-sol-desc">Intelligent engineering<br>inspection &amp; review</span></span>
             </a>
             <a href="#process" class="mega-sol-item" data-sub="vsp">
-              <span class="mega-sol-icon" style="background:none;border-radius:0;align-self:center;"><svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:40px;height:40px;"><g transform="translate(-3.1,-5.1) scale(1.26)"><rect x="2.5" y="10" width="19" height="13" fill="none" stroke="#65d1fa" stroke-width="1.2"/><rect x="7.5" y="18.3" width="9" height="1.2" fill="#baeafd" stroke="none"/><rect x="4.5" y="20" width="15" height="2" fill="#84dafb" stroke="none"/><g transform="translate(12,11) scale(0.7) translate(-12,-12.8)"><path d="M 12,3 L 20.5,8 L 12,12.5 L 3.5,8 Z" fill="#65d1fa" stroke="none"/><path d="M 3.5,8 L 12,12.5 L 12,22.6 L 3,18 Z" fill="#baeafd" stroke="none"/><path d="M 12,12.5 L 20.5,8 L 21,18 L 12,22.6 Z" fill="#84dafb" stroke="none"/></g></g></svg></span>
+              <span class="mega-sol-icon" style="background:none;border-radius:0;align-self:center;"><svg viewBox="0 0 24 24" fill="none" stroke="none" style="width:38px;height:38px;"><g transform="translate(-3.1,-5.1) scale(1.26)"><rect x="2.5" y="10" width="19" height="13" fill="none" stroke="#65d1fa" stroke-width="1.2"/><rect x="7.5" y="18.3" width="9" height="1.2" fill="#baeafd" stroke="none"/><rect x="4.5" y="20" width="15" height="2" fill="#84dafb" stroke="none"/><g transform="translate(12,11) scale(0.7) translate(-12,-12.8)"><path d="M 12,3 L 20.5,8 L 12,12.5 L 3.5,8 Z" fill="#65d1fa" stroke="none"/><path d="M 3.5,8 L 12,12.5 L 12,22.6 L 3,18 Z" fill="#baeafd" stroke="none"/><path d="M 12,12.5 L 20.5,8 L 21,18 L 12,22.6 Z" fill="#84dafb" stroke="none"/></g></g></svg></span>
               <span><strong class="mega-sol-name">VSP</strong><span class="mega-sol-desc">Visual Smart Platform</span></span>
             </a>
             <a href="#process" class="mega-sol-item">
@@ -1436,6 +1464,9 @@
 
               <span><strong class="mega-sol-name">Our Journey</strong></span>
             </a>
+            <a href="#" class="mega-tech-item">
+              <span><strong class="mega-sol-name">Join Us</strong></span>
+            </a>
           </div>
         </div>
       </li>
@@ -1453,7 +1484,7 @@
   <div class="hero-glow"></div>
   <div class="hero-glow2"></div>
   <div class="wrap hero-in">
-    <div class="eyebrow on-dark" style="color:#5bb8ff;-webkit-text-fill-color:#5bb8ff;font-weight:500;font-family:'Oxanium',sans-serif;font-size:12px;">
+    <div class="eyebrow on-dark" style="color:#5bb8ff;-webkit-text-fill-color:#5bb8ff;font-weight:500;font-family:'Oxanium',sans-serif;font-size:13.5px;">
       <img src="brand-assets/graphic/bulb-02.svg" alt="" style="width:27px;height:27px;object-fit:contain;display:block;align-self:flex-end;margin-bottom:4px;">
       AI-Empowered Construction Intelligence
     </div>
@@ -1641,7 +1672,7 @@
             <div class="cs3-card-footer"><a href="#" class="cs3-ec-btn"><span class="cs3-ec-circle"></span><span class="cs3-ec-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="cs3-ec-label">Learn More</span></a></div>
           </div>
           <div class="cs3-card">
-            <a href="#" class="cs3-img-wrap"><img src="brand-assets/stock/【EPC】〖ref〗　image-03〈2〉.jpg" alt="VisionAlert"><span class="cs3-img-title">VisionAlert</span></a>
+            <a href="#" class="cs3-img-wrap"><img src="brand-assets/stock/x-stock-image-06.jpg" alt="VisionAlert"><span class="cs3-img-title">VisionAlert</span></a>
             <div class="cs3-card-header"></div>
             <div class="cs3-card-content"><p class="cs3-card-desc">Real-time AI computer vision monitoring for site safety and progress tracking.</p></div>
             <div class="cs3-card-footer"><a href="#" class="cs3-ec-btn"><span class="cs3-ec-circle"></span><span class="cs3-ec-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="cs3-ec-label">Learn More</span></a></div>
@@ -1761,9 +1792,46 @@
   </div>
 </section>
 
+<!-- SMART LOCK -->
+<section id="smartlock" data-toc-title="Smart Lock" style="background:#f5f7fa;">
+  <div class="wrap" style="padding-top:60px;padding-bottom:60px;max-width:none;padding-left:40px;padding-right:40px;">
+    <div class="sl-carousel">
+      <div class="sl-layout">
+        <!-- Image -->
+        <div class="sl-img-wrap" id="sl-img-wrap">
+          <img id="sl-img" src="brand-assets/stock/digilock-2.jpg" alt="Smart Lock">
+        </div>
+        <!-- Card -->
+        <div class="sl-card">
+          <div class="sl-card-inner" id="sl-card-inner">
+            <div style="display:flex;align-items:baseline;gap:35px;margin-bottom:6px;">
+              <h2 class="sl-name" id="sl-name" style="margin:0;">Smart Lock</h2>
+              <span style="font-family:'Montserrat',sans-serif;font-size:22px;font-weight:600;color:#142433;white-space:nowrap;font-variant:small-caps;">Smart．Secure．Efficient</span>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:flex-start;margin-bottom:12px;margin-top:6px;">
+              <span style="font-size:10px;font-family:'Montserrat',sans-serif;font-weight:600;color:#5bb8ff;border:0.25px solid rgba(91,184,255,0.5);padding:3px 8px;display:inline-block;letter-spacing:0.08em;line-height:1.4;">CITF certified by the Construction Industry Council (CIC) of Hong Kong</span>
+            </div>
+            <p class="sl-desc" id="sl-desc" style="margin-top:0;">Our smart infrastructure technology provides secure, auditable access control for construction sites and facilities without the maintenance burden of traditional electronic locks.</p>
+            <div style="display:grid;grid-template-columns:repeat(3,max-content);gap:14px 45px;margin-top:24px;margin-bottom:28px;">
+                <div style="display:flex;align-items:center;gap:10px;font-size:15px;color:#142433;font-family:'Outfit',sans-serif;"><span style="width:5px;height:5px;background:#5b9ec4;flex-shrink:0;transform:rotate(45deg);"></span>Access 10,000 Locks with 1 Key</div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:15px;color:#142433;font-family:'Outfit',sans-serif;"><span style="width:5px;height:5px;background:#5b9ec4;flex-shrink:0;transform:rotate(45deg);"></span>Passive Design</div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:15px;color:#142433;font-family:'Outfit',sans-serif;"><span style="width:5px;height:5px;background:#5b9ec4;flex-shrink:0;transform:rotate(45deg);"></span>High Security</div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:15px;color:#142433;font-family:'Outfit',sans-serif;"><span style="width:5px;height:5px;background:#5b9ec4;flex-shrink:0;transform:rotate(45deg);"></span>Real-Time Monitoring</div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:15px;color:#142433;font-family:'Outfit',sans-serif;"><span style="width:5px;height:5px;background:#5b9ec4;flex-shrink:0;transform:rotate(45deg);"></span>Smart Authorization</div>
+            </div>
+            <div style="margin-top:0;">
+              <a href="#" class="ec-btn ec-btn--mission" style="opacity:1;margin-top:0;width:158px;height:36px;"><span class="ec-btn-circle"></span><span class="ec-btn-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span><span class="ec-btn-label">LEARN MORE</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- PROJECTS -->
 <section id="projects" data-toc-title="Projects" style="position:relative; overflow:hidden;">
-  <div style="position:absolute;inset:0;z-index:0;background:url('brand-assets/stock/image-02.jpg') center/cover no-repeat;filter:saturate(0.5) brightness(0.75);"></div>
+  <div style="position:absolute;inset:0;z-index:0;background:url('brand-assets/stock/x-stock-image-09.jpg') center/cover no-repeat;filter:saturate(0.5) brightness(0.75);"></div>
   <div style="position:absolute;inset:0;z-index:1;background:linear-gradient(to right,rgba(71,118,159,0.65) 0%,rgba(71,118,159,0.4) 100%);"></div>
   <div style="position:absolute;inset:16px;z-index:2;border:1px solid rgba(255,255,255,0.25);pointer-events:none;"></div>
   <div style="position:absolute;inset:28px;z-index:2;border:1px solid rgba(255,255,255,0.1);pointer-events:none;"></div>
@@ -1828,9 +1896,8 @@
   <div class="wrap">
     <div class="ft-main">
       <div class="ft-left">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:24px;">
-          <img src="brand-assets/EPC-logo-01.png" alt="EPC" style="height:36px;filter:brightness(0) invert(1);">
-          <div class="ft-brand-name" style="margin-bottom:0;font-family:'Montserrat',sans-serif;font-variant:small-caps;font-size:27px;font-weight:700;letter-spacing:-0.3px;"><span style="display:inline-block;transform:scaleY(1.1);transform-origin:center;">EPC</span> solutions</div>
+        <div style="margin-bottom:0;">
+          <img src="brand-assets/〖logo〗【１】montserrat-06b.png" alt="EPC Solutions" style="height:70px;width:auto;filter:brightness(0) invert(1);">
         </div>
         <p class="ft-brand-desc">Leading artificial intelligence technology firm building upon a robust foundation in the engineering and construction sector, and supported by over a decade of specialized technical expertise.</p>
         <div class="ft-addr" style="flex-direction:row;gap:48px;margin-top:28px;margin-left:0;width:auto;">
@@ -1855,7 +1922,7 @@
       </div>
       <div class="ft-cols">
         <div>
-          <div class="ft-col-label">Platform</div>
+          <div class="ft-col-label">Solutions</div>
           <div class="ft-col-links">
             <a href="nec-suite.html">NEC Suite</a>
             <a href="#">elrCheck</a>
@@ -1866,13 +1933,23 @@
           </div>
         </div>
         <div>
+          <div class="ft-col-label">Technology</div>
+          <div class="ft-col-links">
+            <a href="#">eLLM</a>
+            <a href="#">eAgent</a>
+            <a href="#">XSP Platform</a>
+            <a href="#">Foundation</a>
+            <a href="#">IoT Platform</a>
+          </div>
+        </div>
+        <div>
           <div class="ft-col-label">Company</div>
           <div class="ft-col-links">
             <a href="about.html">About Us</a>
-            <a href="journey.html">Journey</a>
-            <a href="payalx.html">Technology</a>
             <a href="index.html#projects">Case Studies</a>
-            <a href="index.html#contact">Contact</a>
+            <a href="journey.html">Our Journey</a>
+            <a href="#news">News</a>
+            <a href="#">Join Us</a>
           </div>
         </div>
         <div>
@@ -2198,6 +2275,7 @@
   updateScroll();
 })();
 </script>
+
 
 </body>
 </html>

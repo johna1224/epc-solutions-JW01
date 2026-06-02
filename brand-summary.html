@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>EPC Solutions — Brand Font & Color Summary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Montserrat:wght@500;600;700&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    color: #0d1b26;
+    background: #fff;
+    padding: 56px 64px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* Header */
+  .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    border-bottom: 2px solid #0d1b26;
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+  }
+  .page-title { font-family: 'Montserrat', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+  .page-sub { font-size: 11px; color: #5a7a8f; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* Section */
+  .section { margin-bottom: 40px; }
+  .section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #5a7a8f;
+    margin-bottom: 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e3ecf4;
+  }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #8fb1cc;
+    text-align: left;
+    padding: 6px 10px;
+    border-bottom: 1px solid #e3ecf4;
+  }
+  td {
+    padding: 8px 10px;
+    font-size: 12.5px;
+    border-bottom: 1px solid #f5f7fa;
+    vertical-align: middle;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* Color swatch */
+  .swatch {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    margin-right: 8px;
+    vertical-align: middle;
+    border: 1px solid rgba(0,0,0,0.08);
+    flex-shrink: 0;
+  }
+  .swatch-cell { display: flex; align-items: center; }
+
+  /* Font samples */
+  .font-sample { font-size: 18px; font-weight: 700; color: #0d1b26; margin-bottom: 2px; }
+  .font-meta { font-size: 11px; color: #8fb1cc; font-family: 'Outfit', sans-serif; }
+
+  /* Gradient bar */
+  .gradient-bar {
+    height: 14px;
+    border-radius: 2px;
+    display: inline-block;
+    width: 120px;
+    margin-right: 10px;
+    vertical-align: middle;
+  }
+
+  /* 2-col grid */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  code {
+    font-family: 'Courier New', monospace;
+    font-size: 11.5px;
+    background: #f5f7fa;
+    padding: 1px 5px;
+    border-radius: 2px;
+    color: #345a78;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 9.5px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    color: #47769f;
+    border: 0.5px solid rgba(71,118,159,0.4);
+    padding: 2px 7px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+  }
+
+  .footer-note {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid #e3ecf4;
+    font-size: 10.5px;
+    color: #8fb1cc;
+    text-align: center;
+  }
+
+  @media print {
+    body { padding: 40px 48px; }
+    .section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="page-header">
+  <div>
+    <div class="page-title">EPC Solutions</div>
+    <div style="font-size:13px;color:#5a7a8f;margin-top:3px;">Homepage — Font &amp; Color Reference</div>
+  </div>
+  <div class="page-sub">Brand Summary · 2026</div>
+</div>
+
+<!-- FONTS -->
+<div class="section">
+  <div class="section-title">Typefaces</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:30%">Font</th>
+        <th style="width:20%">Weights</th>
+        <th>Usage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <div class="font-sample" style="font-family:'Outfit',sans-serif;">Outfit</div>
+          <div class="font-meta">Primary / Body</div>
+        </td>
+        <td>300 400 500 600 700</td>
+        <td>Body text, hero headline, section headings, card content, button labels, footer links, Smart Lock section</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="font-sample" style="font-family:'Montserrat',sans-serif;">Montserrat</div>
+          <div class="font-meta">UI / Labels</div>
+        </td>
+        <td>400 500 600 700 800</td>
+        <td>Navigation, logo, footer column headings, card titles, uppercase labels, stat labels, section eyebrows</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="font-sample" style="font-family:'Oxanium',sans-serif;background:linear-gradient(90deg,#1a6abf,#3ab0e8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Oxanium</div>
+          <div class="font-meta">Accent / Eyebrow</div>
+        </td>
+        <td>400 500 600 700</td>
+        <td>Eyebrow tags ("Our Mission", "Smart Lock"), section category labels, watermarks, footer region badges</td>
+      </tr>
+      <tr>
+        <td>
+          <div class="font-sample" style="color:#8fb1cc;">Inter &amp; Roboto</div>
+          <div class="font-meta">Unused</div>
+        </td>
+        <td>400 500 600 700</td>
+        <td>Imported via Google Fonts but not actively applied in the stylesheet</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- CSS VARIABLES -->
+<div class="section">
+  <div class="section-title">CSS Color Variables</div>
+  <table>
+    <thead>
+      <tr><th style="width:22%">Variable</th><th style="width:24%">Value</th><th>Role</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>--abyss</code></td><td><div class="swatch-cell"><span class="swatch" style="background:#5bb8ff;"></span>#5bb8ff</div></td><td>Hero section background</td></tr>
+      <tr><td><code>--steel</code></td><td><div class="swatch-cell"><span class="swatch" style="background:#5bb8ff;"></span>#5bb8ff</div></td><td>Primary accent, links, badges</td></tr>
+      <tr><td><code>--slate</code></td><td><div class="swatch-cell"><span class="swatch" style="background:#345a78;"></span>#345a78</div></td><td>Medium blue-gray, button backgrounds</td></tr>
+      <tr><td><code>--deep</code></td><td><div class="swatch-cell"><span class="swatch" style="background:#21374a;"></span>#21374a</div></td><td>Dark navy, card and footer elements</td></tr>
+      <tr><td><code>--frost</code></td><td><div class="swatch-cell"><span class="swatch" style="background:#e3ecf4;"></span>#e3ecf4</div></td><td>Light blue section background (Platforms)</td></tr>
+      <tr><td><code>--mist</code></td><td><div class="swatch-cell"><span class="swatch" style="background:#f5f7fa;"></span>#f5f7fa</div></td><td>Lightest section background (Solutions, Smart Lock)</td></tr>
+      <tr><td><code>--haze</code></td><td><div class="swatch-cell"><span class="swatch" style="background:#8fb1cc;"></span>#8fb1cc</div></td><td>Mid-tone blue-gray, footer links</td></tr>
+      <tr><td><code>--sky</code></td><td><div class="swatch-cell"><span class="swatch" style="background:#bddaec;"></span>#bddaec</div></td><td>Light blue, tag text</td></tr>
+      <tr><td><code>--ash</code></td><td><div class="swatch-cell"><span class="swatch" style="background:#7a8c9a;"></span>#7a8c9a</div></td><td>Muted gray-blue, secondary UI</td></tr>
+      <tr><td><code>--text-dark</code></td><td><div class="swatch-cell"><span class="swatch" style="background:#0d1b26;"></span>#0d1b26</div></td><td>Primary text</td></tr>
+      <tr><td><code>--text-mid</code></td><td><div class="swatch-cell"><span class="swatch" style="background:#345a78;"></span>#345a78</div></td><td>Secondary text</td></tr>
+      <tr><td><code>--text-muted</code></td><td><div class="swatch-cell"><span class="swatch" style="background:#5a7a8f;"></span>#5a7a8f</div></td><td>Muted body text</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- COLORS BY ROLE -->
+<div class="grid-2">
+
+  <div class="section">
+    <div class="section-title">Text Colors</div>
+    <table>
+      <thead><tr><th>Color</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#0d1b26;"></span>#0d1b26</div></td><td>Primary text</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#21374a;"></span>#21374a</div></td><td>Dark body / card text</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#142433;"></span>#142433</div></td><td>Bullet points, subtitle</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#345a78;"></span>#345a78</div></td><td>Secondary / mid-tone text</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#47769f;"></span>#47769f</div></td><td>Accent text, descriptions</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#5a7a8f;"></span>#5a7a8f</div></td><td>Muted / meta text</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#5bb8ff;"></span>#5bb8ff</div></td><td>Bright blue links, tags</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#8fb1cc;"></span>#8fb1cc</div></td><td>Light muted labels</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#ffffff;border:1px solid #e3ecf4;"></span>#ffffff</div></td><td>Text on dark backgrounds</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Backgrounds</div>
+    <table>
+      <thead><tr><th>Color</th><th>Section</th></tr></thead>
+      <tbody>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#5bb8ff;"></span>#5bb8ff</div></td><td>Hero</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#ffffff;border:1px solid #e3ecf4;"></span>#ffffff</div></td><td>Mission, Overview, Contact</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#f5f7fa;"></span>#f5f7fa</div></td><td>Solutions, Smart Lock</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#e3ecf4;"></span>#e3ecf4</div></td><td>Platforms</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#142433;"></span>#142433</div></td><td>Footer</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#21374a;"></span>#21374a</div></td><td>Dark cards, overlays</td></tr>
+        <tr><td>Image + overlay</td><td>Projects (case study)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Accents &amp; Icons</div>
+    <table>
+      <thead><tr><th>Color</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#65d1fa;"></span>#65d1fa</div></td><td>Hover glow, SVG icon fills</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#5b9ec4;"></span>#5b9ec4</div></td><td>Bullet diamonds (Smart Lock)</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#5bb8ff;"></span>#5bb8ff</div></td><td>Badges, CITF tag, primary CTA</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#baeafd;"></span>#baeafd</div></td><td>SVG icon light face</td></tr>
+        <tr><td><div class="swatch-cell"><span class="swatch" style="background:#84dafb;"></span>#84dafb</div></td><td>SVG icon mid face</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Gradients</div>
+    <table>
+      <thead><tr><th>Gradient</th><th>Usage</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><div class="swatch-cell"><span class="gradient-bar" style="background:linear-gradient(90deg,#1a6abf,#3ab0e8);"></span></div></td>
+          <td>"Smart Lock" title, "Powering" heading</td>
+        </tr>
+        <tr>
+          <td><div class="swatch-cell"><span class="gradient-bar" style="background:linear-gradient(90deg,rgba(71,118,159,0.65),rgba(71,118,159,0.4));"></span></div></td>
+          <td>Projects section image overlay</td>
+        </tr>
+        <tr>
+          <td><div class="swatch-cell"><span class="gradient-bar" style="background:linear-gradient(315deg,#0a2845,#65d1fa);"></span></div></td>
+          <td>Platform / tech card backgrounds</td>
+        </tr>
+        <tr>
+          <td><div class="swatch-cell"><span class="gradient-bar" style="background:linear-gradient(to top,rgba(14,28,40,0.65),transparent);"></span></div></td>
+          <td>Hero dark overlay</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- BORDERS -->
+<div class="section">
+  <div class="section-title">Borders &amp; Dividers</div>
+  <table>
+    <thead><tr><th style="width:40%">Value</th><th>Usage</th></tr></thead>
+    <tbody>
+      <tr><td><code>rgba(71,118,159,0.12–0.14)</code></td><td>Subtle section dividers, nav separators</td></tr>
+      <tr><td><code>rgba(91,184,255,0.2–0.5)</code></td><td>Blue-tinted card and badge borders</td></tr>
+      <tr><td><code>#e3ecf4</code></td><td>Card borders, light rule lines</td></tr>
+      <tr><td><code>rgba(255,255,255,0.25)</code></td><td>Projects section inset frame borders</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- FONT SIZES & WEIGHTS -->
+<div class="section" style="margin-top:8px;">
+  <div class="section-title">Font Sizes &amp; Weights by Element</div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:26%">Element</th>
+        <th style="width:18%">Font</th>
+        <th style="width:16%">Size</th>
+        <th style="width:12%">Weight</th>
+        <th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td colspan="5" style="background:#f5f7fa;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.14em;color:#8fb1cc;text-transform:uppercase;padding:6px 10px;">Headings</td></tr>
+      <tr>
+        <td>Hero H1</td>
+        <td>Outfit</td>
+        <td><code>clamp(38px–85px)</code></td>
+        <td>700</td>
+        <td>Uppercase, letter-spacing 2px, line-height 0.95</td>
+      </tr>
+      <tr>
+        <td>Section H2 (standard)</td>
+        <td>Outfit</td>
+        <td><code>clamp(30px–46px)</code></td>
+        <td>700</td>
+        <td>Letter-spacing −1px, line-height 1.1, max-width 620px</td>
+      </tr>
+      <tr>
+        <td>Section H2 (large — Solutions)</td>
+        <td>Outfit / Montserrat</td>
+        <td><code>clamp(36px–56px)</code></td>
+        <td>700</td>
+        <td>Letter-spacing −1px</td>
+      </tr>
+      <tr>
+        <td>Smart Lock title</td>
+        <td>Outfit</td>
+        <td><code>clamp(30px–46px)</code></td>
+        <td>700</td>
+        <td>Gradient text (#1a6abf → #3ab0e8), letter-spacing −1px</td>
+      </tr>
+      <tr>
+        <td>Smart Lock subtitle</td>
+        <td>Outfit</td>
+        <td>21px</td>
+        <td>600</td>
+        <td>Lowercase transform, color #142433</td>
+      </tr>
+      <tr><td colspan="5" style="background:#f5f7fa;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.14em;color:#8fb1cc;text-transform:uppercase;padding:6px 10px;">Navigation</td></tr>
+      <tr>
+        <td>Logo name</td>
+        <td>Montserrat</td>
+        <td>27px</td>
+        <td>700</td>
+        <td>Small-caps, letter-spacing 0.04em</td>
+      </tr>
+      <tr>
+        <td>Nav links</td>
+        <td>Montserrat</td>
+        <td>14px</td>
+        <td>500</td>
+        <td>Letter-spacing 0.03em</td>
+      </tr>
+      <tr>
+        <td>Nav CTA button</td>
+        <td>Montserrat</td>
+        <td>14px</td>
+        <td>600</td>
+        <td>Uppercase, letter-spacing 0.06em</td>
+      </tr>
+      <tr>
+        <td>Mega menu item name</td>
+        <td>Outfit</td>
+        <td>14px</td>
+        <td>600</td>
+        <td>Color var(--text-dark)</td>
+      </tr>
+      <tr>
+        <td>Mega menu item desc</td>
+        <td>Outfit</td>
+        <td>9.5px</td>
+        <td>400</td>
+        <td>Color #47769f, line-height 1.4</td>
+      </tr>
+      <tr>
+        <td>Mega menu section label</td>
+        <td>Oxanium</td>
+        <td>11px</td>
+        <td>600</td>
+        <td>Uppercase, letter-spacing 0.12em</td>
+      </tr>
+      <tr><td colspan="5" style="background:#f5f7fa;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.14em;color:#8fb1cc;text-transform:uppercase;padding:6px 10px;">Body &amp; Content</td></tr>
+      <tr>
+        <td>Section body text</td>
+        <td>Outfit</td>
+        <td>17px</td>
+        <td>400</td>
+        <td>Line-height 1.68, color var(--text-muted)</td>
+      </tr>
+      <tr>
+        <td>Eyebrow tag</td>
+        <td>Oxanium</td>
+        <td>11–13px</td>
+        <td>600</td>
+        <td>Uppercase, letter-spacing 1.4px, color #47769f</td>
+      </tr>
+      <tr>
+        <td>Card title (skew / platform)</td>
+        <td>Montserrat</td>
+        <td>24px</td>
+        <td>700</td>
+        <td>Color #fff, on dark card background</td>
+      </tr>
+      <tr>
+        <td>Card subtitle (tech default)</td>
+        <td>Montserrat</td>
+        <td>9.5px</td>
+        <td>600</td>
+        <td>Thin border, padding 3px 8px, color #fff / rgba</td>
+      </tr>
+      <tr>
+        <td>Case study card desc</td>
+        <td>Outfit</td>
+        <td>16px</td>
+        <td>300</td>
+        <td>Line-height 1.6, color #21374a</td>
+      </tr>
+      <tr>
+        <td>Smart Lock body text</td>
+        <td>Outfit</td>
+        <td>17px</td>
+        <td>400</td>
+        <td>Line-height 1.75, color #21374a</td>
+      </tr>
+      <tr>
+        <td>Smart Lock bullet points</td>
+        <td>Outfit</td>
+        <td>15px</td>
+        <td>400</td>
+        <td>Color #142433, diamond bullet #5b9ec4</td>
+      </tr>
+      <tr>
+        <td>CITF certification badge</td>
+        <td>Montserrat</td>
+        <td>10px</td>
+        <td>600</td>
+        <td>Color #5bb8ff, border rgba(91,184,255,0.5), letter-spacing 0.08em</td>
+      </tr>
+      <tr><td colspan="5" style="background:#f5f7fa;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.14em;color:#8fb1cc;text-transform:uppercase;padding:6px 10px;">Buttons</td></tr>
+      <tr>
+        <td>ec-btn label (standard)</td>
+        <td>Outfit</td>
+        <td>12px</td>
+        <td>500</td>
+        <td>Letter-spacing 0.04em, height 44px, width 148px</td>
+      </tr>
+      <tr>
+        <td>Smart Lock LEARN MORE</td>
+        <td>Outfit</td>
+        <td>11px</td>
+        <td>700</td>
+        <td>Height 36px, width 158px, circle 28px</td>
+      </tr>
+      <tr>
+        <td>Case study Learn More</td>
+        <td>Outfit</td>
+        <td>12px</td>
+        <td>500</td>
+        <td>Height 34px, width 118px</td>
+      </tr>
+      <tr><td colspan="5" style="background:#f5f7fa;font-family:'Montserrat',sans-serif;font-size:9px;font-weight:700;letter-spacing:0.14em;color:#8fb1cc;text-transform:uppercase;padding:6px 10px;">Footer</td></tr>
+      <tr>
+        <td>Brand name</td>
+        <td>Montserrat</td>
+        <td>15px</td>
+        <td>700</td>
+        <td>Small-caps, letter-spacing 0.06em</td>
+      </tr>
+      <tr>
+        <td>Column headings</td>
+        <td>Montserrat</td>
+        <td>12.5px</td>
+        <td>700</td>
+        <td>Uppercase, letter-spacing 0.18em, color #fff</td>
+      </tr>
+      <tr>
+        <td>Column links</td>
+        <td>Outfit</td>
+        <td>12px</td>
+        <td>500</td>
+        <td>Uppercase, letter-spacing 0.14em, color var(--haze)</td>
+      </tr>
+      <tr>
+        <td>Address / body text</td>
+        <td>Outfit</td>
+        <td>12px</td>
+        <td>400</td>
+        <td>Line-height 1.7, color #e3ecf4, opacity 0.7</td>
+      </tr>
+      <tr>
+        <td>Region badge</td>
+        <td>Oxanium</td>
+        <td>9px</td>
+        <td>500</td>
+        <td>Color #5b9ec4, uppercase</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="footer-note">
+  EPC Solutions · Homepage Brand Reference · Generated 2026
+</div>
+
+</body>
+</html>
